@@ -1,0 +1,582 @@
+{
+  "seo": {
+    "name": "Neapol Villas & Rooms",
+    "url": "https://neapolhotel.com/",
+    "title": "Neapol Villas & Rooms | Bakı-Sumqayıt yolunda özəl kotteclər",
+    "description": "Bakı-Sumqayıt şossesinin 14-cü kilometrində özəl qarajlı premium kotteclər, VIP kotteclər və standart otaqlar. Rezervasiya: +994 50 212 96 99.",
+    "shareTitle": "Neapol Villas & Rooms",
+    "shareText": "Bakı-Sumqayıt yolunda özəl qarajlı kotteclər və otaqlar.",
+    "image": {
+      "src": "assets/img/og.jpg",
+      "alt": "",
+      "w": 1200,
+      "h": 630
+    },
+    "index": false,
+    "google": "",
+    "ga": ""
+  },
+  "contact": {
+    "whatsapp": "+994 50 212 96 99",
+    "phones": [
+      "+994 50 212 96 99",
+      "+994 50 210 46 69"
+    ],
+    "email": "",
+    "address": "Bakı-Sumqayıt şossesi, 14-cü km",
+    "city": "Bakı",
+    "lat": "40.4768",
+    "lng": "49.7343",
+    "instagram": "neapolhotelbaku",
+    "facebook": "https://www.facebook.com/NeapolHotelBaku/",
+    "checkin": "14:00",
+    "checkout": "12:00",
+    "pets": false,
+    "stars": 4
+  },
+  "look": {
+    "gold": "#d4b254",
+    "night": "#1b211c",
+    "sections": {
+      "about": true,
+      "types": true,
+      "perks": true,
+      "menu": true,
+      "instagram": true,
+      "faq": true
+    }
+  },
+  "hero": {
+    "title": "Şəhərə yaxın,\nhər şeydən uzaq istirahət.",
+    "image": {
+      "src": "assets/img/hero.webp",
+      "alt": "Axşam işıqları yanan villa",
+      "w": 2400,
+      "h": 1600,
+      "small": "assets/img/hero-m.webp"
+    }
+  },
+  "about": {
+    "text": "Neapol Hotel Bakı-Sumqayıt yolunda VIP və Premium kotteclər və standart otaqlarla xidmətinizdədir. Maşınınız öz qarajınızda, siz öz kottecinizdə. Qalan hər şeyi 7/24 otağınıza biz gətiririk."
+  },
+  "types": {
+    "title": "Kottecinizi və ya\notağınızı seçin",
+    "items": [
+      {
+        "title": "Premium kotteclər",
+        "text": "Özəl qaraj və güzgülü yataq otağı",
+        "booking": "Premium kottec",
+        "image": {
+          "src": "assets/img/premium.webp",
+          "alt": "",
+          "w": 1500,
+          "h": 1000
+        }
+      },
+      {
+        "title": "VIP kotteclər",
+        "text": "Ayrıca kottec, otaq servisi",
+        "booking": "VIP kottec",
+        "image": {
+          "src": "assets/img/vip.webp",
+          "alt": "",
+          "w": 1000,
+          "h": 734
+        }
+      },
+      {
+        "title": "Standart otaqlar",
+        "text": "TV, iş masası, qarderob",
+        "booking": "Standart otaq",
+        "image": {
+          "src": "assets/img/standart.webp",
+          "alt": "",
+          "w": 1000,
+          "h": 668
+        }
+      }
+    ]
+  },
+  "perks": {
+    "title": "Kottecdən çıxmağa\nehtiyac qalmır",
+    "items": [
+      {
+        "title": "Özəl qaraj",
+        "badge": "Premium",
+        "text": "Maşınınız yalnız sizin qarajda qalır",
+        "image": {
+          "src": "assets/img/qaraj.webp",
+          "alt": "Kottecin həyətində axşam işığında dayanmış avtomobil",
+          "w": 900,
+          "h": 600
+        }
+      },
+      {
+        "title": "Otaq servisi",
+        "badge": "7/24",
+        "text": "Sifarişiniz qapınıza gətirilir",
+        "image": {
+          "src": "assets/img/servis.webp",
+          "alt": "Ağ əlcəkli işçi otağa səhər yeməyi gətirir",
+          "w": 900,
+          "h": 600
+        }
+      },
+      {
+        "title": "Güzgülü yataq otağı",
+        "badge": "Premium",
+        "text": "Premium kotteclərin özəl interyeri",
+        "image": {
+          "src": "assets/img/guzgu.webp",
+          "alt": "Güzgülü divardan görünən yataq otağı",
+          "w": 800,
+          "h": 1200
+        }
+      },
+      {
+        "title": "Mətbəx",
+        "badge": "Menyu üzrə",
+        "text": "Şam yeməyi öz kottecinizdə",
+        "image": {
+          "src": "assets/img/menyu.webp",
+          "alt": "Otaqda servis olunmuş yemək masası",
+          "w": 800,
+          "h": 1067
+        }
+      },
+      {
+        "title": "Dayanacaq",
+        "badge": "Ərazidə",
+        "text": "Bütün qonaqlar üçün rahat yer",
+        "image": {
+          "src": "assets/img/parkinq.webp",
+          "alt": "Axşam işıqlandırılmış villa və qarajın qarşısında avtomobil",
+          "w": 800,
+          "h": 1000
+        }
+      },
+      {
+        "title": "Yeni il gecəsi",
+        "badge": "31 dekabr",
+        "text": "Bayram axşamını kottecdə qarşılayın",
+        "image": {
+          "src": "assets/img/yeniil.webp",
+          "alt": "Bəzədilmiş yolka, yanan kamin və şamlar",
+          "w": 800,
+          "h": 1200
+        }
+      }
+    ]
+  },
+  "menu": {
+    "sample": true,
+    "title": "Yeməyi kottecinizə\nsifariş edin",
+    "lead": "Seçin, səbətə atın, kottecinizdəki kodla WhatsApp-a göndərin.",
+    "groups": [
+      {
+        "title": "İsti yeməklər",
+        "items": [
+          {
+            "id": "tike",
+            "name": "Quzu tikə kabab",
+            "about": "Köz üstündə quzu əti, lavaş və soğan",
+            "price": 18,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/tike.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "lule",
+            "name": "Lülə kabab",
+            "about": "Çəkilmiş ət, qırmızı soğan, acı bibər",
+            "price": 14,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/lule.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "toyuq",
+            "name": "Toyuq kabab",
+            "about": "Ədviyyatda saxlanmış toyuq, şişdə",
+            "price": 13,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/toyuq.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "qizilbaliq",
+            "name": "Qızılbalıq",
+            "about": "Közdə bişmiş tərəvəz və limonla",
+            "price": 28,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/qizilbaliq.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          }
+        ]
+      },
+      {
+        "title": "Salat və qəlyanaltı",
+        "items": [
+          {
+            "id": "sezar",
+            "name": "Toyuqlu sezar",
+            "about": "Toyuq filesi, suxarı, parmezan",
+            "price": 14,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/sezar.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "terevez",
+            "name": "Pendirli tərəvəz salatı",
+            "about": "Pomidor, xiyar, ağ pendir, nanə",
+            "price": 9,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/terevez.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "merci",
+            "name": "Mərci şorbası",
+            "about": "Limon və suxarı ilə",
+            "price": 6,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/merci.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "pendir",
+            "name": "Pendir tabağı",
+            "about": "Pendir çeşidləri, qoz, giləmeyvə",
+            "price": 18,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/pendir.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          }
+        ]
+      },
+      {
+        "title": "Səhər yeməyi",
+        "items": [
+          {
+            "id": "sufre",
+            "name": "Səhər süfrəsi",
+            "about": "İki nəfərlik: pendir, zeytun, mürəbbə, tərəvəz, çay",
+            "price": 25,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/sufre.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "cigirtma",
+            "name": "Pomidor çığırtması",
+            "about": "Yumurta və təzə pomidor",
+            "price": 9,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/cigirtma.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "sucuq",
+            "name": "Sucuqlu yumurta",
+            "about": "Tavada, isti çörəklə",
+            "price": 10,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/sucuq.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "omlet",
+            "name": "Pendirli omlet",
+            "about": "Üç yumurta, ərimiş pendir",
+            "price": 9,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/omlet.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          }
+        ]
+      },
+      {
+        "title": "Şirniyyat və içki",
+        "items": [
+          {
+            "id": "paxlava",
+            "name": "Püstəli paxlava",
+            "about": "Dörd ədəd",
+            "price": 8,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/paxlava.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "meyve",
+            "name": "Meyvə tabağı",
+            "about": "Mövsüm meyvələri",
+            "price": 20,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/meyve.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "cay",
+            "name": "Çay dəsgahı",
+            "about": "Dəmlənmiş çay, limon, çərəz",
+            "price": 10,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/cay.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          },
+          {
+            "id": "sire",
+            "name": "Portağal şirəsi",
+            "about": "Təzə sıxılmış, 300 ml",
+            "price": 7,
+            "off": false,
+            "image": {
+              "src": "assets/img/menu/sire.webp",
+              "alt": "",
+              "w": 640,
+              "h": 440
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "call": {
+    "title": "Tarixi deyin,\nkotteciniz hazır olsun",
+    "text": "Boş yerləri və qiyməti telefonla və ya mesajla dəqiqləşdiririk.",
+    "near": [
+      {
+        "place": "Xırdalan",
+        "km": "8 km"
+      },
+      {
+        "place": "Bakı",
+        "km": "14 km"
+      },
+      {
+        "place": "Heydər Əliyev Mərkəzi",
+        "km": "21 km"
+      },
+      {
+        "place": "Hava limanı",
+        "km": "40 km"
+      }
+    ],
+    "gallery": [
+      {
+        "image": {
+          "src": "assets/img/g1.webp",
+          "alt": "",
+          "w": 700,
+          "h": 467
+        }
+      },
+      {
+        "image": {
+          "src": "assets/img/g2.webp",
+          "alt": "",
+          "w": 600,
+          "h": 900
+        }
+      },
+      {
+        "image": {
+          "src": "assets/img/g3.webp",
+          "alt": "",
+          "w": 600,
+          "h": 800
+        }
+      },
+      {
+        "image": {
+          "src": "assets/img/g4.webp",
+          "alt": "",
+          "w": 600,
+          "h": 900
+        }
+      },
+      {
+        "image": {
+          "src": "assets/img/g5.webp",
+          "alt": "",
+          "w": 700,
+          "h": 492
+        }
+      },
+      {
+        "image": {
+          "src": "assets/img/g6.webp",
+          "alt": "",
+          "w": 600,
+          "h": 900
+        }
+      }
+    ]
+  },
+  "instagram": {
+    "posts": [
+      {
+        "url": "https://www.instagram.com/p/DOjPWe6jBSb/",
+        "quote": "Kotteclərimizdə evinizdəki kimi doğmalıq var.",
+        "text": "Güzgülü yataq otaqları, özəl qarajlar və tam şəxsi məkan.",
+        "image": {
+          "src": "assets/img/ig-1.jpg",
+          "alt": "Çay süfrəsi: çaydandan armudu stəkana çay süzülür",
+          "w": 880,
+          "h": 1100
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/C7CYpgxNRfA/",
+        "quote": "Seçici insanlar üçün xüsusi bir hotel.",
+        "text": "Özəl qarajlı özəl kottec və özəl xidmət bir ünvanda.",
+        "image": {
+          "src": "assets/img/ig-2.jpg",
+          "alt": "Otaqda səhər yeməyi: xalatlı qonaq çarpayıda meyvə tabağı ilə",
+          "w": 1100,
+          "h": 1100
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DdRsLassn1W/",
+        "quote": "Hər kottecin öz hekayəsi var.",
+        "text": "Premium, VIP və standart: kateqoriyanı özünüz seçirsiniz.",
+        "image": {
+          "src": "assets/img/ig-3.jpg",
+          "alt": "Kottecdə şam yeməyi, arxada kamin",
+          "w": 825,
+          "h": 1100
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DdeizlADOQd/",
+        "quote": "Özəl qarajlı premium kotteclərimizdə dincəlin!",
+        "text": "Dəri başlıqlı çarpayı, taxta divar və yumşaq işıq.",
+        "image": {
+          "src": "assets/img/ig-4.jpg",
+          "alt": "Premium kottecin yataq otağı",
+          "w": 831,
+          "h": 1100
+        }
+      },
+      {
+        "url": "https://www.instagram.com/p/DdeioScjK11/",
+        "quote": "Standart otaqlarımızda belə istirahətiniz ideal olsun!",
+        "text": "TV, iş masası, qarderob və geniş çarpayı.",
+        "image": {
+          "src": "assets/img/ig-5.jpg",
+          "alt": "Standart otağın interyeri",
+          "w": 890,
+          "h": 1100
+        }
+      }
+    ]
+  },
+  "faq": {
+    "title": "Gəlməzdən əvvəl\nbilmək istədikləriniz",
+    "image": {
+      "src": "assets/img/faq.webp",
+      "alt": "Kottecin ortasında kamin olan geniş qonaq otağı",
+      "w": 1200,
+      "h": 900
+    },
+    "items": [
+      {
+        "q": "Necə rezervasiya edim?",
+        "a": "Zəng edin və ya Instagram-da mesaj yazın. Giriş tarixini, neçə gecə qalacağınızı və kateqoriyanı bildirin, boş yerləri dəqiqləşdirək."
+      },
+      {
+        "q": "Giriş və çıxış saatları necədir?",
+        "a": "Giriş saat 14:00-dan sonra, çıxış saat 12:00-dək."
+      },
+      {
+        "q": "Hansı kotteclərdə özəl qaraj var?",
+        "a": "Premium kotteclər özəl qarajlıdır. Digər kateqoriyalar üçün rezervasiya zamanı soruşun."
+      },
+      {
+        "q": "Otağa yemək sifariş etmək olar?",
+        "a": "Bəli, otaq servisi 7/24 işləyir. Yeməkləri [menyudan](#menyu) seçib WhatsApp ilə sifariş edin. Sifariş üçün TV-nin yanındakı kartda yazılan kod lazımdır."
+      },
+      {
+        "q": "Ev heyvanı ilə gəlmək olar?",
+        "a": "Xeyr, ev heyvanları qəbul edilmir."
+      },
+      {
+        "q": "Bir gecə neçəyədir?",
+        "a": "Qiymət kateqoriyadan və tarixdən asılıdır. Tarixi yazın, dəqiq məbləği bildirək."
+      }
+    ]
+  },
+  "footer": {
+    "title": "Özəl qarajlı kotteciniz hazırdır,\nsizi gözləyir.",
+    "text": "Bu gecə və ya növbəti həftə sonu üçün tarix seçin.",
+    "image": {
+      "src": "assets/img/footer.webp",
+      "alt": "",
+      "w": 2000,
+      "h": 1301
+    }
+  }
+}

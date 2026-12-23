@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "neapol-hotel",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "neapolhotel.com", "custom_domain": true },
+    { "pattern": "www.neapolhotel.com", "custom_domain": true }
+  ],
+  "preview_urls": false,
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/sitemap.xml", "/robots.txt", "/api/*", "/media/*", "/admin", "/admin/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "neapol", "database_id": "438a1729-4de2-4a58-8ec6-6c44fb349a25", "migrations_dir": "migrations" }],
+  "version_metadata": { "binding": "RELEASE" },
+  // Hər gün növbəti ayın kodlarını hazırlayır və köhnə sessiyaları silir
+  "triggers": { "crons": ["15 1 * * *"] },
+  "observability": { "enabled": true }
+}

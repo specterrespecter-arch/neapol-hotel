@@ -349,4 +349,6 @@ h1 { font-weight: 450; font-size: clamp(2.4rem, 5.3vw, 5rem); line-height: 1.1; 
   .foot-links { flex-wrap: wrap; }
   .foot-in > .foot-row:nth-child(2) { flex-direction: column; align-items: flex-start; }
   .book { padding: 24px 20px; }
+  .book-dates { gap: 8px; }
+  .book-dates input { padding-inline: 9px; letter-spacing: -.03em; }
 }

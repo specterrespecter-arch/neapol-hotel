@@ -130,7 +130,7 @@ function compose() {
       : from.value ? `${pretty(from.value)} tarixi üçün ` : '';
     msg.value = question
       ? `Salam! ${question}`
-      : `Salam! ${dates}${type.value.toLocaleLowerCase('az').replace('vip', 'VIP')} ilə maraqlanıram. Boş yer və qiymət barədə məlumat verərdiniz.`;
+      : `Salam! ${dates}${type.value.replace(/^[PS]/, (c) => c.toLowerCase())} ilə maraqlanıram. Boş yer və qiymət barədə məlumat verərdiniz.`;
   }
   $('#send-wa').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg.value)}`;
 }

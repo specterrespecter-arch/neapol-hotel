@@ -33,6 +33,8 @@
   "checkinTime": "14:00",
   "checkoutTime": "12:00",
   "petsAllowed": false,
+  "starRating": { "@type": "Rating", "ratingValue": "4" },
+  "hasMenu": "https://specterrespecter-arch.github.io/neapol-hotel/#menyu",
   "sameAs": ["https://www.instagram.com/neapolhotelbaku/", "https://www.facebook.com/NeapolHotelBaku/"]
 }
 </script>
@@ -57,6 +59,9 @@
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.500-5.800 6.500-11a6.500 6.500 0 10-13 0C5.500 15.200 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.600"/><circle cx="12" cy="10" r="2.300" fill="none" stroke="currentColor" stroke-width="1.600"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.300l2.950 6.250 6.850.900-5 4.750 1.250 6.800L12 17.700 5.950 21l1.250-6.800-5-4.750 6.850-.900z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.500v13M5.500 12h13" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.500 12h13" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
@@ -72,6 +77,7 @@
   <nav class="nav wrap" aria-label="Əsas menyu">
     <div class="nav-links">
       <a href="#kotteclar">Kotteclər</a>
+      <a href="#menyu">Menyu</a>
       <a href="#xidmatlar">Xidmətlər</a>
       <a href="#suallar">Suallar</a>
     </div>
@@ -79,7 +85,7 @@
   </nav>
 
   <div class="hero-foot wrap">
-    <h1><span class="visually-hidden">Neapol Villas & Rooms: </span><span class="line"><span>Bakıdan 14 km,</span></span> <span class="line"><span>hər şeydən uzaq</span></span></h1>
+    <h1><span class="visually-hidden">Neapol Villas & Rooms: </span><span class="line"><span>Şəhərə yaxın,</span></span> <span class="line"><span>hər şeydən uzaq istirahət.</span></span></h1>
     <form class="stay" id="stay">
       <label><span>Giriş</span><input type="date" name="in"></label>
       <label><span>Çıxış</span><input type="date" name="out"></label>
@@ -90,11 +96,15 @@
 
 <main id="main">
 
-  <section class="story wrap">
-    <p class="label">Haqqımızda</p>
-    <p class="story-note">Google-da qonaqlar bizi <strong>4,2 ★</strong> ilə qiymətləndirib, Instagram-da isə <strong>67 mindən çox</strong> izləyicimiz var.</p>
-    <p class="story-text" data-ink>Neapol Bakı-Sumqayıt yolunda özəl kotteclər və otaqlardır. Maşınınız öz qarajınızda, siz öz kottecinizdə. Qalan hər şeyi otağınıza biz gətiririk.</p>
-    <a class="btn-line" href="#kotteclar">Kotteclərə bax <i><svg><use href="#i-arrow"/></svg></i></a>
+  <section class="story" id="haqqimizda">
+    <div class="story-pin">
+      <div class="story-grid wrap">
+        <p class="label">Haqqımızda</p>
+        <p class="story-text" data-ink>Neapol Hotel Bakı-Sumqayıt yolunda VIP və Premium kotteclər və standart otaqlarla xidmətinizdədir. Maşınınız öz qarajınızda, siz öz kottecinizdə. Qalan hər şeyi 7/24 otağınıza biz gətiririk.</p>
+        <div class="stars" role="img" aria-label="4 ulduzlu hotel"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+        <a class="btn-line" href="#kotteclar">Kotteclərə bax <i><svg><use href="#i-arrow"/></svg></i></a>
+      </div>
+    </div>
   </section>
 
   <section class="types" id="kotteclar">
@@ -133,12 +143,39 @@
     </div>
     <ul class="rail" id="rail" tabindex="0" aria-label="Xidmətlər">
       <li data-soft><img src="assets/img/qaraj.webp" alt="" loading="lazy" width="900" height="600"><div><strong>Özəl qaraj</strong><b>Premium</b></div><p>Maşınınız yalnız sizin qarajda qalır</p></li>
-      <li data-soft><img src="assets/img/servis.webp" alt="" loading="lazy" width="900" height="600"><div><strong>Otaq servisi</strong><b>24 saat</b></div><p>Sifarişiniz qapınıza gətirilir</p></li>
+      <li data-soft><img src="assets/img/servis.webp" alt="" loading="lazy" width="900" height="600"><div><strong>Otaq servisi</strong><b>7/24</b></div><p>Sifarişiniz qapınıza gətirilir</p></li>
       <li data-soft><img src="assets/img/guzgu.webp" alt="" loading="lazy" width="800" height="1200"><div><strong>Güzgülü yataq otağı</strong><b>Premium</b></div><p>Premium kotteclərin özəl interyeri</p></li>
       <li data-soft><img src="assets/img/menyu.webp" alt="" loading="lazy" width="800" height="1067"><div><strong>Mətbəx</strong><b>Menyu üzrə</b></div><p>Şam yeməyi öz kottecinizdə</p></li>
       <li data-soft><img src="assets/img/parkinq.webp" alt="" loading="lazy" width="800" height="1000"><div><strong>Dayanacaq</strong><b>Ərazidə</b></div><p>Bütün qonaqlar üçün rahat yer</p></li>
       <li data-soft><img src="assets/img/yeniil.webp" alt="" loading="lazy" width="800" height="1200"><div><strong>Yeni il gecəsi</strong><b>31 dekabr</b></div><p>Bayram axşamını kottecdə qarşılayın</p></li>
     </ul>
+  </section>
+
+  <section class="menu" id="menyu">
+    <div class="wrap">
+      <div class="head">
+        <h2 data-lines><span class="line"><span>Yeməyi kottecinizə</span></span> <span class="line"><span>sifariş edin</span></span></h2>
+        <p>Seçin, səbətə atın, WhatsApp ilə göndərin.</p>
+      </div>
+      <div class="menu-grid">
+        <div>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Menyu bölmələri"></div>
+          <ul class="dishes" id="dishes" role="tabpanel"></ul>
+        </div>
+        <form class="cart" id="cart" aria-labelledby="cart-title">
+          <div class="cart-top"><h3 id="cart-title">Səbət</h3><button type="button" id="cart-clear" hidden>Boşalt</button></div>
+          <p class="cart-empty" id="cart-empty">Hələ boşdur. Bəyəndiyiniz yeməyin yanındakı + düyməsini basın.</p>
+          <ul class="cart-list" id="cart-list"></ul>
+          <div class="cart-order" id="cart-order" hidden>
+            <p class="cart-sum"><span>Cəmi</span><strong id="cart-total"></strong></p>
+            <label>Kottec və ya otaq nömrəsi<input name="room" type="text" autocomplete="off" maxlength="40" required></label>
+            <label>Qeyd (istəyə görə)<input name="note" type="text" autocomplete="off" maxlength="200" placeholder="Məsələn, soğansız"></label>
+            <button class="btn" type="submit">Sifarişi WhatsApp-a göndər</button>
+            <p class="cart-hint" id="cart-hint" role="status">Hazırlanma vaxtını və yekun məbləği hotel mesajda təsdiqləyir.</p>
+          </div>
+        </form>
+      </div>
+    </div>
   </section>
 
   <section class="call">
@@ -152,13 +189,13 @@
 
     <div class="near" aria-label="Yaxınlıqdakı yerlər">
       <ul>
-        <li>Torry Park <b>2 km</b></li><li>Xırdalan <b>4 km</b></li><li>Bakı <b>14 km</b></li><li>Hava limanı <b>27 km</b></li>
+        <li>Xırdalan <b>8 km</b></li><li>Bakı <b>14 km</b></li><li>Heydər Əliyev Mərkəzi <b>21 km</b></li><li>Hava limanı <b>40 km</b></li>
       </ul>
       <ul aria-hidden="true">
-        <li>Torry Park <b>2 km</b></li><li>Xırdalan <b>4 km</b></li><li>Bakı <b>14 km</b></li><li>Hava limanı <b>27 km</b></li>
+        <li>Xırdalan <b>8 km</b></li><li>Bakı <b>14 km</b></li><li>Heydər Əliyev Mərkəzi <b>21 km</b></li><li>Hava limanı <b>40 km</b></li>
       </ul>
       <ul aria-hidden="true">
-        <li>Torry Park <b>2 km</b></li><li>Xırdalan <b>4 km</b></li><li>Bakı <b>14 km</b></li><li>Hava limanı <b>27 km</b></li>
+        <li>Xırdalan <b>8 km</b></li><li>Bakı <b>14 km</b></li><li>Heydər Əliyev Mərkəzi <b>21 km</b></li><li>Hava limanı <b>40 km</b></li>
       </ul>
     </div>
 
@@ -179,20 +216,22 @@
 
   <section class="words">
     <div class="wrap words-grid">
+      <div class="deck" id="deck">
+        <a href="https://www.instagram.com/p/DOjPWe6jBSb/" target="_blank" rel="noopener" data-pos="0"><img src="assets/img/ig-1.jpg" alt="Çay süfrəsi: çaydandan armudu stəkana çay süzülür" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/C7CYpgxNRfA/" target="_blank" rel="noopener" data-pos="1" tabindex=-1><img src="assets/img/ig-2.jpg" alt="Otaqda səhər yeməyi: xalatlı qonaq çarpayıda meyvə tabağı ilə" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DdRsLassn1W/" target="_blank" rel="noopener" data-pos="2" tabindex=-1><img src="assets/img/ig-3.jpg" alt="Kottecdə şam yeməyi, arxada kamin" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DdeizlADOQd/" target="_blank" rel="noopener" data-pos="3" tabindex=-1><img src="assets/img/ig-4.jpg" alt="Premium kottecin yataq otağı" loading="lazy"></a>
+        <a href="https://www.instagram.com/p/DdeioScjK11/" target="_blank" rel="noopener" data-pos="4" tabindex=-1><img src="assets/img/ig-5.jpg" alt="Standart otağın interyeri" loading="lazy"></a>
+      </div>
       <div class="words-side">
         <p class="label">Instagram-dan</p>
         <p class="words-lead">Kotteclərdən yeni kadrları <a href="https://www.instagram.com/neapolhotelbaku/" target="_blank" rel="noopener">@neapolhotelbaku</a> səhifəmizdə paylaşırıq.</p>
-        <div class="arrows">
-          <button type="button" data-word="-1" aria-label="Əvvəlki paylaşım"><svg><use href="#i-left"/></svg></button>
-          <button type="button" data-word="1" aria-label="Növbəti paylaşım"><svg><use href="#i-right"/></svg></button>
-        </div>
       </div>
-      <svg class="quote" viewBox="0 0 64 44" aria-hidden="true"><path d="M26 2C12 5 3 15 3 29c0 8 5 13 12 13 6 0 11-5 11-11S22 20 16 20c-1 0-2 0-3 .400C14.500 14 19 9.500 27 7zM60 2C46 5 37 15 37 29c0 8 5 13 12 13 6 0 11-5 11-11s-4-11-10-11c-1 0-2 0-3 .400C48.500 14 53 9.500 61 7z" fill="currentColor"/></svg>
       <div class="slides" aria-live="polite">
         <figure class="slide on">
-          <blockquote>Hər kottecin öz hekayəsi var.</blockquote>
-          <p>Premium, VIP və standart: kateqoriyanı özünüz seçirsiniz.</p>
-          <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>neapolhotelbaku<a href="https://www.instagram.com/p/DdRsLassn1W/" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
+          <blockquote>Kotteclərimizdə evinizdəki kimi doğmalıq var.</blockquote>
+          <p>Güzgülü yataq otaqları, özəl qarajlar və tam şəxsi məkan.</p>
+          <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>neapolhotelbaku<a href="https://www.instagram.com/p/DOjPWe6jBSb/" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
         </figure>
         <figure class="slide" inert>
           <blockquote>Seçici insanlar üçün xüsusi bir hotel.</blockquote>
@@ -200,10 +239,24 @@
           <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>neapolhotelbaku<a href="https://www.instagram.com/p/C7CYpgxNRfA/" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
         </figure>
         <figure class="slide" inert>
-          <blockquote>Kotteclərimizdə evinizdəki kimi doğmalıq var.</blockquote>
-          <p>Güzgülü yataq otaqları, özəl qarajlar və tam şəxsi məkan.</p>
-          <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>neapolhotelbaku<a href="https://www.instagram.com/p/DOjPWe6jBSb/" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
+          <blockquote>Hər kottecin öz hekayəsi var.</blockquote>
+          <p>Premium, VIP və standart: kateqoriyanı özünüz seçirsiniz.</p>
+          <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>neapolhotelbaku<a href="https://www.instagram.com/p/DdRsLassn1W/" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
         </figure>
+        <figure class="slide" inert>
+          <blockquote>Özəl qarajlı premium kotteclərimizdə dincəlin!</blockquote>
+          <p>Dəri başlıqlı çarpayı, taxta divar və yumşaq işıq.</p>
+          <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>neapolhotelbaku<a href="https://www.instagram.com/p/DdeizlADOQd/" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
+        </figure>
+        <figure class="slide" inert>
+          <blockquote>Standart otaqlarımızda belə istirahətiniz ideal olsun!</blockquote>
+          <p>TV, iş masası, qarderob və geniş çarpayı.</p>
+          <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>neapolhotelbaku<a href="https://www.instagram.com/p/DdeioScjK11/" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
+        </figure>
+      </div>
+      <div class="arrows">
+        <button type="button" data-word="-1" aria-label="Əvvəlki paylaşım"><svg><use href="#i-left"/></svg></button>
+        <button type="button" data-word="1" aria-label="Növbəti paylaşım"><svg><use href="#i-right"/></svg></button>
       </div>
     </div>
   </section>
@@ -218,7 +271,7 @@
         <div class="q open"><h3><button type="button" aria-expanded="true" aria-controls="a1">Necə rezervasiya edim?<svg aria-hidden="true"><use href="#i-down"/></svg></button></h3><div class="a" id="a1"><p>Zəng edin və ya Instagram-da mesaj yazın. Giriş tarixini, neçə gecə qalacağınızı və kateqoriyanı bildirin, boş yerləri dəqiqləşdirək.</p></div></div>
         <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a2">Giriş və çıxış saatları necədir?<svg aria-hidden="true"><use href="#i-down"/></svg></button></h3><div class="a" id="a2"><p>Giriş saat 14:00-dan sonra, çıxış saat 12:00-dək.</p></div></div>
         <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a3">Hansı kotteclərdə özəl qaraj var?<svg aria-hidden="true"><use href="#i-down"/></svg></button></h3><div class="a" id="a3"><p>Premium kotteclər özəl qarajlıdır. Digər kateqoriyalar üçün rezervasiya zamanı soruşun.</p></div></div>
-        <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a4">Otağa yemək sifariş etmək olar?<svg aria-hidden="true"><use href="#i-down"/></svg></button></h3><div class="a" id="a4"><p>Bəli. Otaq servisi 24 saat işləyir, menyu Instagram səhifəmizdə MENU bölməsindədir.</p></div></div>
+        <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a4">Otağa yemək sifariş etmək olar?<svg aria-hidden="true"><use href="#i-down"/></svg></button></h3><div class="a" id="a4"><p>Bəli, otaq servisi 7/24 işləyir. Yeməkləri <a href="#menyu">menyudan</a> seçib WhatsApp ilə sifariş edin.</p></div></div>
         <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a5">Ev heyvanı ilə gəlmək olar?<svg aria-hidden="true"><use href="#i-down"/></svg></button></h3><div class="a" id="a5"><p>Xeyr, ev heyvanları qəbul edilmir.</p></div></div>
         <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a6">Bir gecə neçəyədir?<svg aria-hidden="true"><use href="#i-down"/></svg></button></h3><div class="a" id="a6"><p>Qiymət kateqoriyadan və tarixdən asılıdır. Tarixi yazın, dəqiq məbləği bildirək.</p></div></div>
       </div>
@@ -231,7 +284,7 @@
   <img class="foot-photo" src="assets/img/footer.webp" alt="" loading="lazy" width="2000" height="1290">
   <div class="wrap foot-in">
     <div class="foot-cta">
-      <h2 data-lines><span class="line"><span>İşıqlar yanıb,</span></span> <span class="line"><span>sizi gözləyirik</span></span></h2>
+      <h2 data-lines><span class="line"><span>Özəl qarajlı kotteciniz hazırdır,</span></span> <span class="line"><span>sizi gözləyir.</span></span></h2>
       <p>Bu gecə və ya növbəti həftə sonu üçün tarix seçin.</p>
       <button class="btn" type="button" data-book>Rezerv et</button>
     </div>
@@ -251,7 +304,6 @@
     <svg class="foot-mark" role="img" aria-label="Neapol" data-soft><use href="#wordmark"/></svg>
     <div class="foot-row foot-legal">
       <span>© 2026 Neapol Villas & Rooms</span>
-      <span>Fotolar illüstrativdir</span>
     </div>
   </div>
 </footer>
@@ -282,6 +334,9 @@
   <p class="book-hint" id="book-hint" role="status">Sorğu göndəriləndən sonra boş yeri və qiyməti otel təsdiqləyir.</p>
 </dialog>
 
+<button class="cart-pill" id="cart-pill" type="button" hidden></button>
+
+<script src="menu.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

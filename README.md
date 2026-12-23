@@ -9,7 +9,8 @@ Sayt: https://specterrespecter-arch.github.io/neapol-hotel/
 | Nə | Harada |
 | --- | --- |
 | Mətnlər, suallar, ünvan, telefonlar | `index.html` |
-| Rezervasiya (WhatsApp) nömrəsi | `script.js`, ilk sətir `PHONE` və `index.html` içində `send-wa` linki |
+| Menyu: yeməklər və qiymətlər | `menu.js` (hazırda nümunədir) |
+| Rezervasiya və sifariş (WhatsApp) nömrəsi | `script.js`, ilk sətir `PHONE` və `index.html` içində `send-wa` linki |
 | Rənglər | `styles.css`, `:root` |
 | Fotolar | `assets/img/`, eyni adla əvəz edin |
 
@@ -36,5 +37,23 @@ Fotolar Pexels-dəndir və oteli göstərmir. Otelin öz şəkilləri ilə əvə
 | `g3.webp` | https://www.pexels.com/photo/36365184/ |
 | `g4.webp` | https://www.pexels.com/photo/18372855/ |
 | `g5.webp` | https://www.pexels.com/photo/1785619/ |
-| `g6.webp` | https://www.pexels.com/photo/27440709/ |
+| `g6.webp` | https://www.pexels.com/photo/27440709/ || `menu/tike.webp` | https://www.pexels.com/photo/15388082/ |
+| `menu/lule.webp` | https://www.pexels.com/photo/7340982/ |
+| `menu/toyuq.webp` | https://www.pexels.com/photo/8104900/ |
+| `menu/qizilbaliq.webp` | https://www.pexels.com/photo/14537684/ |
+| `menu/sezar.webp` | https://www.pexels.com/photo/29935339/ |
+| `menu/terevez.webp` | https://www.pexels.com/photo/36929225/ |
+| `menu/merci.webp` | https://www.pexels.com/photo/40135526/ |
+| `menu/pendir.webp` | https://www.pexels.com/photo/34236076/ |
+| `menu/sufre.webp` | https://www.pexels.com/photo/9491135/ |
+| `menu/cigirtma.webp` | https://www.pexels.com/photo/8366622/ |
+| `menu/sucuq.webp` | https://www.pexels.com/photo/36472448/ |
+| `menu/omlet.webp` | https://www.pexels.com/photo/27617183/ |
+| `menu/paxlava.webp` | https://www.pexels.com/photo/5323489/ |
+| `menu/meyve.webp` | https://www.pexels.com/photo/33776460/ |
+| `menu/cay.webp` | https://www.pexels.com/photo/36499255/ |
+| `menu/sire.webp` | https://www.pexels.com/photo/30900665/ |
+
+`ig-1.jpg` - `ig-5.jpg` otelin öz Instagram paylaşımlarıdır (@neapolhotelbaku).
+
 Şrift: Host Grotesk (SIL Open Font License, `assets/fonts/OFL.txt`).

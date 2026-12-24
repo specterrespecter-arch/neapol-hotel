@@ -109,6 +109,10 @@ export const WORDS = {
     ru: "Автомобиль во дворе коттеджа в вечернем свете",
     en: "A car parked in the cottage yard in the evening light",
   },
+  "Gecə avtomobil kottecin açıq qarajına yaxınlaşır": {
+    ru: "Ночью автомобиль подъезжает к открытому гаражу коттеджа",
+    en: "A car approaches the cottage’s open garage at night",
+  },
   "Otaq servisi": {
     ru: "Обслуживание в номере",
     en: "Room service",
@@ -149,6 +153,10 @@ export const WORDS = {
     ru: "Ужин в вашем коттедже",
     en: "Dinner in your own cottage",
   },
+  "Kamin yanındakı masaya balıq, çörək və çay süfrəsi açılır": {
+    ru: "У камина накрывают стол: рыба, хлеб и чай",
+    en: "A table by the fireplace being set with fish, bread and tea",
+  },
   "Otaqda servis olunmuş yemək masası": {
     ru: "Накрытый стол в номере",
     en: "A dinner table laid in the room",
@@ -168,6 +176,10 @@ export const WORDS = {
   "Axşam işıqlandırılmış villa və qarajın qarşısında avtomobil": {
     ru: "Вилла с вечерней подсветкой и автомобиль перед гаражом",
     en: "A villa lit up in the evening with a car in front of the garage",
+  },
+  "Taxta divarlı örtülü dayanacaqda iki avtomobil": {
+    ru: "Два автомобиля на крытой парковке с деревянными стенами",
+    en: "Two cars in a covered parking area with wooden walls",
   },
   "Yeni il gecəsi": {
     ru: "Новогодняя ночь",
@@ -424,6 +436,10 @@ export const WORDS = {
   "Kottecin ortasında kamin olan geniş qonaq otağı": {
     ru: "Просторная гостиная коттеджа с камином в центре",
     en: "A spacious cottage living room with a fireplace in the middle",
+  },
+  "Gün batanda NEAPOL HOTEL lövhəsi və giriş qapısı": {
+    ru: "Вывеска NEAPOL HOTEL и въездные ворота на закате",
+    en: "NEAPOL HOTEL sign and entrance gate at sunset",
   },
   "Necə rezervasiya edim?": {
     ru: "Как забронировать?",
@@ -716,5 +732,17 @@ export const WORDS = {
   "Naxışlı qapı və dəhliz": {
     ru: "Дверь с узором и коридор",
     en: "Decorated door and the hallway",
+  },
+  "VIP kottecin yataq otağında güzgülü divar": {
+    ru: "Зеркальная стена в спальне VIP-коттеджа",
+    en: "Mirrored wall in a VIP cottage bedroom",
+  },
+  "VIP kottecdə şamlar və qızılgül ləçəkləri ilə vanna": {
+    ru: "Ванна со свечами и лепестками роз в VIP-коттедже",
+    en: "Bathtub with candles and rose petals in a VIP cottage",
+  },
+  "Axşam işıqları yanan kotteclər, avtomobil özəl qaraja girir": {
+    ru: "Коттеджи с вечерней подсветкой, автомобиль заезжает в личный гараж",
+    en: "Cottages lit up in the evening as a car pulls into a private garage",
   },
 };

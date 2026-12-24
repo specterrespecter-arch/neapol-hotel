@@ -106,6 +106,15 @@ h2 { font-weight: 450; font-size: clamp(1.9rem, 3.7vw, 3.4rem); line-height: 1.1
     linear-gradient(to bottom, rgb(20 32 26 / .5), transparent 45%),
     linear-gradient(to top, rgb(12 17 13 / .92), rgb(12 17 13 / .6) 24%, transparent 48%);
 }
+/* Açılış videosu: əvvəl ilk kadr görünür, video hazır olanda üstündə açılır */
+.film img, .film video { top: 0; filter: saturate(.9) brightness(.8); -webkit-mask-image: none; mask-image: none; object-position: 50% 40%; }
+.film video { position: absolute; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+.film video.on { opacity: 1; }
+.film::after {
+  background:
+    linear-gradient(to bottom, rgb(12 17 13 / .74), rgb(12 17 13 / .34) 24%, transparent 46%),
+    linear-gradient(to top, rgb(12 17 13 / .92), rgb(12 17 13 / .62) 22%, transparent 44%);
+}
 .hero-mark {
   position: absolute; right: var(--pad); top: 104px; width: min(66vw, 1080px); aspect-ratio: 766 / 206;
   color: #f1e3b8; opacity: .5;
@@ -255,12 +264,12 @@ h1 { font-weight: 450; font-size: clamp(2.4rem, 4vw, 4.1rem); line-height: 1.1; 
 @keyframes slide { to { transform: translateX(-33.3333%); } }
 
 .drift { position: relative; margin-top: clamp(36px, 4vw, 60px); height: clamp(330px, 31vw, 440px); }
-.drift-track { position: absolute; inset: 0 auto auto 0; display: flex; width: max-content; animation: drift 80s linear infinite; }
-.drift-track > div { display: flex; gap: clamp(18px, 3vw, 48px); padding-right: clamp(18px, 3vw, 48px); }
-.drift-track img { width: clamp(180px, 20vw, 290px); aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
-.drift-track img:nth-child(3n + 1) { margin-top: 8%; }
-.drift-track img:nth-child(3n + 2) { margin-top: 3%; }
-.drift-track img:nth-child(3n) { margin-top: 5.5%; }
+.drift-track { --w: clamp(180px, 20vw, 290px); --g: clamp(18px, 3vw, 48px); --step: calc(var(--w) + var(--g)); position: absolute; inset: 0 auto auto 0; display: flex; width: max-content; animation: drift 80s linear infinite; }
+.drift-track > div { display: flex; gap: var(--g); padding-right: var(--g); }
+.drift-track img { width: var(--w); aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.drift-track img:nth-child(3n + 1) { margin-top: calc(var(--step) * .48); }
+.drift-track img:nth-child(3n + 2) { margin-top: calc(var(--step) * .18); }
+.drift-track img:nth-child(3n) { margin-top: calc(var(--step) * .33); }
 @keyframes drift { to { transform: translateX(-50%); } }
 
 .ask {
@@ -452,6 +461,12 @@ h1 { font-weight: 450; font-size: clamp(2.4rem, 4vw, 4.1rem); line-height: 1.1; 
   .hero-foot { flex-direction: column; align-items: flex-start; gap: 26px; }
 }
 
+@media (max-width: 760px), (orientation: portrait) {
+  /* Lövhə dar ekrana tam sığsın deyə video öz nisbətində qalır, aşağısı fona qarışır */
+  .film { background: var(--deep); }
+  .film img, .film video { top: 96px; height: auto; aspect-ratio: 8 / 9; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 70%, transparent); }
+}
+
 @media (max-width: 760px) {
   .hero-mark { left: var(--pad); right: auto; width: calc(100vw - 2 * var(--pad)); top: 124px; opacity: .62; }
   .nav { flex-wrap: wrap; row-gap: 4px; padding-block: 12px 6px; }
@@ -487,8 +502,7 @@ h1 { font-weight: 450; font-size: clamp(2.4rem, 4vw, 4.1rem); line-height: 1.1; 
 
   .drift { height: 460px; }
   .ask { height: 270px; box-shadow: 0 0 0 10px #fff; }
-  .drift-track { top: 190px; }
-  .drift-track img { width: 210px; }
+  .drift-track { --w: 210px; top: 190px; }
 
   .words-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .words-side { order: 0; } .deck { order: 1; grid-row: auto; justify-self: start; width: 78%; margin: 6px 0 44px 2%; } .slides { order: 2; } .words .arrows { order: 3; }

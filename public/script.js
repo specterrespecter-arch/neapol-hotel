@@ -52,12 +52,13 @@ if (!calm && ink) {
 /* Hero fotosu: yaxın plandan başlayır, skrolla uzaqlaşır */
 const hero = $('.hero');
 const photo = $('.hero-photo');
+const zoom = $('.film') ? 0.05 : 0.16; // videoda lövhə kənardan kəsilməsin
 let queued = false;
 function onScroll() {
   queued = false;
   const vh = innerHeight;
   if (scrollY < hero.offsetHeight) {
-    photo.style.transform = `scale(${1.16 - 0.16 * clamp(scrollY / (hero.offsetHeight * 0.55))})`;
+    photo.style.transform = `scale(${1 + zoom - zoom * clamp(scrollY / (hero.offsetHeight * 0.55))})`;
   }
   if (!ink) return;
   // Bölmə kilidli olanda mətn skrolla dolur, son 8% isə dolmuş halda qalır
@@ -74,6 +75,38 @@ if (!calm) {
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
+}
+
+/* Açılış videosu: səhifə tam yüklənəndən sonra arxa planda gətirilir.
+   Server hissə-hissə yükləməni vermir, Safari isə onsuz videonu açmır, ona görə fayl bütöv alınır. */
+const film = $('.film');
+const net = navigator.connection;
+if (film && !calm && !net?.saveData && net?.effectiveType !== 'slow-2g') {
+  let video = null;
+  const visible = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) video?.pause();
+    else if (video) video.play().catch(() => {});
+    else load();
+  });
+  async function load() {
+    video = document.createElement('video');
+    video.muted = video.loop = video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('aria-hidden', 'true');
+    video.tabIndex = -1;
+    video.disablePictureInPicture = true;
+    try {
+      const r = await fetch(matchMedia('(max-width: 760px), (orientation: portrait)').matches ? film.dataset.videoSmall : film.dataset.video, { priority: 'low' });
+      if (!r.ok) throw new Error(r.status);
+      video.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'video/mp4' }));
+      video.addEventListener('playing', () => video.classList.add('on'), { once: true });
+      film.append(video);
+      if (scrollY < hero.offsetHeight) await video.play();
+    } catch { /* video açılmasa, ilk kadr şəkil kimi qalır */ }
+  }
+  const start = () => (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => visible.observe(hero), { timeout: 2000 });
+  if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 }
 
 /* Xidmət karuseli */

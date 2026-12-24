@@ -195,7 +195,7 @@ ${near ? `
     </div>
 ` : ''}
     <div class="drift" data-soft>
-      <div class="drift-track" aria-hidden="true">
+      <div class="drift-track" style="animation-duration:${c.call.gallery.length * 13}s" aria-hidden="true">
         <div>${drift}</div>
         <div>${drift}</div>
       </div>
@@ -284,6 +284,8 @@ export function renderPage(content, { build = '', preview = false, lang = 'az' }
   const ga = /^G-[A-Z0-9]+$/i.test(s.ga || '') ? s.ga : '';
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.lat && k.lng ? `Neapol Hotel ${k.lat},${k.lng}` : `Neapol Hotel ${k.address}`)}`;
 
+  // Açılış videosu: söndürülübsə və ya köhnə versiyada yoxdursa, əvvəlki foto göstərilir
+  const film = c.hero.video?.src && c.hero.video.poster && c.hero.video.on !== false ? c.hero.video : null;
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -320,9 +322,11 @@ ${SPRITE}
 <a class="skip" href="#main">${t.skip}</a>
 
 <header class="hero" id="top">
-  <div class="hero-photo">
+  ${film ? `<div class="hero-photo film" data-video="${esc(file(film.src))}" data-video-small="${esc(file(film.small || film.src))}">
+    <picture><source media="(max-width: 760px), (orientation: portrait)" srcset="${esc(file(film.posterSmall || film.poster))}"><img src="${esc(file(film.poster))}" width="1280" height="720" alt="${esc(film.alt)}" fetchpriority="high"></picture>
+  </div>` : `<div class="hero-photo">
     <img src="${esc(file(c.hero.image.src))}"${c.hero.image.small ? ` srcset="${esc(file(c.hero.image.small))} 1200w, ${esc(file(c.hero.image.src))} ${+c.hero.image.w || 2400}w" sizes="(max-width: 700px) 170vw, 110vw"` : ''} width="${+c.hero.image.w || 2400}" height="${+c.hero.image.h || 1600}" alt="${esc(c.hero.image.alt)}" fetchpriority="high">
-  </div>
+  </div>`}
   <svg class="hero-mark" aria-hidden="true"><use href="#wordmark"/></svg>
 
   <nav class="nav wrap" aria-label="${t.nav}">

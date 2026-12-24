@@ -54,6 +54,14 @@
       "w": 2400,
       "h": 1600,
       "small": "assets/img/hero-m.webp"
+    },
+    "video": {
+      "on": true,
+      "src": "assets/video/qaraj.mp4",
+      "small": "assets/video/qaraj-m.mp4",
+      "poster": "assets/img/hero-qaraj.webp",
+      "posterSmall": "assets/img/hero-qaraj-m.webp",
+      "alt": "Axşam işıqları yanan kotteclər, avtomobil özəl qaraja girir"
     }
   },
   "about": {
@@ -534,10 +542,10 @@
         "badge": "Premium və VIP",
         "text": "Maşınınız yalnız sizin qarajda qalır",
         "image": {
-          "src": "assets/img/qaraj.webp",
-          "alt": "Kottecin həyətində axşam işığında dayanmış avtomobil",
+          "src": "assets/img/ozel-qaraj.webp",
+          "alt": "Gecə avtomobil kottecin açıq qarajına yaxınlaşır",
           "w": 900,
-          "h": 600
+          "h": 829
         }
       },
       {
@@ -556,10 +564,10 @@
         "badge": "Hamısında",
         "text": "Premium və VIP kotteclərdə, standart otaqlarda",
         "image": {
-          "src": "assets/img/guzgu.webp",
-          "alt": "Güzgülü divardan görünən yataq otağı",
-          "w": 800,
-          "h": 1200
+          "src": "assets/img/guzgulu-otaq.webp",
+          "alt": "VIP kottecin yataq otağında güzgülü divar",
+          "w": 900,
+          "h": 828
         }
       },
       {
@@ -567,8 +575,8 @@
         "badge": "VIP",
         "text": "VIP kotteclərdə vanna otağı da var",
         "image": {
-          "src": "assets/img/vanna.webp",
-          "alt": "Taxta divarın qarşısında ağ vanna",
+          "src": "assets/img/vanna-otagi.webp",
+          "alt": "VIP kottecdə şamlar və qızılgül ləçəkləri ilə vanna",
           "w": 900,
           "h": 828
         }
@@ -578,10 +586,10 @@
         "badge": "Menyu üzrə",
         "text": "Şam yeməyi öz kottecinizdə",
         "image": {
-          "src": "assets/img/menyu.webp",
-          "alt": "Otaqda servis olunmuş yemək masası",
-          "w": 800,
-          "h": 1067
+          "src": "assets/img/metbex.webp",
+          "alt": "Kamin yanındakı masaya balıq, çörək və çay süfrəsi açılır",
+          "w": 900,
+          "h": 829
         }
       },
       {
@@ -589,10 +597,10 @@
         "badge": "Ərazidə",
         "text": "Bütün qonaqlar üçün rahat yer",
         "image": {
-          "src": "assets/img/parkinq.webp",
-          "alt": "Axşam işıqlandırılmış villa və qarajın qarşısında avtomobil",
-          "w": 800,
-          "h": 1000
+          "src": "assets/img/dayanacaq.webp",
+          "alt": "Taxta divarlı örtülü dayanacaqda iki avtomobil",
+          "w": 900,
+          "h": 829
         }
       },
       {
@@ -867,50 +875,50 @@
     "gallery": [
       {
         "image": {
-          "src": "assets/img/g1.webp",
-          "alt": "",
-          "w": 700,
-          "h": 467
-        }
-      },
-      {
-        "image": {
-          "src": "assets/img/g2.webp",
+          "src": "assets/img/n2.webp",
           "alt": "",
           "w": 600,
-          "h": 900
+          "h": 600
         }
       },
       {
         "image": {
-          "src": "assets/img/g3.webp",
+          "src": "assets/img/n1.webp",
           "alt": "",
           "w": 600,
-          "h": 800
+          "h": 600
         }
       },
       {
         "image": {
-          "src": "assets/img/g4.webp",
+          "src": "assets/img/n3.webp",
           "alt": "",
           "w": 600,
-          "h": 900
+          "h": 600
         }
       },
       {
         "image": {
-          "src": "assets/img/g5.webp",
-          "alt": "",
-          "w": 700,
-          "h": 492
-        }
-      },
-      {
-        "image": {
-          "src": "assets/img/g6.webp",
+          "src": "assets/img/n4.webp",
           "alt": "",
           "w": 600,
-          "h": 900
+          "h": 600
+        }
+      },
+      {
+        "image": {
+          "src": "assets/img/n5.webp",
+          "alt": "",
+          "w": 600,
+          "h": 600
+        }
+      },
+      {
+        "image": {
+          "src": "assets/img/n6.webp",
+          "alt": "",
+          "w": 600,
+          "h": 600
         }
       }
     ]
@@ -977,10 +985,10 @@
   "faq": {
     "title": "Gəlməzdən əvvəl\nbilmək istədikləriniz",
     "image": {
-      "src": "assets/img/faq.webp",
-      "alt": "Kottecin ortasında kamin olan geniş qonaq otağı",
-      "w": 1200,
-      "h": 900
+      "src": "assets/img/giris.webp",
+      "alt": "Gün batanda NEAPOL HOTEL lövhəsi və giriş qapısı",
+      "w": 1000,
+      "h": 893
     },
     "items": [
       {
@@ -1013,10 +1021,10 @@
     "title": "Özəl qarajlı kotteciniz hazırdır,\nsizi gözləyir.",
     "text": "Bu gecə və ya növbəti həftə sonu üçün tarix seçin.",
     "image": {
-      "src": "assets/img/footer.webp",
+      "src": "assets/img/son.webp",
       "alt": "",
       "w": 2000,
-      "h": 1301
+      "h": 1125
     }
   }
 }

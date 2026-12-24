@@ -28,4 +28,4 @@ npm run deploy
 
 Kottec kodları və parollar heç vaxt bu repoya yazılmır.
 
-Fotolar Pexels-dən şərti fotolardır. QR kod kitabxanası: qrcode-generator (MIT, Kazuhiko Arase). Şriftlər: Host Grotesk və kiril hərfləri üçün Onest (OFL).
+Kottec, həyət və qaraj fotoları hotelindir, qalan bir hissəsi Pexels-dən şərti fotolardır. QR kod kitabxanası: qrcode-generator (MIT, Kazuhiko Arase). Şriftlər: Host Grotesk və kiril hərfləri üçün Onest (OFL).

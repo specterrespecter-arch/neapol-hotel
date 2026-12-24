@@ -405,6 +405,14 @@ h1 { font-weight: 450; font-size: clamp(2.4rem, 4vw, 4.1rem); line-height: 1.1; 
 .chips input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
 .book-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .book-dates input, .book textarea { display: block; width: 100%; min-width: 0; margin-top: 6px; padding: 11px 14px; border: 1px solid #8b948d; border-radius: 12px; color: var(--ink); background: #fff; font-size: 1rem; }
+/* iPhone öz tarix üslubunda sahəni sütundan daşırır: üslub söndürülür, sahə sütununda qalır */
+.book-dates label { min-width: 0; }
+.book-dates input, .stay input { -webkit-appearance: none; appearance: none; box-sizing: border-box; max-width: 100%; }
+@supports (-webkit-touch-callout: none) {
+  .book-dates input { display: flex; align-items: center; min-height: 50px; }
+  .stay input { min-height: 1.3em; }
+}
+.book-dates input::-webkit-date-and-time-value, .stay input::-webkit-date-and-time-value { margin: 0; text-align: left; }
 .book textarea { resize: vertical; line-height: 1.45; }
 .book-msg { display: block; margin-top: 18px; }
 .book-send { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }

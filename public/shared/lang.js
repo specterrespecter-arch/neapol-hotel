@@ -78,7 +78,7 @@ export const UI = {
     sep: ',',
     page: {
       skip: 'Əsas məzmuna keç', nav: 'Əsas menyu', langs: 'Saytın dili', types: 'Kotteclər', menu: 'Menyu', perks: 'Xidmətlər', faq: 'Suallar',
-      book: 'Rezerv et', in: 'Giriş', out: 'Çıxış', vacancy: 'Boş yer soruş', about: 'Haqqımızda', stars: '{n} ulduzlu hotel', seeTypes: 'Kotteclərə bax', askPrice: 'Qiymət soruş',
+      book: 'Rezerv et', in: 'Giriş', out: 'Çıxış', vacancy: 'Boş yer soruş', about: 'Haqqımızda', stars: '{n} ulduzlu hotel', seeTypes: 'Kotteclərə bax', askPrice: 'Qiymət soruş', photos: '{n} foto', photoView: 'Fotolar', prevPhoto: 'Əvvəlki foto', nextPhoto: 'Növbəti foto',
       prevPerk: 'Əvvəlki xidmətlər', nextPerk: 'Növbəti xidmətlər', groups: 'Menyu bölmələri', gone: 'Bitib',
       cart: 'Səbət', clear: 'Boşalt', empty: 'Hələ boşdur. Bəyəndiyiniz yeməyin yanındakı + düyməsini basın.', total: 'Cəmi', code: 'Kottecin kodu', note: 'Qeyd (istəyə görə)', noteHint: 'Məsələn, soğansız',
       send: 'Sifarişi WhatsApp-a göndər', cartHint: 'Hazırlanma vaxtını və yekun məbləği hotel mesajda təsdiqləyir.',
@@ -104,7 +104,7 @@ export const UI = {
     sep: ',',
     page: {
       skip: 'Перейти к содержанию', nav: 'Главное меню', langs: 'Язык сайта', types: 'Коттеджи', menu: 'Меню', perks: 'Услуги', faq: 'Вопросы',
-      book: 'Забронировать', in: 'Заезд', out: 'Выезд', vacancy: 'Узнать о наличии', about: 'О нас', stars: 'Отель, звёзд: {n}', seeTypes: 'Смотреть коттеджи', askPrice: 'Узнать цену',
+      book: 'Забронировать', in: 'Заезд', out: 'Выезд', vacancy: 'Узнать о наличии', about: 'О нас', stars: 'Отель, звёзд: {n}', seeTypes: 'Смотреть коттеджи', askPrice: 'Узнать цену', photos: '{n} фото', photoView: 'Фотографии', prevPhoto: 'Предыдущее фото', nextPhoto: 'Следующее фото',
       prevPerk: 'Предыдущие услуги', nextPerk: 'Следующие услуги', groups: 'Разделы меню', gone: 'Закончилось',
       cart: 'Корзина', clear: 'Очистить', empty: 'Пока пусто. Нажмите + рядом с блюдом, которое вам понравилось.', total: 'Итого', code: 'Код коттеджа', note: 'Пожелания (необязательно)', noteHint: 'Например, без лука',
       send: 'Отправить заказ в WhatsApp', cartHint: 'Время приготовления и итоговую сумму отель подтвердит в переписке. Текст заказа будет на азербайджанском, чтобы персонал сразу его понял.',
@@ -130,7 +130,7 @@ export const UI = {
     sep: '.',
     page: {
       skip: 'Skip to main content', nav: 'Main menu', langs: 'Site language', types: 'Cottages', menu: 'Menu', perks: 'Services', faq: 'Questions',
-      book: 'Book now', in: 'Check-in', out: 'Check-out', vacancy: 'Check availability', about: 'About us', stars: '{n}-star hotel', seeTypes: 'See the cottages', askPrice: 'Ask for a price',
+      book: 'Book now', in: 'Check-in', out: 'Check-out', vacancy: 'Check availability', about: 'About us', stars: '{n}-star hotel', seeTypes: 'See the cottages', askPrice: 'Ask for a price', photos: '{n} photos', photoView: 'Photos', prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
       prevPerk: 'Previous services', nextPerk: 'Next services', groups: 'Menu sections', gone: 'Sold out',
       cart: 'Your basket', clear: 'Empty it', empty: 'Nothing here yet. Tap + next to a dish you like.', total: 'Total', code: 'Cottage code', note: 'Note (optional)', noteHint: 'For example, no onions',
       send: 'Send the order on WhatsApp', cartHint: 'The hotel confirms the preparation time and the final amount in the chat. The order text is in Azerbaijani so the staff can read it right away.',

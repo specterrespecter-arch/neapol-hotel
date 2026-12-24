@@ -15,6 +15,35 @@ const icon = (n, hide) => `<svg${hide ? ' aria-hidden="true"' : ''}><use href="#
 const file = (s) => (!s || /^(https?:|\/|data:|blob:)/.test(s) ? s : `/${s}`);
 const img = (p, { alt = true, lazy = true, cls = '', soft = false } = {}) =>
   `<img${cls ? ` class="${cls}"` : ''} src="${esc(file(p?.src))}" alt="${alt ? esc(p?.alt) : ''}"${lazy ? ' loading="lazy"' : ''}${p?.w ? ` width="${+p.w}" height="${+p.h}"` : ''}${soft ? ' data-soft' : ''}>`;
+/* Otaq fotoları: kart kollaj pəncərəsini açır. Fotosu olmayan kateqoriya birbaşa rezervasiyanı açır. */
+const shots = (t) => (t.gallery || []).map((g) => g.image).filter((p) => p?.src);
+// Hansı foto iri (2x2), hansı enli (2x1) olsun: 4 və 2 sütunda boş xana qalmasın deyə sayılır
+export function mosaic(n) {
+  if (n < 3) return Array(n).fill('big');
+  const big = n >= 10 ? [0, 7] : [0];
+  const wide = (4 - ((n + big.length * 3) % 4)) % 4;
+  const from = Math.max(1, n - 3);
+  return Array.from({ length: n }, (_, i) => (big.includes(i) ? 'big' : i >= from && i < from + wide ? 'wide' : ''));
+}
+const gallery = (t, i, w) => {
+  const all = shots(t);
+  const size = mosaic(all.length);
+  return `
+<dialog class="gal" id="gal-${i}" aria-labelledby="gal-${i}-title">
+  <div class="gal-top">
+    <div><h2 id="gal-${i}-title">${esc(t.title)}</h2><p>${esc(t.text)}</p></div>
+    <button class="btn" type="button" data-book="${esc(t.booking)}">${w.book}</button>
+    <form method="dialog"><button class="gal-x" aria-label="${w.close}">${icon('close')}</button></form>
+  </div>
+  <div class="gal-in"><ul class="mosaic">
+${all.map((p, n) => {
+    const small = esc(file(p.small || p.src)), full = esc(file(p.src));
+    return `    <li${size[n] ? ` class="${size[n]}"` : ''} style="--i:${n}"><button type="button" data-full="${full}"><img src="${small}"${size[n] && p.small ? ` srcset="${small} 540w, ${full} ${+p.w || 1080}w" sizes="(max-width: 700px) 100vw, 600px"` : ''} alt="${esc(p.alt)}" loading="lazy" width="${+p.w || 1080}" height="${+p.h || 1350}"></button></li>`;
+  }).join('\n')}
+  </ul></div>
+</dialog>
+`;
+};
 export const money = (n, sep = ',') => {
   const v = Math.round(Number(n) * 100) / 100;
   return `${Number.isInteger(v) ? v : v.toFixed(2).replace('.', sep)} AZN`;
@@ -88,10 +117,10 @@ const sections = {
         <button class="btn-line" type="button" data-book>${w.askPrice} <i>${icon('arrow')}</i></button>
       </div>
       <div class="bento">
-${c.types.items.map((t, i) => `        <button class="tile${i ? '' : ' tile-big'}" type="button" data-book="${esc(t.booking)}" data-soft>
+${c.types.items.map((t, i) => `        <button class="tile${i ? '' : ' tile-big'}" type="button" ${shots(t).length ? `data-gallery="gal-${i}" aria-haspopup="dialog"` : `data-book="${esc(t.booking)}"`} data-soft>
           ${img(t.image, { alt: false })}
           <span class="tile-text"><strong>${esc(t.title)}</strong><span>${esc(t.text)}</span></span>
-          <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+${shots(t).length ? `          <span class="tile-count">${put(w.photos, { n: shots(t).length })}</span>\n` : ''}          <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
         </button>`).join('\n')}
       </div>
     </div>
@@ -368,7 +397,15 @@ ${c.types.items.map((t, i) => `        <label><input type="radio" name="type" va
   </div>
   <p class="book-hint" id="book-hint" role="status">${t.bookHint}</p>
 </dialog>
-${on('menu') ? '\n<button class="cart-pill" id="cart-pill" type="button" hidden></button>\n' : ''}
+${on('types') && c.types.items.some((x) => shots(x).length) ? `${c.types.items.map((x, i) => (shots(x).length ? gallery(x, i, t) : '')).join('')}
+<dialog class="view" id="view" aria-label="${t.photoView}">
+  <ul class="view-strip" id="view-strip"></ul>
+  <p class="view-count" id="view-count" aria-live="polite"></p>
+  <button class="view-x" id="view-x" type="button" aria-label="${t.close}">${icon('close')}</button>
+  <button class="view-go" type="button" data-go="-1" aria-label="${t.prevPhoto}">${icon('left')}</button>
+  <button class="view-go" type="button" data-go="1" aria-label="${t.nextPhoto}">${icon('right')}</button>
+</dialog>
+` : ''}${on('menu') ? '\n<button class="cart-pill" id="cart-pill" type="button" hidden></button>\n' : ''}
 <script type="application/json" id="site-data">${json(data)}</script>
 <script src="/script.js" defer></script>
 </body>

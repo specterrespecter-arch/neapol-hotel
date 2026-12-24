@@ -89,11 +89,130 @@
         "text": "TV, iş masası, qarderob",
         "booking": "Standart otaq",
         "image": {
-          "src": "assets/img/standart.webp",
+          "src": "assets/img/standart/kart.webp",
           "alt": "",
-          "w": 1000,
-          "h": 668
-        }
+          "w": 1080,
+          "h": 722
+        },
+        "gallery": [
+          {
+            "image": {
+              "src": "assets/img/standart/01.webp",
+              "small": "assets/img/standart/01-s.webp",
+              "alt": "Standart otaq: ikinəfərlik çarpayı, pəncərə önündə masa və iki divan",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/02.webp",
+              "small": "assets/img/standart/02-s.webp",
+              "alt": "Çarpayının qarşısındakı güzgülü divar",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/03.webp",
+              "small": "assets/img/standart/03-s.webp",
+              "alt": "Pəncərə yanında masa və iki divan",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/04.webp",
+              "small": "assets/img/standart/04-s.webp",
+              "alt": "Ağ yataq dəsti və yumşaq çarpayı başlığı",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/05.webp",
+              "small": "assets/img/standart/05-s.webp",
+              "alt": "Çarpayının yanında taxta komod və rozetka",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/06.webp",
+              "small": "assets/img/standart/06-s.webp",
+              "alt": "İş masasının üstündə otaq telefonu",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/07.webp",
+              "small": "assets/img/standart/07-s.webp",
+              "alt": "Zolaqlı ağ yataq dəsti yaxından",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/08.webp",
+              "small": "assets/img/standart/08-s.webp",
+              "alt": "Standart otaq: geniş çarpayı, güzgülü divar və giriş qapısı",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/09.webp",
+              "small": "assets/img/standart/09-s.webp",
+              "alt": "Siyirtməli taxta iş masası",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/10.webp",
+              "small": "assets/img/standart/10-s.webp",
+              "alt": "Qalın qəhvəyi pərdələr",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/11.webp",
+              "small": "assets/img/standart/11-s.webp",
+              "alt": "Televizor, iş masası, qarderob və boy güzgüsü",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/12.webp",
+              "small": "assets/img/standart/12-s.webp",
+              "alt": "Çarpayının kənarı, arxada oturma guşəsi",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/standart/13.webp",
+              "small": "assets/img/standart/13-s.webp",
+              "alt": "Standart otağın ümumi görünüşü, televizor və kondisioner",
+              "w": 1080,
+              "h": 1350
+            }
+          }
+        ]
       }
     ]
   },

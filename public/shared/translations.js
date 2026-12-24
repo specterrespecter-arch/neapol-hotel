@@ -517,4 +517,56 @@ export const WORDS = {
     ru: "Белая ванна у деревянной стены",
     en: "A white bathtub in front of a wooden wall",
   },
+  "Standart otaq: ikinəfərlik çarpayı, pəncərə önündə masa və iki divan": {
+    ru: "Стандартный номер: двуспальная кровать, у окна стол и два диванчика",
+    en: "Standard room with a double bed and a table with two small sofas by the window",
+  },
+  "Çarpayının qarşısındakı güzgülü divar": {
+    ru: "Зеркальная стена напротив кровати",
+    en: "Mirrored wall facing the bed",
+  },
+  "Pəncərə yanında masa və iki divan": {
+    ru: "Стол и два диванчика у окна",
+    en: "Table and two small sofas by the window",
+  },
+  "Ağ yataq dəsti və yumşaq çarpayı başlığı": {
+    ru: "Белое постельное бельё и мягкое изголовье",
+    en: "White bed linen and a padded headboard",
+  },
+  "Çarpayının yanında taxta komod və rozetka": {
+    ru: "Деревянная тумба и розетка у кровати",
+    en: "Wooden nightstand and a socket beside the bed",
+  },
+  "İş masasının üstündə otaq telefonu": {
+    ru: "Телефон на рабочем столе",
+    en: "Room phone on the desk",
+  },
+  "Zolaqlı ağ yataq dəsti yaxından": {
+    ru: "Белое бельё в полоску крупным планом",
+    en: "Striped white bed linen up close",
+  },
+  "Standart otaq: geniş çarpayı, güzgülü divar və giriş qapısı": {
+    ru: "Стандартный номер: широкая кровать, зеркальная стена и входная дверь",
+    en: "Standard room with a wide bed, a mirrored wall and the entrance door",
+  },
+  "Siyirtməli taxta iş masası": {
+    ru: "Деревянный рабочий стол с ящиком",
+    en: "Wooden desk with a drawer",
+  },
+  "Qalın qəhvəyi pərdələr": {
+    ru: "Плотные коричневые шторы",
+    en: "Thick brown curtains",
+  },
+  "Televizor, iş masası, qarderob və boy güzgüsü": {
+    ru: "Телевизор, рабочий стол, шкаф и зеркало в полный рост",
+    en: "TV, desk, wardrobe and a full-length mirror",
+  },
+  "Çarpayının kənarı, arxada oturma guşəsi": {
+    ru: "Край кровати, за ним зона отдыха",
+    en: "Edge of the bed with the seating area behind it",
+  },
+  "Standart otağın ümumi görünüşü, televizor və kondisioner": {
+    ru: "Общий вид стандартного номера с телевизором и кондиционером",
+    en: "Overview of the standard room with a TV and air conditioning",
+  },
 };

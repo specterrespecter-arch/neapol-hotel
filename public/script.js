@@ -198,7 +198,10 @@ form.addEventListener('change', (e) => {
   question = '';
   compose();
 });
-$$('[data-book]').forEach((b) => b.addEventListener('click', () => openBook({ type: b.dataset.book })));
+$$('[data-book]').forEach((b) => b.addEventListener('click', () => {
+  b.closest('dialog')?.close();
+  openBook({ type: b.dataset.book });
+}));
 book.addEventListener('click', (e) => { if (e.target === book) book.close(); });
 $('#send-ig')?.addEventListener('click', async () => {
   const msg = form.elements.msg;
@@ -211,6 +214,95 @@ $('#send-ig')?.addEventListener('click', async () => {
   }
   open(`https://ig.me/m/${DATA.instagram}`, '_blank', 'noopener');
 });
+
+/* Otaq fotoları. Pəncərə açılmayınca heç bir foto yüklənmir, böyük fotolar isə yalnız baxılanda gəlir. */
+const view = $('#view');
+if (view) {
+  const strip = $('#view-strip');
+  const [back, next] = $$('.view-go', view);
+  let cells = [];
+  let at = 0;
+  let gliding = false;
+  let rest;
+
+  const pics = () => $$('img', strip);
+  const mark = () => {
+    $('#view-count').textContent = `${at + 1} / ${cells.length}`;
+    back.disabled = at === 0;
+    next.disabled = at === cells.length - 1;
+    pics().forEach((p, i) => { if (Math.abs(i - at) < 2 && !p.src) p.src = cells[i].dataset.full; });
+  };
+  const place = (smooth) => strip.scrollTo({ left: at * strip.clientWidth, behavior: smooth && !calm ? 'smooth' : 'instant' });
+  const go = (by) => {
+    const to = Math.max(0, Math.min(cells.length - 1, at + by));
+    if (to === at) return;
+    at = to;
+    gliding = true;
+    mark();
+    place(true);
+  };
+  const sync = () => {
+    const i = Math.round(strip.scrollLeft / strip.clientWidth);
+    if (i !== at && cells[i]) { at = i; mark(); }
+  };
+  // Kiçik foto böyüyüb öz yerinə keçir, bağlananda geri qayıdır
+  const morph = (from, change, to) => {
+    if (calm || !document.startViewTransition) { change(); return; }
+    from.style.viewTransitionName = 'shot';
+    let end;
+    const run = document.startViewTransition(() => {
+      from.style.viewTransitionName = '';
+      change();
+      end = to();
+      end.style.viewTransitionName = 'shot';
+    });
+    run.finished.finally(() => { if (end) end.style.viewTransitionName = ''; });
+  };
+  const show = (gal, i) => {
+    cells = $$('.mosaic button', gal);
+    at = i;
+    strip.innerHTML = cells.map((c) => {
+      const p = $('img', c);
+      return `<li><img alt="${esc(p.alt)}" style="--r:${p.getAttribute('width') / p.getAttribute('height')};background-image:url('${esc(p.getAttribute('src'))}')"></li>`;
+    }).join('');
+    morph(cells[i], () => { view.showModal(); place(); mark(); }, () => pics()[at]);
+  };
+  const hide = () => {
+    const cell = cells[at];
+    cell.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    morph(pics()[at], () => { view.close(); cell.focus({ preventScroll: true }); }, () => cell);
+  };
+
+  strip.addEventListener('scroll', () => {
+    if (!gliding) sync();
+    clearTimeout(rest);
+    rest = setTimeout(() => { gliding = false; sync(); }, 140);
+  }, { passive: true });
+  addEventListener('resize', () => { if (view.open) place(); });
+  back.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  $('#view-x').addEventListener('click', hide);
+  strip.addEventListener('click', (e) => { if (e.target.tagName !== 'IMG') hide(); });
+  view.addEventListener('cancel', (e) => { if (e.cancelable) { e.preventDefault(); hide(); } });
+  view.addEventListener('keydown', (e) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (by) { e.preventDefault(); go(by); }
+  });
+
+  $$('[data-gallery]').forEach((tile) => {
+    const gal = document.getElementById(tile.dataset.gallery);
+    const buttons = $$('.mosaic button', gal);
+    // Barmaq və ya kursor karta çatanda ilk fotolar əvvəlcədən gəlir
+    const warm = () => buttons.slice(0, 5).forEach((b) => { $('img', b).loading = 'eager'; });
+    ['pointerenter', 'focus'].forEach((e) => tile.addEventListener(e, warm, { once: true }));
+    tile.addEventListener('click', () => { gal.showModal(); gal.scrollTop = 0; });
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(gal, i)));
+    gal.addEventListener('click', (e) => {
+      const r = gal.getBoundingClientRect();
+      if (e.target === gal && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) gal.close();
+    });
+  });
+}
 
 const stay = $('#stay');
 linkDates(stay);

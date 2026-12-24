@@ -115,7 +115,7 @@ function picture(path, { alt = false, width = 1600, crop, small, label = 'Şəkl
 function list(path, { name, fields, make, min = 0, max = 30, add }) {
   const box = h('div.items');
   const draw = (openAt = -1) => {
-    const all = get(path);
+    const all = get(path) || [];
     const move = (i, by) => { const n = [...all]; [n[i], n[i + by]] = [n[i + by], n[i]]; put(path, n); draw(); };
     box.replaceChildren(...all.map((it, i) => h('details.item', { open: i === openAt },
       h('summary', null, icon('down'), h('span', null, name(it) || 'Adsız')),
@@ -203,7 +203,7 @@ const newImage = () => ({ src: '', alt: '', w: 0, h: 0 });
 const TEXT_TABS = {
   hero: ['Açılış', 'top', () => [field(['hero', 'title'], 'Əsas cümlə', { rows: 2, help: TWO_LINES }), h('h3', null, 'Açılış şəkli'), picture(['hero', 'image'], { alt: true, width: 2400, small: 1200 })]],
   about: ['Haqqımızda', 'haqqimizda', () => [field(['about', 'text'], 'Skrolla dolan mətn', { rows: 6, max: 260, help: 'Uzun mətn telefonda ekrana sığmaya bilər.' })]],
-  types: ['Kateqoriyalar', 'kotteclar', () => [field(['types', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), list(['types', 'items'], { name: (t) => t.title, min: 3, max: 3, fields: (p) => [field([...p, 'title'], 'Ad'), field([...p, 'text'], 'Qısa təsvir'), field([...p, 'booking'], 'Rezervasiya formasında ad', { help: 'Qonağın mesajında bu ad yazılır.' }), picture([...p, 'image'])] })]],
+  types: ['Kateqoriyalar', 'kotteclar', () => [field(['types', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), list(['types', 'items'], { name: (t) => t.title, min: 3, max: 3, fields: (p) => [field([...p, 'title'], 'Ad'), field([...p, 'text'], 'Qısa təsvir'), field([...p, 'booking'], 'Rezervasiya formasında ad', { help: 'Qonağın mesajında bu ad yazılır.' }), picture([...p, 'image']), h('h3', null, 'Otağın fotoları'), h('p.lead', null, 'Foto əlavə etsəniz, qonaq karta toxunanda fotolar açılır. Foto yoxdursa, birbaşa rezervasiya açılır.'), list([...p, 'gallery'], { name: (t) => t.image?.alt, max: 20, add: 'Foto əlavə et', make: () => ({ image: newImage() }), fields: (g) => picture([...g, 'image'], { alt: true, width: 1080, small: 540 }) })] })]],
   perks: ['Xidmətlər', 'xidmatlar', () => [field(['perks', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), list(['perks', 'items'], { name: (t) => t.title, min: 1, max: 12, add: 'Xidmət əlavə et', make: () => ({ title: '', badge: '', text: '', image: newImage() }), fields: (p) => [pair(field([...p, 'title'], 'Ad'), field([...p, 'badge'], 'Sağdakı qeyd', { placeholder: '7/24' })), field([...p, 'text'], 'Təsvir'), picture([...p, 'image'], { alt: true, width: 1200 })] })]],
   call: ['Rezervasiya', '.call', () => [field(['call', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), field(['call', 'text'], 'Mətn', { rows: 2 }), h('h3', null, 'Yaxınlıqdakı yerlər'), list(['call', 'near'], { name: (t) => `${t.place} ${t.km}`, max: 10, add: 'Yer əlavə et', make: () => ({ place: '', km: '' }), fields: (p) => pair(field([...p, 'place'], 'Yer'), field([...p, 'km'], 'Məsafə', { placeholder: '14 km' })) }), h('h3', null, 'Axan şəkillər'), list(['call', 'gallery'], { name: (t) => `Şəkil ${get(['call', 'gallery']).indexOf(t) + 1}`, min: 4, max: 12, add: 'Şəkil əlavə et', make: () => ({ image: newImage() }), fields: (p) => picture([...p, 'image'], { width: 1000 }) })]],
   instagram: ['Instagram', 'instagram', () => [h('p.lead', null, 'Hər kart bir Instagram paylaşımına aparır.'), list(['instagram', 'posts'], { name: (t) => t.quote, min: 1, max: 10, add: 'Paylaşım əlavə et', make: () => ({ url: '', quote: '', text: '', image: newImage() }), fields: (p) => [field([...p, 'url'], 'Paylaşımın linki', { type: 'url', placeholder: 'https://www.instagram.com/p/...' }), field([...p, 'quote'], 'Böyük cümlə', { rows: 2 }), field([...p, 'text'], 'Kiçik mətn', { rows: 2 }), picture([...p, 'image'], { alt: true, width: 1100 })] })]],
@@ -279,7 +279,7 @@ const contactPage = () => inLangs(() => ['contact'], () => [
 /* SEO yoxlaması */
 function audit() {
   const { seo, contact, look } = S.draft;
-  const noAlt = [...S.draft.perks.items, ...S.draft.instagram.posts, S.draft.faq, S.draft.hero].filter((x) => !x.image?.alt?.trim()).length;
+  const noAlt = [...S.draft.perks.items, ...S.draft.types.items.flatMap((t) => t.gallery || []), ...S.draft.instagram.posts, S.draft.faq, S.draft.hero].filter((x) => !x.image?.alt?.trim()).length;
   const t = seo.title.length, d = seo.description.length;
   return [
     [t >= 30 && t <= 65, `Səhifə başlığı ${t} işarədir`, 'Google 30-65 işarəni tam göstərir.'],

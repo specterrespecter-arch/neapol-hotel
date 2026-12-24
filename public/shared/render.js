@@ -1,22 +1,24 @@
 /* content.json -> saytın faylları. Həm server (src/worker.js), həm də admin paneldəki önizləmə bunu işlədir. */
 import { LANGS, UI, localize, put } from './lang.js';
+import { livePosts, langsOf, hasPage, homePaths, blogPaths, postPaths, roomPaths, privacyPaths } from './routes.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const digits = (s) => String(s ?? '').replace(/\D/g, '');
 export const DEFAULT_LOOK = { gold: '#d4b254', night: '#1b211c' };
-const link = (u) => (/^(https?:\/\/|#|tel:|mailto:)/i.test(u) ? u : '#');
-const json = (v, space) => JSON.stringify(v, null, space).replace(/</g, '\\u003c');
-const lines = (s) => String(s ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
-const heading = (s) => lines(s).map((l) => `<span class="line"><span>${esc(l)}</span></span>`).join(' ');
+export const link = (u) => (/^(https?:\/\/|#|\/(?!\/)|tel:|mailto:)/i.test(u) ? u : '#');
+export const json = (v, space) => JSON.stringify(v, null, space).replace(/</g, '\\u003c');
+export const lines = (s) => String(s ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
+export const heading = (s) => lines(s).map((l) => `<span class="line"><span>${esc(l)}</span></span>`).join(' ');
 // Mətndə [söz](#menyu) yazılışı keçidə çevrilir
 const rich = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${link(u)}">${t}</a>`);
-const icon = (n, hide) => `<svg${hide ? ' aria-hidden="true"' : ''}><use href="#i-${n}"/></svg>`;
+export const icon = (n, hide) => `<svg${hide ? ' aria-hidden="true"' : ''}><use href="#i-${n}"/></svg>`;
 // Səhifə /ru/ və /en/ altında da açılır, ona görə fayl ünvanları kökdən yazılır
-const file = (s) => (!s || /^(https?:|\/|data:|blob:)/.test(s) ? s : `/${s}`);
-const img = (p, { alt = true, lazy = true, cls = '', soft = false } = {}) =>
-  `<img${cls ? ` class="${cls}"` : ''} src="${esc(file(p?.src))}" alt="${alt ? esc(p?.alt) : ''}"${lazy ? ' loading="lazy"' : ''}${p?.w ? ` width="${+p.w}" height="${+p.h}"` : ''}${soft ? ' data-soft' : ''}>`;
+export const file = (s) => (!s || /^(https?:|\/|data:|blob:)/.test(s) ? s : `/${s}`);
+// alt: true və ya foto təsvirsizdirsə işlənən ehtiyat ad
+export const img = (p, { alt = true, lazy = true, cls = '', soft = false } = {}) =>
+  `<img${cls ? ` class="${cls}"` : ''} src="${esc(file(p?.src))}" alt="${esc(p?.alt || (alt === true ? '' : alt))}"${lazy ? ' loading="lazy"' : ''}${p?.w ? ` width="${+p.w}" height="${+p.h}"` : ''}${soft ? ' data-soft' : ''}>`;
 /* Otaq fotoları: kart kollaj pəncərəsini açır. Fotosu olmayan kateqoriya birbaşa rezervasiyanı açır. */
-const shots = (t) => (t.gallery || []).map((g) => g.image).filter((p) => p?.src);
+export const shots = (t) => (t.gallery || []).map((g) => g.image).filter((p) => p?.src);
 // Hansı foto iri (2x2), hansı enli (2x1) olsun: 4 və 2 sütunda boş xana qalmasın deyə sayılır
 export function mosaic(n) {
   if (n < 3) return Array(n).fill('big');
@@ -25,13 +27,13 @@ export function mosaic(n) {
   const from = Math.max(1, n - 3);
   return Array.from({ length: n }, (_, i) => (big.includes(i) ? 'big' : i >= from && i < from + wide ? 'wide' : ''));
 }
-const gallery = (t, i, w) => {
+const gallery = (t, i, w, lang) => {
   const all = shots(t);
   const size = mosaic(all.length);
   return `
 <dialog class="gal" id="gal-${i}" aria-labelledby="gal-${i}-title">
   <div class="gal-top">
-    <div><h2 id="gal-${i}-title">${esc(t.title)}</h2><p>${esc(t.text)}</p></div>
+    <div><h2 id="gal-${i}-title">${esc(t.title)}</h2><p>${esc(t.text)}${hasPage(t) ? ` <a href="/${roomPaths(t)[lang]}">${UI[lang].doc.details}</a>` : ''}</p></div>
     <button class="btn" type="button" data-book="${esc(t.booking)}">${w.book}</button>
     <form method="dialog"><button class="gal-x" aria-label="${w.close}">${icon('close')}</button></form>
   </div>
@@ -51,29 +53,55 @@ export const money = (n, sep = ',') => {
 export const igHandle = (s) => String(s ?? '').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?].*$/, '');
 export const siteUrl = (c) => `${String(c.seo.url || '').replace(/\/+$/, '')}/`;
 
-function schema(c, url) {
+const abs = (root, src) => (/^https?:/.test(src) ? src : root + String(src || '').replace(/^\//, ''));
+export const mapUrl = (k) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.lat && k.lng ? `Neapol Hotel ${k.lat},${k.lng}` : `Neapol Hotel ${k.address}`)}`;
+export const roomSchema = (c, t, lang) => {
+  const root = siteUrl(c);
+  const url = hasPage(t) ? root + roomPaths(t)[lang] : root + LANGS[lang].dir;
+  return { '@type': 'HotelRoom', '@id': `${url}#${hasPage(t) ? 'room' : t.booking}`, name: t.booking, description: t.page?.description || t.text, url, image: [t.image, ...shots(t).slice(0, 5)].filter((p) => p?.src).map((p) => abs(root, p.src)) };
+};
+export function hotelSchema(c, lang, full = true) {
   const k = c.contact;
+  const root = siteUrl(c);
   const same = [k.instagram && `https://www.instagram.com/${igHandle(k.instagram)}/`, k.facebook].filter(Boolean);
   return {
-    '@context': 'https://schema.org',
     '@type': 'Hotel',
+    '@id': `${root}#hotel`,
     name: c.seo.name,
-    description: c.seo.description,
-    url,
-    image: siteUrl(c) + c.seo.image.src,
-    address: { '@type': 'PostalAddress', streetAddress: k.address, addressLocality: k.city, addressCountry: 'AZ' },
-    ...(k.lat && k.lng ? { geo: { '@type': 'GeoCoordinates', latitude: +k.lat, longitude: +k.lng } } : {}),
+    alternateName: 'Neapol Hotel',
+    url: root,
+    logo: `${root}assets/img/neapol-hotel/neapol-hotel-logo.jpg`,
     telephone: k.phones.filter(Boolean).map((p) => `+${digits(p)}`),
-    ...(k.email ? { email: k.email } : {}),
-    checkinTime: k.checkin,
-    checkoutTime: k.checkout,
-    petsAllowed: !!k.pets,
-    ...(k.stars ? { starRating: { '@type': 'Rating', ratingValue: String(k.stars) } } : {}),
+    address: { '@type': 'PostalAddress', streetAddress: k.address, addressLocality: k.city, addressCountry: 'AZ' },
+    ...(full ? {
+      description: c.seo.description,
+      image: [c.seo.image, c.faq.image, c.hero.image, ...c.types.items.map((t) => t.image)].filter((p) => p?.src).map((p) => abs(root, p.src)),
+      ...(k.lat && k.lng ? { geo: { '@type': 'GeoCoordinates', latitude: +k.lat, longitude: +k.lng } } : {}),
+      hasMap: mapUrl(k),
+      ...(k.email ? { email: k.email } : {}),
+      checkinTime: k.checkin,
+      checkoutTime: k.checkout,
+      petsAllowed: !!k.pets,
+      ...(k.stars ? { starRating: { '@type': 'Rating', ratingValue: String(k.stars) } } : {}),
+      amenityFeature: c.perks.items.filter((p) => !/\d/.test(p.badge) || /24/.test(p.badge)).map((p) => ({ '@type': 'LocationFeatureSpecification', name: p.title, value: true })),
+      containsPlace: c.types.items.map((t) => roomSchema(c, t, lang)),
+    } : {}),
     ...(same.length ? { sameAs: same } : {}),
   };
 }
+export const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+const plain = (s) => String(s).replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1');
+const homeSchema = (c, lang, url) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    hotelSchema(c, lang),
+    { '@type': 'WebSite', '@id': `${siteUrl(c)}#website`, url: siteUrl(c), name: 'Neapol Hotel', alternateName: c.seo.name, inLanguage: Object.keys(LANGS), publisher: { '@id': `${siteUrl(c)}#hotel` } },
+    { '@type': 'WebPage', '@id': `${url}#page`, url, name: c.seo.title, description: c.seo.description, inLanguage: lang, isPartOf: { '@id': `${siteUrl(c)}#website` }, about: { '@id': `${siteUrl(c)}#hotel` } },
+    ...(c.look.sections.faq !== false ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: lang, mainEntity: c.faq.items.filter((q) => q.q && q.a).map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: plain(q.a) } })) }] : []),
+  ],
+});
 
-const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+export const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Loqodakı NEAPOL yazısının vektor çəkilişi -->
     <symbol id="wordmark" viewBox="84 320 766 206">
@@ -118,7 +146,7 @@ const sections = {
       </div>
       <div class="bento">
 ${c.types.items.map((t, i) => `        <button class="tile${i ? '' : ' tile-big'}" type="button" ${shots(t).length ? `data-gallery="gal-${i}" aria-haspopup="dialog"` : `data-book="${esc(t.booking)}"`} data-soft>
-          ${img(t.image, { alt: false })}
+          ${img(t.image, { alt: t.title })}
           <span class="tile-text"><strong>${esc(t.title)}</strong><span>${esc(t.text)}</span></span>
 ${shots(t).length ? `          <span class="tile-count">${put(w.photos, { n: shots(t).length })}</span>\n` : ''}          <svg class="tile-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
         </button>`).join('\n')}
@@ -153,7 +181,7 @@ ${c.menu.groups.map((g, i) => `            <button type="button" role="tab" id="
           </div>
           <div id="dishes">
 ${c.menu.groups.map((g, i) => `            <div role="tabpanel" id="dishes-${i}" aria-labelledby="tab-${i}"${i ? ' hidden' : ''}><ul class="dishes">
-${g.items.map((d) => `              <li${d.off ? ' class="off"' : ''}>${d.image?.src ? `<img src="${esc(file(d.image.src))}" alt="" width="640" height="440" loading="lazy">` : '<span class="no-img"></span>'}<div class="dish"><h3>${esc(d.name)}</h3><p>${esc(d.about)}</p></div><div class="dish-buy"><b>${money(d.price, sep)}</b>${d.off ? '<span class="gone">${t.gone}</span>' : `<div data-slot="${esc(d.id)}"></div>`}</div></li>`).join('\n')}
+${g.items.map((d) => `              <li${d.off ? ' class="off"' : ''}>${d.image?.src ? `<img src="${esc(file(d.image.src))}" alt="${esc(d.image.alt || d.name)}" width="640" height="440" loading="lazy">` : '<span class="no-img"></span>'}<div class="dish"><h3>${esc(d.name)}</h3><p>${esc(d.about)}</p></div><div class="dish-buy"><b>${money(d.price, sep)}</b>${d.off ? '<span class="gone">${t.gone}</span>' : `<div data-slot="${esc(d.id)}"></div>`}</div></li>`).join('\n')}
             </ul></div>`).join('\n')}
           </div>
         </div>
@@ -178,7 +206,7 @@ ${g.items.map((d) => `              <li${d.off ? ' class="off"' : ''}>${d.image?
 
   call: (c, t) => {
     const near = c.call.near.map((n) => `<li>${esc(n.place)} <b>${esc(n.km)}</b></li>`).join('');
-    const drift = c.call.gallery.map((g) => `<img src="${esc(file(g.image.src))}" alt="" loading="lazy">`).join('');
+    const drift = c.call.gallery.map((g) => `<img src="${esc(file(g.image.src))}" alt="${esc(g.image.alt)}" loading="lazy">`).join('');
     return `  <section class="call">
     <div class="wrap call-text" data-soft>
       <p class="label">${t.booking}</p>
@@ -225,7 +253,7 @@ ${c.instagram.posts.map((p, i) => `        <a href="${esc(link(p.url))}" target=
 ${c.instagram.posts.map((p, i) => `        <figure class="slide${i ? '' : ' on'}"${i ? ' inert' : ''}>
           <blockquote>${esc(p.quote)}</blockquote>
           <p>${esc(p.text)}</p>
-          <figcaption><img src="/assets/img/logo.jpg" alt="" width="44" height="44"><span>${esc(at)}<a href="${esc(link(p.url))}" target="_blank" rel="noopener">${t.seePost}</a></span></figcaption>
+          <figcaption><img src="/assets/img/neapol-hotel/neapol-hotel-logo.jpg" alt="Neapol Hotel" width="44" height="44"><span>${esc(at)}<a href="${esc(link(p.url))}" target="_blank" rel="noopener">${t.seePost}</a></span></figcaption>
         </figure>`).join('\n')}
       </div>
       <div class="arrows"${c.instagram.posts.length < 2 ? ' hidden' : ''}>
@@ -251,27 +279,121 @@ ${c.faq.items.map((q, i) => `        <div class="q${i ? '' : ' open'}"><h3><butt
     </div>
   </section>`;
   },
+
+  blog: (c, t, sep, langs, lang) => `  <section class="posts-home wrap" id="bloq">
+    <div class="head">
+      <h2 data-lines>${heading(c.blog.title)}</h2>
+      <a class="btn-line" href="/${blogPaths()[lang]}">${UI[lang].doc.all} <i>${icon('arrow')}</i></a>
+    </div>
+${postList(livePosts(c, lang).slice(0, 3), lang)}
+  </section>`,
 };
+export const niceDate = (d, lang) => { const [y, m, n] = d.split('-').map(Number); return `${n} ${UI[lang].doc.months[m - 1]} ${y}`; };
+// İlk yazı böyük şəkillə, qalanları sıra ilə. grid: hamısı eyni ölçülü kart
+export const postList = (posts, lang, tag = 'h3', grid = false) => `    <ul class="${grid ? 'post-grid' : `posts${posts.length < 2 ? ' one' : ''}`}">
+${posts.map((p, i) => `      <li><a href="/${postPaths(p)[lang]}">${p.image?.src ? img(p.image, { alt: p.title }) : ''}<div><${tag}>${esc(p.title)}</${tag}><p>${esc(p.description)}</p><time datetime="${esc(p.date)}">${niceDate(p.date, lang)}</time></div></a></li>`).join('\n')}
+    </ul>`;
 // Hər dildə səhifə digər dillərdəki qarşılığını göstərir, qalan dillər üçün əsas səhifə Azərbaycan dilindədir
-const alternates = (root) => [...Object.keys(LANGS).map((l) => [l, root + LANGS[l].dir]), ['x-default', root]];
-export const SECTION_ORDER = ['about', 'types', 'perks', 'menu', 'call', 'instagram', 'faq'];
+export const alternates = (root, paths = homePaths()) => [...Object.keys(paths).map((l) => [l, root + paths[l]]), ['x-default', root + paths.az]];
+export const SECTION_ORDER = ['about', 'types', 'perks', 'menu', 'call', 'instagram', 'faq', 'blog'];
+// Uzun mətnlər (məqalə, otaq səhifəsi) bu səhifədə lazım deyil: onları tərcümə edib daşımırıq
+const slim = (o) => { const { tr, body, ...rest } = o; return { ...rest, langs: langsOf(o), ...(tr ? { tr: Object.fromEntries(Object.entries(tr).map(([l, { body: _, ...t }]) => [l, t])) } : {}) }; };
+export const lean = (c) => ({ ...c, blog: { ...c.blog, title: c.blog?.title || '', posts: livePosts(c).map(slim) } });
+
+
+/* Bütün səhifələrin ortaq çərçivəsi: head, yuxarı menyu, aşağı hissə. Ana səhifə, bloq və otaq səhifələri eyni yazını işlədir. */
+const colors = (c) => { const color = (v, d) => (/^#[0-9a-f]{6}$/i.test(v) ? v : d); return { gold: color(c.look.gold, DEFAULT_LOOK.gold), night: color(c.look.night, DEFAULT_LOOK.night), tint: c.look.gold !== DEFAULT_LOOK.gold || c.look.night !== DEFAULT_LOOK.night }; };
+export const isOn = (c, n, lang) => n === 'call' || (c.look.sections[n] !== false && (n !== 'blog' || livePosts(c, lang).length > 0));
+export const langLinks = (paths, lang) => `<div class="langs" role="group" aria-label="${UI[lang].page.langs}">${Object.keys(LANGS).map((l) => `<a href="/${paths[l] ?? LANGS[l].dir}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>`;
+const NAV = [['types', 'kotteclar'], ['menu', 'menyu'], ['perks', 'xidmatlar'], ['faq', 'suallar'], ['blog', '']];
+export const navLinks = (c, lang, home) => `<div class="nav-links">
+${NAV.filter(([n]) => isOn(c, n, lang)).map(([n, id]) => `      <a href="${n === 'blog' ? `/${blogPaths()[lang]}` : `${home ? '' : `/${LANGS[lang].dir}`}#${id}`}">${UI[lang].page[n]}</a>`).join('\n')}
+    </div>`;
+export const gaId = (s) => (/^G-[A-Z0-9]+$/i.test(s.ga || '') ? s.ga : '');
+
+export function pageHead(c, { lang, build = '', preview = false, paths, title, description, shareTitle, shareText, image, type = 'website', index = true, ld, article }) {
+  const s = c.seo;
+  const root = siteUrl(c);
+  const { gold, night, tint } = colors(c);
+  const ga = gaId(s);
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="robots" content="${s.index && index ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}">
+${paths ? `<link rel="canonical" href="${esc(root + paths[lang])}">
+${alternates(root, paths).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${esc(u)}">`).join('\n')}
+` : ''}<meta name="theme-color" content="${night}">
+${paths ? `<meta property="og:type" content="${type}">
+<meta property="og:locale" content="${LANGS[lang].locale}">
+${Object.keys(LANGS).filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].locale}">`).join('\n')}
+<meta property="og:site_name" content="${esc(s.name)}">
+<meta property="og:url" content="${esc(root + paths[lang])}">
+<meta property="og:title" content="${esc(shareTitle || title)}">
+<meta property="og:description" content="${esc(shareText || description)}">
+<meta property="og:image" content="${esc(abs(root, image.src))}">
+${image.w ? `<meta property="og:image:width" content="${+image.w}">\n<meta property="og:image:height" content="${+image.h}">\n` : ''}${image.alt ? `<meta property="og:image:alt" content="${esc(image.alt)}">\n` : ''}${article ? `<meta property="article:published_time" content="${esc(article.date)}">\n<meta property="article:modified_time" content="${esc(article.updated || article.date)}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+` : ''}${s.google ? `<meta name="google-site-verification" content="${esc(s.google)}">\n` : ''}<meta name="build" content="${esc(build)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${lang === 'en' ? '' : `<link rel="preload" href="/assets/fonts/${lang === 'ru' ? 'onest-cyrillic' : 'host-grotesk-latin-ext'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n`}<link rel="stylesheet" href="/styles.css">
+${tint ? `<style>:root{--gold:${gold};--gold-hi:color-mix(in srgb,${gold} 82%,white);--night:${night};--ink:${night}}</style>\n` : ''}${preview ? '' : "<script>document.documentElement.classList.add('js')</script>"}
+${ld ? `<script type="application/ld+json">
+${json(ld, 2)}
+</script>
+` : ''}${ga && !preview ? `<script src="/track.js" data-ga="${ga}" defer></script>\n` : ''}</head>`;
+}
+export function pageFoot(c, { lang, build = '', paths, button }) {
+  const { page: t, doc } = UI[lang];
+  const k = c.contact;
+  const at = igHandle(k.instagram);
+  const links = [...c.types.items.filter(hasPage).map((x) => [roomPaths(x)[lang], x.title]), ...(isOn(c, 'blog', lang) ? [[blogPaths()[lang], t.blog]] : [])];
+  return `<footer class="foot">
+  ${img(c.footer.image, { cls: 'foot-photo' })}
+  <div class="wrap foot-in">
+    <div class="foot-cta">
+      <h2 data-lines>${heading(c.footer.title)}</h2>
+      <p>${esc(c.footer.text)}</p>
+      ${button}
+    </div>
+    <div class="foot-row">
+      <address>
+        ${[esc(k.address), ...k.phones.filter(Boolean).map((p) => `<a href="tel:+${digits(p)}">${esc(p)}</a>`), ...(k.email ? [`<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>`] : [])].join('<br>\n        ')}
+      </address>
+${links.length ? `      <nav class="foot-pages" aria-label="${doc.pages}">
+${links.map(([p, n]) => `        <a href="/${p}">${esc(n)}</a>`).join('\n')}
+      </nav>
+` : ''}      <div class="foot-links">
+        ${at ? `<a href="https://www.instagram.com/${esc(at)}/" target="_blank" rel="noopener">Instagram</a>` : ''}
+        ${k.facebook ? `<a href="${esc(link(k.facebook))}" target="_blank" rel="noopener">Facebook</a>` : ''}
+        <a href="${esc(mapUrl(k))}" target="_blank" rel="noopener">${t.map}</a>
+      </div>
+    </div>
+    <svg class="foot-mark" role="img" aria-label="Neapol" data-soft><use href="#wordmark"/></svg>
+    <div class="foot-row foot-legal">
+      ${langLinks(paths, lang)}
+      <a href="/${privacyPaths()[lang]}">${doc.privacy}</a>
+      <span>© ${build ? build.slice(0, 4) : new Date().getFullYear()} ${esc(c.seo.name)}</span>
+    </div>
+  </div>
+</footer>`;
+}
 
 export function renderPage(content, { build = '', preview = false, lang = 'az' } = {}) {
-  const c = localize(content, lang);
+  const c = localize(lean(content), lang);
   const { page: t, js, sep } = UI[lang];
   const k = c.contact;
   const s = c.seo;
-  const on = (n) => n === 'call' || c.look.sections[n] !== false;
+  const on = (n) => isOn(c, n, lang);
   const at = igHandle(k.instagram);
   const wa = digits(k.whatsapp);
-  const root = siteUrl(c);
-  const url = root + LANGS[lang].dir;
-  const nav = [['types', 'kotteclar'], ['menu', 'menyu'], ['perks', 'xidmatlar'], ['faq', 'suallar']];
-  const langs = `<div class="langs" role="group" aria-label="${t.langs}">${Object.keys(LANGS).map((l) => `<a href="/${LANGS[l].dir}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>`;
-  const tint = c.look.gold !== DEFAULT_LOOK.gold || c.look.night !== DEFAULT_LOOK.night;
-  const color = (v, d) => (/^#[0-9a-f]{6}$/i.test(v) ? v : d);
-  const gold = color(c.look.gold, DEFAULT_LOOK.gold);
-  const night = color(c.look.night, DEFAULT_LOOK.night);
+  const paths = homePaths();
+  const url = siteUrl(c) + paths[lang];
+  const langs = langLinks(paths, lang);
   const data = {
     phone: wa,
     lang,
@@ -281,40 +403,10 @@ export function renderPage(content, { build = '', preview = false, lang = 'az' }
     ...(preview ? { preview } : {}),
     menu: on('menu') ? c.menu.groups.flatMap((g) => g.items).filter((d) => !d.off).map(({ id, name, price }) => ({ id, name, price: +price })) : [],
   };
-  const ga = /^G-[A-Z0-9]+$/i.test(s.ga || '') ? s.ga : '';
-  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.lat && k.lng ? `Neapol Hotel ${k.lat},${k.lng}` : `Neapol Hotel ${k.address}`)}`;
 
   // Açılış videosu: söndürülübsə və ya köhnə versiyada yoxdursa, əvvəlki foto göstərilir
   const film = c.hero.video?.src && c.hero.video.poster && c.hero.video.on !== false ? c.hero.video : null;
-  return `<!DOCTYPE html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(s.title)}</title>
-<meta name="description" content="${esc(s.description)}">
-<meta name="robots" content="${s.index ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}">
-<link rel="canonical" href="${esc(url)}">
-${alternates(root).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${esc(u)}">`).join('\n')}
-<meta name="theme-color" content="${night}">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="${LANGS[lang].locale}">
-${Object.keys(LANGS).filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].locale}">`).join('\n')}
-<meta property="og:site_name" content="${esc(s.name)}">
-<meta property="og:url" content="${esc(url)}">
-<meta property="og:title" content="${esc(s.shareTitle || s.title)}">
-<meta property="og:description" content="${esc(s.shareText || s.description)}">
-<meta property="og:image" content="${esc(root + s.image.src.replace(/^\//, ''))}">
-<meta name="twitter:card" content="summary_large_image">
-${s.google ? `<meta name="google-site-verification" content="${esc(s.google)}">\n` : ''}<meta name="build" content="${esc(build)}">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${lang === 'en' ? '' : `<link rel="preload" href="/assets/fonts/${lang === 'ru' ? 'onest-cyrillic' : 'host-grotesk-latin-ext'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n`}<link rel="stylesheet" href="/styles.css">
-${tint ? `<style>:root{--gold:${gold};--gold-hi:color-mix(in srgb,${gold} 82%,white);--night:${night};--ink:${night}}</style>\n` : ''}${preview ? '' : "<script>document.documentElement.classList.add('js')</script>"}
-<script type="application/ld+json">
-${json(schema(c, url), 2)}
-</script>
-${ga && !preview ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}')</script>\n` : ''}</head>
+  return `${pageHead(c, { lang, build, preview, paths, title: s.title, description: s.description, shareTitle: s.shareTitle, shareText: s.shareText, image: s.image, ld: homeSchema(c, lang, url) })}
 <body>
 
 ${SPRITE}
@@ -330,9 +422,7 @@ ${SPRITE}
   <svg class="hero-mark" aria-hidden="true"><use href="#wordmark"/></svg>
 
   <nav class="nav wrap" aria-label="${t.nav}">
-    <div class="nav-links">
-${nav.filter(([n]) => on(n)).map(([n, id]) => `      <a href="#${id}">${t[n]}</a>`).join('\n')}
-    </div>
+    ${navLinks(c, lang, true)}
     ${langs}
     <button class="btn" type="button" data-book>${t.book}</button>
   </nav>
@@ -349,34 +439,10 @@ ${nav.filter(([n]) => on(n)).map(([n, id]) => `      <a href="#${id}">${t[n]}</a
 
 <main id="main">
 
-${SECTION_ORDER.filter(on).map((n) => sections[n](c, t, sep, langs)).join('\n\n')}
+${SECTION_ORDER.filter(on).map((n) => sections[n](c, t, sep, langs, lang)).join('\n\n')}
 </main>
 
-<footer class="foot">
-  ${img(c.footer.image, { alt: false, cls: 'foot-photo' })}
-  <div class="wrap foot-in">
-    <div class="foot-cta">
-      <h2 data-lines>${heading(c.footer.title)}</h2>
-      <p>${esc(c.footer.text)}</p>
-      <button class="btn" type="button" data-book>${t.book}</button>
-    </div>
-    <div class="foot-row">
-      <address>
-        ${[esc(k.address), ...k.phones.filter(Boolean).map((p) => `<a href="tel:+${digits(p)}">${esc(p)}</a>`), ...(k.email ? [`<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>`] : [])].join('<br>\n        ')}
-      </address>
-      <div class="foot-links">
-        ${at ? `<a href="https://www.instagram.com/${esc(at)}/" target="_blank" rel="noopener">Instagram</a>` : ''}
-        ${k.facebook ? `<a href="${esc(link(k.facebook))}" target="_blank" rel="noopener">Facebook</a>` : ''}
-        <a href="${esc(map)}" target="_blank" rel="noopener">${t.map}</a>
-      </div>
-    </div>
-    <svg class="foot-mark" role="img" aria-label="Neapol" data-soft><use href="#wordmark"/></svg>
-    <div class="foot-row foot-legal">
-      ${langs}
-      <span>© ${build ? build.slice(0, 4) : new Date().getFullYear()} ${esc(s.name)}</span>
-    </div>
-  </div>
-</footer>
+${pageFoot(c, { lang, build, paths, button: `<button class="btn" type="button" data-book>${t.book}</button>` })}
 
 <dialog class="book" id="book" aria-labelledby="book-title">
   <form method="dialog"><button class="book-x" aria-label="${t.close}">${icon('close')}</button></form>
@@ -401,7 +467,7 @@ ${c.types.items.map((t, i) => `        <label><input type="radio" name="type" va
   </div>
   <p class="book-hint" id="book-hint" role="status">${t.bookHint}</p>
 </dialog>
-${on('types') && c.types.items.some((x) => shots(x).length) ? `${c.types.items.map((x, i) => (shots(x).length ? gallery(x, i, t) : '')).join('')}
+${on('types') && c.types.items.some((x) => shots(x).length) ? `${c.types.items.map((x, i) => (shots(x).length ? gallery(x, i, t, lang) : '')).join('')}
 <dialog class="view" id="view" aria-label="${t.photoView}">
   <ul class="view-strip" id="view-strip"></ul>
   <p class="view-count" id="view-count" aria-live="polite"></p>
@@ -415,15 +481,4 @@ ${on('types') && c.types.items.some((x) => shots(x).length) ? `${c.types.items.m
 </body>
 </html>
 `;
-}
-
-export function renderSite(c, { build }) {
-  const root = siteUrl(c);
-  const links = alternates(root).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join('');
-  return {
-    ...Object.fromEntries(Object.keys(LANGS).map((lang) => [`${LANGS[lang].dir}index.html`, renderPage(c, { build, lang })])),
-    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.values(LANGS).map(({ dir }) => `  <url><loc>${esc(root + dir)}</loc>${links}<lastmod>${build.slice(0, 10)}</lastmod></url>\n`).join('')}</urlset>\n`,
-    'robots.txt': // İndeksləmə bağlı olanda da giriş açıqdır: Google "noindex" işarəsini görməlidir
-    `User-agent: *\nAllow: /\nDisallow: /admin/\n${c.seo.index ? `\nSitemap: ${root}sitemap.xml\n` : ''}`,
-  };
 }

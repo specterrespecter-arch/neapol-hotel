@@ -517,6 +517,7 @@ if ($('#cart')) {
     try {
       const { id, url } = await ask('/order', { code: guest.code, items: picked.map((d) => ({ id: d, n: basket[d] })), note: cart.elements.note.value.trim() });
       if (win) win.location.href = url;
+      dispatchEvent(new Event('neapol-order')); // statistika üçün: yalnız fakt, kod və yeməklər yox
       basket = {};
       cart.elements.note.value = '';
       drawBasket();

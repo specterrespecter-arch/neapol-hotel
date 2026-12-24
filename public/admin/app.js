@@ -1,6 +1,8 @@
 import { h, icon, iconBtn, toast, confirmBox, when, fill, monthName, niceCode, api, stretch, newSalt } from './ui.js';
-import { renderPage, money, digits, igHandle, DEFAULT_LOOK } from '/shared/render.js';
-import { LANGS, OTHERS, isText, look, walk, gaps, setTranslation, keepTranslations } from '/shared/lang.js';
+import { renderFile } from '/shared/docs.js';
+import { homePaths, blogPaths, postPaths, roomPaths, hasPage, livePosts, langsOf, routeError, findRoute } from '/shared/routes.js';
+import { money, digits, igHandle, DEFAULT_LOOK } from '/shared/render.js';
+import { LANGS, OTHERS, isText, look, walk, gaps, setTranslation, keepTranslations, isDoc } from '/shared/lang.js';
 import qrcode from './qrcode.mjs';
 
 const app = document.getElementById('app');
@@ -16,7 +18,7 @@ const put = (path, v) => {
   touch();
 };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const AREAS = { seo: 'SEO', contact: 'Əlaqə', look: 'Görünüş', hero: 'Açılış', about: 'Haqqımızda', types: 'Kateqoriyalar', perks: 'Xidmətlər', menu: 'Menyu', call: 'Rezervasiya', instagram: 'Instagram', faq: 'Suallar', footer: 'Son bölmə' };
+const AREAS = { seo: 'SEO', contact: 'Əlaqə', look: 'Görünüş', hero: 'Açılış', about: 'Haqqımızda', types: 'Kateqoriyalar', perks: 'Xidmətlər', menu: 'Menyu', call: 'Rezervasiya', instagram: 'Instagram', faq: 'Suallar', footer: 'Son bölmə', blog: 'Bloq' };
 const changed = () => Object.keys(AREAS).filter((k) => !same(S.base[k], S.draft[k]));
 const guard = (fn) => async (...a) => {
   try { return await fn(...a); } catch (e) {
@@ -91,8 +93,11 @@ async function shrink(file, width, crop) {
   if (!blob || blob.type !== 'image/webp') blob = await blobOf('image/jpeg', 0.85);
   return { blob, w, h: ht };
 }
-function picture(path, { alt = false, width = 1600, crop, small, label = 'Şəkli dəyiş' } = {}) {
-  const box = h('div.pic');
+// Yüklənən faylın adı: şəklin təsviri, yoxdursa yanındakı ad, o da yoxdursa faylın öz adı
+const mediaName = (path, p, f) => { const o = get(path.slice(0, -1)) || {}; return slug(p?.alt || o.name || o.title || o.quote || f.name.replace(/\.\w+$/, '')); };
+function picture(path, { alt = false, credit = false, width = 1600, crop, small, label = 'Şəkli dəyiş' } = {}) {
+  const box = h('div.pic'), by = h('div');
+  const drawBy = () => credit && by.replaceChildren(field([...path, 'credit'], 'Fotonun müəllifi', { help: 'Başqasının fotosudursa, adı və lisenziyanı yazın. Şəklin altında görünür.' }));
   const draw = () => {
     const p = get(path);
     const file = h('input', { type: 'file', accept: 'image/*', class: 'sr', onchange: guard(async () => {
@@ -100,16 +105,19 @@ function picture(path, { alt = false, width = 1600, crop, small, label = 'Şəkl
       box.classList.add('busy');
       try {
         const big = await shrink(file.files[0], width, crop);
-        const { src } = await api('POST', '/media', big.blob);
+        const to = `/media?name=${mediaName(path, p, file.files[0])}`;
+        const { src } = await api('POST', to, big.blob);
         const next = { ...p, src, w: big.w, h: big.h };
-        if (small) next.small = (await api('POST', '/media', (await shrink(file.files[0], small)).blob)).src;
-        put(path, next);
+        if (small) next.small = (await api('POST', to, (await shrink(file.files[0], small)).blob)).src;
+        // Köhnə müəllifin adı yeni şəklin altında qalmasın
+        delete next.credit; if (next.tr) next.tr = Object.fromEntries(Object.entries(next.tr).map(([l, { credit: _, ...t }]) => { if (t.was) { const { credit: _w, ...was } = t.was; t.was = was; } return [l, t]; }));
+        put(path, next); drawBy();
       } finally { box.classList.remove('busy'); draw(); }
     }) });
     box.replaceChildren(p?.src ? h('img', { src: `/${p.src}`, alt: '', loading: 'lazy' }) : h('div.pic-none', null, 'Şəkil yoxdur'), h('label.btn.quiet.small', null, label, file));
   };
-  draw();
-  return h('div.pic-field', null, box, alt && field([...path, 'alt'], 'Şəklin təsviri', { help: 'Google və ekran oxuyan proqramlar üçün: şəkildə nə var?' }));
+  draw(); drawBy();
+  return h('div.pic-field', null, box, alt && field([...path, 'alt'], 'Şəklin təsviri', { help: 'Google və ekran oxuyan proqramlar üçün: şəkildə nə var?' }), credit && by);
 }
 /* Sıralana bilən siyahı */
 function list(path, { name, fields, make, min = 0, max = 30, add }) {
@@ -138,7 +146,7 @@ const TWO_LINES = 'Hər sətir saytda da ayrı sətirdə görünür.';
 
 /* ---------- Tərcümə ----------
    Rus və ya ingilis dili seçiləndə səhifədə yalnız tərcümə olunan mətnlər qalır: üstdə Azərbaycan mətni, altda tərcüməsi. */
-const LABELS = { title: 'Başlıq', text: 'Mətn', booking: 'Rezervasiya formasında ad', badge: 'Sağdakı qeyd', lead: 'Yanındakı cümlə', name: 'Ad', about: 'Tərkibi', place: 'Yer', km: 'Məsafə', quote: 'Böyük cümlə', q: 'Sual', a: 'Cavab', alt: 'Şəklin təsviri', description: 'Google təsviri', shareTitle: 'Link paylaşılanda başlıq', shareText: 'Link paylaşılanda mətn', address: 'Ünvan', city: 'Şəhər' };
+const LABELS = { title: 'Başlıq', text: 'Mətn', booking: 'Rezervasiya formasında ad', badge: 'Sağdakı qeyd', lead: 'Yanındakı cümlə', name: 'Ad', about: 'Tərkibi', place: 'Yer', km: 'Məsafə', quote: 'Böyük cümlə', q: 'Sual', a: 'Cavab', alt: 'Şəklin təsviri', credit: 'Fotonun müəllifi', description: 'Google təsviri', shareTitle: 'Link paylaşılanda başlıq', shareText: 'Link paylaşılanda mətn', address: 'Ünvan', city: 'Şəhər', body: 'Mətn' };
 const LIMITS = { 'seo.title': 65, 'seo.description': 165, 'about.text': 260 };
 const needs = (lang, areas) => gaps(S.draft, lang).filter((p) => !areas || areas.includes(p[0])).length;
 function langBar(areas, redraw) {
@@ -158,24 +166,25 @@ function translationField(o, key, path) {
   const count = max && h('span.count');
   const state = h('p.tr-state', { role: 'status' });
   const long = az.includes('\n') || az.length > 70;
-  const el = h(long ? 'textarea' : 'input', { value: look(o, key, lang).text, lang, rows: long ? Math.min(6, Math.max(2, az.split('\n').length, Math.ceil(az.length / 60))) : undefined, oninput: () => { setTranslation(o, key, lang, el.value); tell(); touch(); } });
+  const article = key === 'body';
+  const el = h(long ? 'textarea' : 'input', { value: look(o, key, lang).text, lang, rows: article ? 22 : long ? Math.min(6, Math.max(2, az.split('\n').length, Math.ceil(az.length / 60))) : undefined, oninput: () => { setTranslation(o, key, lang, el.value); tell(); touch(); } });
   const tell = () => {
     const now = look(o, key, lang);
     if (count) { count.textContent = `${el.value.length} / ${max}`; count.classList.toggle('over', el.value.length > max); }
-    fill(state, now.state === 'none' && 'Tərcümə yoxdur, saytda Azərbaycan mətni görünür.',
-      now.state === 'old' && ['Azərbaycan mətni sonradan dəyişib. Tərcüməni düzəldin, o vaxta qədər saytda Azərbaycan mətni görünür. ', h('button.btn.quiet.small', { type: 'button', onclick: () => { setTranslation(o, key, lang, el.value); tell(); touch(); } }, 'Tərcümə düzgündür')]);
+    fill(state, now.state === 'none' && (path[0] === 'blog' && path[1] === 'posts' ? 'Tərcümə yoxdur. Başlıq, təsvir və mətn tərcümə olunana qədər yazı bu dildə saytda çıxmır.' : 'Tərcümə yoxdur, saytda Azərbaycan mətni görünür.'),
+      now.state === 'old' && ['Azərbaycan mətni sonradan dəyişib. Tərcüməni düzəldin, o vaxta qədər saytda ', isDoc(o) ? 'köhnə tərcümə qalır. ' : 'Azərbaycan mətni görünür. ', h('button.btn.quiet.small', { type: 'button', onclick: () => { setTranslation(o, key, lang, el.value); tell(); touch(); } }, 'Tərcümə düzgündür')]);
     state.hidden = now.state === 'ok';
     document.querySelector('.langbar')?.dispatchEvent(new Event('redraw'));
   };
   tell();
-  return h('div.tr-field', null, h('label.field', null, h('span.field-top', null, h('span', null, LABELS[key]), count), h('span.tr-az', { lang: 'az' }, az), el), state);
+  return h('div.tr-field', null, h('label.field', null, h('span.field-top', null, h('span', null, LABELS[key]), count), article ? h('details.tr-az', { lang: 'az' }, h('summary', null, 'Azərbaycan mətni'), az) : h('span.tr-az', { lang: 'az' }, az), el), state);
 }
 function translatePage(areas) {
   const groups = new Map();
   for (const area of areas) walk(S.draft[area], (o, k, p) => {
     if (!o[k].trim()) return;
     // Şəklin təsviri aid olduğu yeməyin və ya kartın yanında göstərilir
-    const at = k === 'alt' ? p.slice(0, -2) : p.slice(0, -1);
+    const at = k === 'alt' || k === 'credit' ? p.slice(0, -2) : p.slice(0, -1);
     const id = at.join('.');
     if (!groups.has(id)) groups.set(id, { owner: get(at), at, fields: [] });
     groups.get(id).fields.push(translationField(o, k, p));
@@ -203,15 +212,15 @@ const newImage = () => ({ src: '', alt: '', w: 0, h: 0 });
 const TEXT_TABS = {
   hero: ['Açılış', 'top', () => [field(['hero', 'title'], 'Əsas cümlə', { rows: 2, help: TWO_LINES }), S.draft.hero.video && toggle('Açılışda video göstər', S.draft.hero.video.on !== false, (v) => put(['hero', 'video', 'on'], v), 'Söndürsəniz, videonun yerinə aşağıdakı şəkil görünür.'), h('h3', null, 'Açılış şəkli'), picture(['hero', 'image'], { alt: true, width: 2400, small: 1200 })]],
   about: ['Haqqımızda', 'haqqimizda', () => [field(['about', 'text'], 'Skrolla dolan mətn', { rows: 6, max: 260, help: 'Uzun mətn telefonda ekrana sığmaya bilər.' })]],
-  types: ['Kateqoriyalar', 'kotteclar', () => [field(['types', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), list(['types', 'items'], { name: (t) => t.title, min: 3, max: 3, fields: (p) => [field([...p, 'title'], 'Ad'), field([...p, 'text'], 'Qısa təsvir'), field([...p, 'booking'], 'Rezervasiya formasında ad', { help: 'Qonağın mesajında bu ad yazılır.' }), picture([...p, 'image']), h('h3', null, 'Otağın fotoları'), h('p.lead', null, 'Foto əlavə etsəniz, qonaq karta toxunanda fotolar açılır. Foto yoxdursa, birbaşa rezervasiya açılır.'), list([...p, 'gallery'], { name: (t) => t.image?.alt, max: 30, add: 'Foto əlavə et', make: () => ({ image: newImage() }), fields: (g) => picture([...g, 'image'], { alt: true, width: 1080, small: 540 }) })] })]],
+  types: ['Kateqoriyalar', 'kotteclar', () => [field(['types', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), list(['types', 'items'], { name: (t) => t.title, min: 3, max: 3, fields: (p) => [field([...p, 'title'], 'Ad'), field([...p, 'text'], 'Qısa təsvir'), field([...p, 'booking'], 'Rezervasiya formasında ad', { help: 'Qonağın mesajında bu ad yazılır.' }), picture([...p, 'image'], { alt: true }), S.draft.types.items[p[2]].page && h('details.sub', null, h('summary', null, 'Ayrıca səhifəsi'), h('p.lead', null, 'Google-da bu kateqoriyanı axtaranlar bu səhifəyə gəlir.'), slugFields(p, () => roomPaths(get(p))), field([...p, 'page', 'title'], 'Başlıq', { max: 48 }), field([...p, 'page', 'description'], 'Google təsviri', { rows: 3, max: 165 }), field([...p, 'page', 'body'], 'Mətn', { rows: 16 }), markHelp()), h('h3', null, 'Otağın fotoları'), h('p.lead', null, 'Foto əlavə etsəniz, qonaq karta toxunanda fotolar açılır. Foto yoxdursa, birbaşa rezervasiya açılır.'), list([...p, 'gallery'], { name: (t) => t.image?.alt, max: 30, add: 'Foto əlavə et', make: () => ({ image: newImage() }), fields: (g) => picture([...g, 'image'], { alt: true, width: 1080, small: 540 }) })] })]],
   perks: ['Xidmətlər', 'xidmatlar', () => [field(['perks', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), list(['perks', 'items'], { name: (t) => t.title, min: 1, max: 12, add: 'Xidmət əlavə et', make: () => ({ title: '', badge: '', text: '', image: newImage() }), fields: (p) => [pair(field([...p, 'title'], 'Ad'), field([...p, 'badge'], 'Sağdakı qeyd', { placeholder: '7/24' })), field([...p, 'text'], 'Təsvir'), picture([...p, 'image'], { alt: true, width: 1200 })] })]],
-  call: ['Rezervasiya', '.call', () => [field(['call', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), field(['call', 'text'], 'Mətn', { rows: 2 }), h('h3', null, 'Yaxınlıqdakı yerlər'), list(['call', 'near'], { name: (t) => `${t.place} ${t.km}`, max: 10, add: 'Yer əlavə et', make: () => ({ place: '', km: '' }), fields: (p) => pair(field([...p, 'place'], 'Yer'), field([...p, 'km'], 'Məsafə', { placeholder: '14 km' })) }), h('h3', null, 'Axan şəkillər'), list(['call', 'gallery'], { name: (t) => `Şəkil ${get(['call', 'gallery']).indexOf(t) + 1}`, min: 4, max: 12, add: 'Şəkil əlavə et', make: () => ({ image: newImage() }), fields: (p) => picture([...p, 'image'], { width: 1000 }) })]],
+  call: ['Rezervasiya', '.call', () => [field(['call', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), field(['call', 'text'], 'Mətn', { rows: 2 }), h('h3', null, 'Yaxınlıqdakı yerlər'), list(['call', 'near'], { name: (t) => `${t.place} ${t.km}`, max: 10, add: 'Yer əlavə et', make: () => ({ place: '', km: '' }), fields: (p) => pair(field([...p, 'place'], 'Yer'), field([...p, 'km'], 'Məsafə', { placeholder: '14 km' })) }), h('h3', null, 'Axan şəkillər'), list(['call', 'gallery'], { name: (t) => t.image?.alt || `Şəkil ${get(['call', 'gallery']).indexOf(t) + 1}`, min: 4, max: 12, add: 'Şəkil əlavə et', make: () => ({ image: newImage() }), fields: (p) => picture([...p, 'image'], { alt: true, width: 1000 }) })]],
   instagram: ['Instagram', 'instagram', () => [h('p.lead', null, 'Hər kart bir Instagram paylaşımına aparır.'), list(['instagram', 'posts'], { name: (t) => t.quote, min: 1, max: 10, add: 'Paylaşım əlavə et', make: () => ({ url: '', quote: '', text: '', image: newImage() }), fields: (p) => [field([...p, 'url'], 'Paylaşımın linki', { type: 'url', placeholder: 'https://www.instagram.com/p/...' }), field([...p, 'quote'], 'Böyük cümlə', { rows: 2 }), field([...p, 'text'], 'Kiçik mətn', { rows: 2 }), picture([...p, 'image'], { alt: true, width: 1100 })] })]],
   faq: ['Suallar', 'suallar', () => [field(['faq', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), list(['faq', 'items'], { name: (t) => t.q, min: 1, max: 20, add: 'Sual əlavə et', make: () => ({ q: '', a: '' }), fields: (p) => [field([...p, 'q'], 'Sual'), field([...p, 'a'], 'Cavab', { rows: 4, help: 'Keçid belə yazılır: [menyudan](#menyu)' })] }), h('h3', null, 'Yandakı şəkil'), picture(['faq', 'image'], { alt: true })]],
-  footer: ['Son bölmə', '.foot', () => [field(['footer', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), field(['footer', 'text'], 'Mətn', { rows: 2 }), h('h3', null, 'Arxa fon şəkli'), picture(['footer', 'image'], { width: 2000 })]],
+  footer: ['Son bölmə', '.foot', () => [field(['footer', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), field(['footer', 'text'], 'Mətn', { rows: 2 }), h('h3', null, 'Arxa fon şəkli'), picture(['footer', 'image'], { alt: true, width: 2000 })]],
 };
-const slug = (s) => s.toLowerCase().replace(/[əğıöüşç]/g, (c) => ({ ə: 'e', ğ: 'g', ı: 'i', ö: 'o', ü: 'u', ş: 's', ç: 'c' }[c])).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24);
-const freshId = (name) => { const used = new Set(S.draft.menu.groups.flatMap((g) => g.items).map((d) => d.id)); const b = slug(name) || 'yemek'; let n = b; for (let i = 2; used.has(n); i++) n = `${b}-${i}`; return n; };
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[əı]/g, (c) => ({ ə: 'e', ı: 'i' }[c])).replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-|-$/g, '');
+const freshId = (name) => { const used = new Set(S.draft.menu.groups.flatMap((g) => g.items).map((d) => d.id)); const b = slug(name).slice(0, 24) || 'yemek'; let n = b; for (let i = 2; used.has(n); i++) n = `${b}-${i}`; return n; };
 
 const menuPage = () => inLangs(() => ['menu'], menuEditor);
 function menuEditor() {
@@ -238,7 +247,7 @@ function menuEditor() {
         const p = [...items, i];
         const row = h('li', { class: d.off ? 'off' : '' },
           picture([...p, 'image'], { width: 900, label: 'Şəkil' }),
-          h('div.dish-main', null, h('div.dish-top', null, field([...p, 'name'], 'Ad'), field([...p, 'price'], 'Qiymət, AZN', { type: 'number' })), field([...p, 'about'], 'Tərkibi')),
+          h('div.dish-main', null, h('div.dish-top', null, field([...p, 'name'], 'Ad'), field([...p, 'price'], 'Qiymət, AZN', { type: 'number' })), field([...p, 'about'], 'Tərkibi'), field([...p, 'image', 'alt'], 'Şəklin təsviri')),
           h('div.dish-side', null, toggle('Var', !d.off, (v) => { put([...p, 'off'], !v); row.classList.toggle('off', !v); }),
             h('div.row', null, iconBtn('up', 'Yuxarı', () => move(i, -1), { disabled: !i }), iconBtn('down', 'Aşağı', () => move(i, 1), { disabled: i === g.items.length - 1 }),
               iconBtn('trash', 'Sil', () => { put(items, g.items.filter((_, n) => n !== i)); draw(); toast(`"${d.name}" silindi.`, { action: 'Geri qaytar', run: () => { const n = [...get(items)]; n.splice(i, 0, d); put(items, n); draw(); } }); }))));
@@ -276,21 +285,81 @@ const contactPage = () => inLangs(() => ['contact'], () => [
     toggle('Ev heyvanı qəbul olunur', S.draft.contact.pets, (v) => put(['contact', 'pets'], v)), h('p.lead', null, 'Bu məlumat Google-a gedir. Suallar bölməsindəki cavabı da ayrıca dəyişin.')),
 ]);
 
+/* ---------- Bloq ---------- */
+const markHelp = () => h('details.sub', null, h('summary', null, 'Mətn necə yazılır'), h('ul.marks', null, [['## Başlıq', 'bölmənin başlığı'], ['### Kiçik başlıq', 'bölmənin içində'], ['**söz**', 'qalın yazı'], ['[söz](/vip-kottec/)', 'keçid'], ['- sətir', 'siyahı'], ['1. sətir', 'nömrəli siyahı'], ['> cümlə', 'ayrıca qeyd'], ['| A | B |', 'cədvəl, hər sətir yeni sətirdə'], ['![təsvir](https://ünvan) Foto: ad', 'şəkil və altında müəllifi']].map(([a, b]) => h('li', null, h('code', null, a), b))), h('p.lead', null, 'Hissələrin arasında bir boş sətir buraxın.'));
+// Ünvan hər dildə ayrıdır. Dərc olunandan sonra dəyişəndə köhnə link işləmir
+function slugFields(p, paths) {
+  const lines = Object.keys(LANGS).map((l) => {
+    const out = h('small.mono');
+    const say = () => { out.textContent = `${S.draft.seo.url.replace(/\/+$/, '')}/${paths()[l]}`; };
+    const f = field([...p, 'slugs', l], `Ünvan, ${LANGS[l].name.toLowerCase().replace('i̇', 'i')}`, { after: say });
+    say(); f.append(out);
+    return f;
+  });
+  return h('div.stack', null, lines, h('small', null, 'Yalnız kiçik latın hərfi, rəqəm və tire. Səhifə Google-a düşəndən sonra ünvanı dəyişməyin, köhnə linklər itir.'));
+}
+const bakuDay = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
+const blogPage = () => inLangs(() => ['blog'], blogEditor);
+function blogEditor() {
+  if (!S.draft.blog) S.draft.blog = { title: 'Bloq', lead: '', posts: [] };
+  const P = ['blog', 'posts'];
+  const box = h('div.stack');
+  const open = (i) => { S.post = i; draw(); drawFrame(); scrollTo(0, 0); };
+  const listView = () => {
+    const posts = get(P);
+    return [
+      h('div.bar', null, h('button.btn', { type: 'button', onclick: () => {
+        put(P, [{ slugs: { az: '', ru: '', en: '' }, title: '', description: '', body: '', date: bakuDay(), updated: '', on: false, image: newImage() }, ...posts]); open(0);
+      } }, icon('plus'), 'Yazı əlavə et')),
+      posts.length ? h('ul.log', null, posts.map((p, i) => h('li', null, h('div', null, h('strong', null, p.title || 'Adsız yazı'), h('p', null, `${p.date}${p.on === false ? ', gizlidir' : ''}${Object.keys(LANGS).filter((l) => !langsOf(p).includes(l)).map((l) => `, ${{ ru: 'rusca', en: 'ingiliscə' }[l]} yoxdur`).join('')}`)),
+        h('div.row', null, h('button.btn.quiet.small', { type: 'button', onclick: () => open(i) }, 'Aç'), iconBtn('trash', `${p.title || 'Adsız yazı'}: sil`, () => {
+          put(P, posts.filter((_, n) => n !== i)); draw();
+          toast(`"${p.title || 'Adsız yazı'}" silindi.`, { action: 'Geri qaytar', run: () => { const n = [...get(P)]; n.splice(i, 0, p); put(P, n); draw(); } });
+        }))))) : h('p.empty', null, 'Hələ yazı yoxdur.'),
+      block('Bloqun başlığı', field(['blog', 'title'], 'Başlıq', { rows: 2, help: TWO_LINES }), field(['blog', 'lead'], 'Giriş cümləsi', { rows: 3, max: 165, help: 'Google-da bloqun təsviri kimi də görünür.' })),
+    ];
+  };
+  const postView = (i) => {
+    const p = [...P, i];
+    const post = get(p);
+    const slugs = h('div');
+    const drawSlugs = () => slugs.replaceChildren(slugFields(p, () => postPaths(get(p))));
+    let own = !!post.slugs.az;
+    drawSlugs();
+    return [
+      h('button.btn.quiet.small', { type: 'button', onclick: () => open(-1) }, 'Bütün yazılar'),
+      toggle('Saytda görünsün', post.on !== false, (v) => put([...p, 'on'], v), 'Hazır olana qədər söndürün.'),
+      field([...p, 'title'], 'Başlıq', { max: 60, after: () => { if (!own) { post.slugs.az = slug(get([...p, 'title'])); drawSlugs(); } } }),
+      field([...p, 'description'], 'Qısa təsvir', { rows: 3, max: 165, help: 'Google-da və başlığın altında görünür. Oxucu bu yazıdan nə öyrənəcək?' }),
+      field([...p, 'body'], 'Mətn', { rows: 24 }), markHelp(),
+      h('h3', null, 'Şəkil'), picture([...p, 'image'], { alt: true, credit: true, crop: [1200, 630] }),
+      pair(field([...p, 'date'], 'Tarix', { type: 'date' }), field([...p, 'updated'], 'Yenilənmə tarixi', { type: 'date', help: 'Mətni ciddi dəyişəndə yazın.' })),
+      h('h3', null, 'Ünvan'), slugs,
+    ];
+  };
+  const draw = () => fill(box, get(P)[S.post] ? postView(S.post) : listView());
+  draw();
+  return box;
+}
+
 /* SEO yoxlaması */
 function audit() {
   const { seo, contact, look } = S.draft;
-  const noAlt = [...S.draft.perks.items, ...S.draft.types.items.flatMap((t) => t.gallery || []), ...S.draft.instagram.posts, S.draft.faq, S.draft.hero].filter((x) => !x.image?.alt?.trim()).length;
+  const noAlt = [{ image: seo.image }, S.draft.footer, ...S.draft.types.items, ...S.draft.call.gallery, ...S.draft.menu.groups.flatMap((g) => g.items).filter((d) => d.image?.src), ...S.draft.perks.items, ...S.draft.types.items.flatMap((t) => t.gallery || []), ...S.draft.instagram.posts, ...livePosts(S.draft), S.draft.faq, S.draft.hero].filter((x) => !x.image?.alt?.trim()).length;
   const t = seo.title.length, d = seo.description.length;
   return [
     [t >= 30 && t <= 65, `Səhifə başlığı ${t} işarədir`, 'Google 30-65 işarəni tam göstərir.'],
     [d >= 90 && d <= 165, `Təsvir ${d} işarədir`, 'Google 90-165 işarəni tam göstərir.'],
     [/bakı|sumqayıt/i.test(seo.title) && /hotel|otel|kottec/i.test(seo.title), 'Başlıqda yer və xidmət adı', 'Axtarılan sözlər başlıqda olmalıdır: "Bakı", "kottec", "hotel".'],
     [seo.index, 'Sayt axtarışa açıqdır', 'Bağlı olsa, Google saytı göstərmir.'],
-    [!noAlt, noAlt ? `${noAlt} şəklin təsviri yoxdur` : 'Şəkillərin təsviri var', 'Təsvirlər "Səhifə mətnləri" bölməsində yazılır.'],
+    [!noAlt, noAlt ? `${noAlt} şəklin təsviri yoxdur` : 'Şəkillərin təsviri var', 'Təsvirlər "Səhifə mətnləri", "Menyu" və "Bloq" bölmələrində, şəklin altında yazılır.'],
+    [!routeError(S.draft), routeError(S.draft) || 'Səhifə ünvanları düzgündür', 'Bunu düzəltməsəniz, dərc alınmayacaq.'],
+    [S.draft.types.items.every(hasPage), 'Hər kateqoriyanın ayrıca səhifəsi var', '"Səhifə mətnləri" bölməsində kateqoriyanı açıb "Ayrıca səhifəsi" hissəsini doldurun.'],
+    [livePosts(S.draft).length >= 3, `Bloqda ${livePosts(S.draft).length} yazı var`, 'Bir neçə faydalı yazı saytın axtarışda görünməsinə kömək edir.'],
     ...OTHERS.map((l) => { const n = needs(l); return [!n, n ? `${LANGS[l].name} dilində ${n} mətnin tərcüməsi lazımdır` : `${LANGS[l].name} dili tamdır`, 'Mətni olan səhifədə yuxarıdan dili seçin. Tərcümə olmayan yerdə Azərbaycan mətni görünür.']; }),
     [!!seo.image.src, 'Paylaşım şəkli', 'Link WhatsApp və Instagram-da göndəriləndə görünür.'],
     [!!(contact.address && contact.lat && contact.lng), 'Ünvan və koordinatlar', 'Xəritə və yerli axtarış üçün lazımdır.'],
-    [!!seo.google, 'Google Search Console təsdiqi', 'Saytın axtarışda necə göründüyünü izləmək üçün kodu aşağıda yazın.'],
+    [!!seo.ga, 'Google Analytics', 'Neçə nəfərin gəldiyini və WhatsApp düyməsini basdığını görmək üçün ID-ni aşağıda yazın.'],
     [look.sections.faq && look.sections.types, 'Əsas bölmələr açıqdır', 'Kateqoriyalar və suallar axtarış üçün ən dolu bölmələrdir.'],
   ];
 }
@@ -310,14 +379,14 @@ function seoEditor() {
   };
   draw();
   const f = (k, label, o) => field(['seo', k], label, { ...o, after: draw });
-  const img = picture(['seo', 'image'], { crop: [1200, 630], label: 'Paylaşım şəklini dəyiş' });
+  const img = picture(['seo', 'image'], { alt: true, crop: [1200, 630], label: 'Paylaşım şəklini dəyiş' });
   img.addEventListener('change', () => setTimeout(draw, 3000));
   return [
     block('Google-da görünüş', g, f('title', 'Səhifə başlığı', { max: 65 }), f('description', 'Təsvir', { rows: 3, max: 165 })),
     block('Yoxlama', marks),
     block('Link paylaşılanda', share, f('shareTitle', 'Başlıq'), f('shareText', 'Mətn', { rows: 2 }), img, h('p.lead', null, 'Şəkil 1200 x 630 ölçüsünə kəsilir.')),
     block('Texniki', f('name', 'Hotelin rəsmi adı'), f('url', 'Saytın ünvanı', { type: 'url', help: 'Domen dəyişməsə, buna toxunmayın.' }),
-      f('google', 'Google Search Console kodu', { help: 'Search Console-da "HTML tag" üsulunu seçin, content="..." içindəki kodu bura yazın.' }), f('ga', 'Google Analytics ID', { placeholder: 'G-XXXXXXXXXX' }),
+      f('google', 'Google Search Console kodu', { help: 'Domen artıq DNS qeydi ilə təsdiqlənib, burası boş qala bilər.' }), f('ga', 'Google Analytics ID', { placeholder: 'G-XXXXXXXXXX' }),
       toggle('Axtarış sistemlərinə açıq', S.draft.seo.index, (v) => { put(['seo', 'index'], v); draw(); }, 'Söndürsəniz, sayt Google-dan çıxacaq.'),
       h('p.lead', null, 'Hotel məlumatı (schema.org), sitemap.xml və robots.txt hər dərcdə özü yenilənir.')),
   ];
@@ -483,7 +552,7 @@ function homePage() {
     if (C.rooms.length === 30 && C.rooms.every((r, i) => r.name === String(i + 1))) todo.push(['Kottec siyahısı şərtidir: 1-dən 30-a. Öz adlarınızı yazın, sonra kartları çap edin', 'kodlar', 'Kodları aç']);
     for (const l of OTHERS) {
       const list = gaps(S.draft, l);
-      const page = { menu: 'menyu', contact: 'elaqe', seo: 'seo' }[list[0]?.[0]] || 'metnler';
+      const page = { menu: 'menyu', contact: 'elaqe', seo: 'seo', blog: 'bloq' }[list[0]?.[0]] || 'metnler';
       if (list.length) todo.push([`${LANGS[l].name} dilində ${list.length} mətnin tərcüməsi lazımdır`, page, 'Tərcüməni aç', () => { S.lang = l; if (page === 'metnler') S.textTab = list[0][0]; }]);
     }
     const bad = audit().filter(([ok, t]) => !ok && !/tərcüməsi/.test(t));
@@ -547,7 +616,7 @@ function accountPage() {
 /* ---------- Çərçivə ---------- */
 const PAGES = {
   umumi: ['Ümumi baxış', 'home', homePage, 'staff'], sifarisler: ['Sifarişlər', 'order', ordersPage, 'staff'], kodlar: ['Kottec kodları', 'key', codesPage, 'staff'],
-  menyu: ['Menyu', 'menu', menuPage, 'site', 'menyu'], metnler: ['Səhifə mətnləri', 'text', textPage, 'site'], elaqe: ['Əlaqə', 'phone', contactPage, 'site', '.foot'], seo: ['SEO', 'search', seoPage, 'site', 'top'], gorunus: ['Görünüş', 'look', lookPage, 'site', 'top'],
+  menyu: ['Menyu', 'menu', menuPage, 'site', 'menyu'], bloq: ['Bloq', 'blog', blogPage, 'site', 'top'], metnler: ['Səhifə mətnləri', 'text', textPage, 'site'], elaqe: ['Əlaqə', 'phone', contactPage, 'site', '.foot'], seo: ['SEO', 'search', seoPage, 'site', 'top'], gorunus: ['Görünüş', 'look', lookPage, 'site', 'top'],
   tarixce: ['Tarixçə', 'history', historyPage, 'site', 'top'], isciler: ['İstifadəçilər', 'users', usersPage, 'owner'], hesab: ['Hesabım', 'user', accountPage, 'staff'],
 };
 let frame;
@@ -561,10 +630,21 @@ function jump(to = anchor) {
   // scrollIntoView panelin özünü də sürüşdürür, ona görə yalnız önizləmə sürüşür
   if (el) doc.defaultView.scrollTo({ top: el.getBoundingClientRect().top + doc.defaultView.scrollY, behavior: 'instant' });
 }
+// Önizləmədə hansı səhifə açıqdır: bloqda yazının özü (gizli olsa da), qalan yerdə ana səhifə
+function previewOf() {
+  const lang = PAGES[S.page]?.[3] === 'site' ? S.lang : 'az';
+  if (S.look && findRoute(S.draft, S.look[lang])) return [S.draft, S.look[lang]];
+  if (S.page !== 'bloq') return [S.draft, homePaths()[lang]];
+  const post = S.draft.blog?.posts[S.post];
+  if (!post) return [S.draft, findRoute(S.draft, blogPaths()[lang]) ? blogPaths()[lang] : homePaths()[lang]];
+  const shown = { ...post, on: true, date: post.date || bakuDay(), slugs: { ...post.slugs, az: post.slugs.az || 'yeni-yazi' }, langs: Object.keys(LANGS) };
+  return [{ ...S.draft, blog: { ...S.draft.blog, posts: S.draft.blog.posts.with(S.post, shown) } }, postPaths(shown)[lang]];
+}
 function drawFrame() {
   if (!frame || !S.preview) return;
   let html;
-  try { html = renderPage(S.draft, { build: new Date().toISOString(), preview: true, lang: PAGES[S.page]?.[3] === 'site' ? S.lang : 'az' }); } catch { return; }
+  try { html = renderFile(...previewOf(), { build: new Date().toISOString(), preview: true }); } catch { return; }
+  if (!html) return;
   frame.onload = () => {
     jump();
     frame.contentDocument.addEventListener('click', (e) => {
@@ -573,6 +653,9 @@ function drawFrame() {
       e.preventDefault();
       if (a.closest('.langs')) { S.lang = a.hreflang; show(S.page); drawFrame(); return; }
       const hash = a.getAttribute('href');
+      // Saytın öz səhifələrinə keçid önizləmədə də açılır
+      const to = /^\/[a-z0-9/-]*(#.*)?$/.test(hash) && findRoute(S.draft, hash.slice(1).split('#')[0]);
+      if (to) { S.look = to.paths; S.lang = to.lang; anchor = hash.split('#')[1] || 'top'; drawFrame(); return; }
       if (hash.length > 1 && hash.startsWith('#')) jump(hash.slice(1));
     });
   };
@@ -602,6 +685,8 @@ function touch() {
 }
 const publishNow = guard(async () => {
   const c = changed();
+  const bad = routeError(S.draft);
+  if (bad) throw new Error(bad);
   const btn = document.querySelector('#publish .btn:last-child');
   btn.disabled = true;
   btn.textContent = 'Dərc olunur…';
@@ -618,6 +703,7 @@ const publishNow = guard(async () => {
 });
 function show(name) {
   const keep = S.page === name ? scrollY : 0;
+  if (S.page !== name) { S.look = null; S.post = -1; }
   S.page = name;
   const [title, , build, kind, to] = PAGES[name];
   const side = kind === 'site';
@@ -628,7 +714,7 @@ function show(name) {
   if (to) anchor = to;
   document.getElementById('page').replaceChildren(h('h1', null, title), ...build().flat().filter(Boolean));
   scrollTo(0, keep);
-  if (side && S.preview) { fitFrame(); if (!frame.srcdoc) drawFrame(); else jump(); }
+  if (side && S.preview) { fitFrame(); drawFrame(); }
 }
 function route() {
   const n = location.hash.slice(2);
@@ -642,7 +728,7 @@ function shell() {
   const logout = guard(async () => { await api('POST', '/logout'); S.me = null; clearInterval(S.timer); login(); });
   app.replaceChildren(h('div.shell', null,
     h('aside.nav', null, h('a.logo', { href: '#/umumi' }, wordmark()),
-      h('nav', { 'aria-label': 'Bölmələr' }, h('div', null, ['umumi', 'sifarisler', 'kodlar'].map(link)), isOwner() && h('div', null, h('h2', null, 'Sayt'), ['menyu', 'metnler', 'elaqe', 'seo', 'gorunus', 'tarixce'].map(link)), h('div', null, h('h2', null, 'Panel'), isOwner() && link('isciler'), link('hesab'))),
+      h('nav', { 'aria-label': 'Bölmələr' }, h('div', null, ['umumi', 'sifarisler', 'kodlar'].map(link)), isOwner() && h('div', null, h('h2', null, 'Sayt'), ['menyu', 'metnler', 'bloq', 'elaqe', 'seo', 'gorunus', 'tarixce'].map(link)), h('div', null, h('h2', null, 'Panel'), isOwner() && link('isciler'), link('hesab'))),
       h('div.who', null, h('span', null, S.me.name), iconBtn('out', 'Çıxış', logout))),
     h('div.main', null,
       h('header.top', null, iconBtn('burger', 'Bölmələri aç', () => document.querySelector('.shell').classList.toggle('nav-open'), { class: 'burger' }), h('a.see', { href: '/', target: '_blank', rel: 'noopener' }, 'Sayta bax'),

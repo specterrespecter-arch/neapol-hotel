@@ -2,13 +2,14 @@
    Məzmunun əsli Azərbaycan dilindədir. Tərcümə iki yerdən gəlir:
    1) paneldə yazılan: mətnin yanında saxlanır, obj.tr.ru.title
    2) hazır lüğət (translations.js): Azərbaycan mətni -> tərcümə
-   Tərcümə yoxdursa və ya Azərbaycan mətni sonradan dəyişibsə, Azərbaycan mətni göstərilir. */
+   Tərcümə yoxdursa və ya Azərbaycan mətni sonradan dəyişibsə, Azərbaycan mətni göstərilir.
+   Məqalə və otaq səhifəsi istisnadır: orada köhnə tərcümə qalır, bir hərf düzəlişi bütöv səhifəni başqa dilə keçirməsin. */
 import { WORDS } from './translations.js';
 
 export const LANGS = { az: { name: 'Azərbaycan', locale: 'az_AZ', dir: '' }, ru: { name: 'Rus', locale: 'ru_RU', dir: 'ru/' }, en: { name: 'İngilis', locale: 'en_US', dir: 'en/' } };
 export const OTHERS = ['ru', 'en'];
 export const langOf = (v) => (Object.hasOwn(LANGS, v) ? v : 'az');
-const KEYS = new Set(['title', 'text', 'booking', 'badge', 'lead', 'name', 'about', 'place', 'km', 'quote', 'q', 'a', 'alt', 'description', 'shareTitle', 'shareText', 'address', 'city']);
+const KEYS = new Set(['title', 'text', 'booking', 'badge', 'lead', 'name', 'about', 'place', 'km', 'quote', 'q', 'a', 'alt', 'credit', 'description', 'shareTitle', 'shareText', 'address', 'city', 'body']);
 export const isText = (path) => KEYS.has(path.at(-1)) && path.join('.') !== 'seo.name' && path[0] !== 'look';
 
 const word = (lang, az) => {
@@ -25,7 +26,8 @@ export function look(o, key, lang) {
   if (was !== undefined && was !== az) return { text: t[key], state: 'old' };
   return { text: t[key], state: t[key] || !az ? 'ok' : 'none' };
 }
-export const translate = (o, key, lang) => { const t = look(o, key, lang); return (t.state === 'ok' && t.text) || o[key]; };
+export const isDoc = (o) => 'body' in o || 'langs' in o;
+export const translate = (o, key, lang) => { const t = look(o, key, lang); return ((t.state === 'ok' || (t.state === 'old' && isDoc(o))) && t.text) || o[key]; };
 
 export function walk(v, fn, path = []) {
   if (!v || typeof v !== 'object') return;
@@ -72,12 +74,12 @@ export function keepTranslations(o, key, next) {
   }
 }
 
-/* page: HTML-dəki yazılar, js: script.js-in yazıları, api: serverin qonağa cavabları */
+/* page: HTML-dəki yazılar, doc: bloq və otaq səhifələri, js: script.js-in yazıları, api: serverin qonağa cavabları */
 export const UI = {
   az: {
     sep: ',',
     page: {
-      skip: 'Əsas məzmuna keç', nav: 'Əsas menyu', langs: 'Saytın dili', types: 'Kotteclər', menu: 'Menyu', perks: 'Xidmətlər', faq: 'Suallar',
+      skip: 'Əsas məzmuna keç', nav: 'Əsas menyu', langs: 'Saytın dili', types: 'Kotteclər', menu: 'Menyu', perks: 'Xidmətlər', faq: 'Suallar', blog: 'Bloq',
       book: 'Rezerv et', in: 'Giriş', out: 'Çıxış', vacancy: 'Boş yer soruş', about: 'Haqqımızda', stars: '{n} ulduzlu hotel', seeTypes: 'Kotteclərə bax', askPrice: 'Qiymət soruş', photos: '{n} foto', photoView: 'Fotolar', prevPhoto: 'Əvvəlki foto', nextPhoto: 'Növbəti foto',
       prevPerk: 'Əvvəlki xidmətlər', nextPerk: 'Növbəti xidmətlər', groups: 'Menyu bölmələri', gone: 'Bitib',
       cart: 'Səbət', clear: 'Boşalt', empty: 'Hələ boşdur. Bəyəndiyiniz yeməyin yanındakı + düyməsini basın.', total: 'Cəmi', code: 'Kottecin kodu', note: 'Qeyd (istəyə görə)', noteHint: 'Məsələn, soğansız',
@@ -86,6 +88,11 @@ export const UI = {
       fromIg: 'Instagram-dan', igLead: 'Kotteclərdən yeni kadrları {at} səhifəmizdə paylaşırıq.', seePost: 'Paylaşıma bax', prevPost: 'Əvvəlki paylaşım', nextPost: 'Növbəti paylaşım',
       faqCall: 'Burada cavab tapmasanız, zəng edin:', map: 'Xəritədə aç', close: 'Bağla', bookTitle: 'Rezervasiya sorğusu', category: 'Kateqoriya', message: 'Mesajınız',
       viaWa: 'WhatsApp ilə göndər', viaIg: 'Instagram-da yaz', call: 'Zəng et', bookHint: 'Sorğu göndəriləndən sonra boş yeri və qiyməti otel təsdiqləyir.',
+    },
+    doc: {book: 'Rezerv et', home: 'Ana səhifə', path: 'Səhifənin yeri', read: '{n} dəqiqəlik oxu', updated: 'Yenilənib: {d}', all: 'Bütün yazılar', more: 'Digər yazılar', write: 'WhatsApp-da yazın', call: 'Zəng edin', details: 'Ətraflı',
+      hello: 'Salam! Boş yer və qiymət barədə məlumat verərdiniz.', asideTitle: 'Tarixi yazın, boş yeri və qiyməti deyək', asideText: 'Giriş {in}, çıxış {out}. {address}.',
+      photos: 'Fotolar', others: 'Digər kateqoriyalar', pages: 'Səhifələr', privacy: 'Məxfilik', lostTitle: 'Belə səhifə yoxdur', lostText: 'Link köhnə ola bilər və ya ünvan səhv yazılıb. Axtardığınız böyük ehtimalla buradadır:',
+      months: ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'],
     },
     js: {
       dates: '{in} - {out} tarixləri üçün ', date: '{in} tarixi üçün ', book: 'Salam! {dates}{type} ilə maraqlanıram. Boş yer və qiymət barədə məlumat verərdiniz.', ask: 'Salam! {q}',
@@ -103,7 +110,7 @@ export const UI = {
   ru: {
     sep: ',',
     page: {
-      skip: 'Перейти к содержанию', nav: 'Главное меню', langs: 'Язык сайта', types: 'Коттеджи', menu: 'Меню', perks: 'Услуги', faq: 'Вопросы',
+      skip: 'Перейти к содержанию', nav: 'Главное меню', langs: 'Язык сайта', types: 'Коттеджи', menu: 'Меню', perks: 'Услуги', faq: 'Вопросы', blog: 'Блог',
       book: 'Забронировать', in: 'Заезд', out: 'Выезд', vacancy: 'Узнать о наличии', about: 'О нас', stars: 'Отель, звёзд: {n}', seeTypes: 'Смотреть коттеджи', askPrice: 'Узнать цену', photos: '{n} фото', photoView: 'Фотографии', prevPhoto: 'Предыдущее фото', nextPhoto: 'Следующее фото',
       prevPerk: 'Предыдущие услуги', nextPerk: 'Следующие услуги', groups: 'Разделы меню', gone: 'Закончилось',
       cart: 'Корзина', clear: 'Очистить', empty: 'Пока пусто. Нажмите + рядом с блюдом, которое вам понравилось.', total: 'Итого', code: 'Код коттеджа', note: 'Пожелания (необязательно)', noteHint: 'Например, без лука',
@@ -112,6 +119,11 @@ export const UI = {
       fromIg: 'Из Instagram', igLead: 'Новые кадры из коттеджей мы публикуем на странице {at}.', seePost: 'Смотреть публикацию', prevPost: 'Предыдущая публикация', nextPost: 'Следующая публикация',
       faqCall: 'Не нашли ответ? Позвоните:', map: 'Открыть на карте', close: 'Закрыть', bookTitle: 'Запрос на бронирование', category: 'Категория', message: 'Ваше сообщение',
       viaWa: 'Отправить в WhatsApp', viaIg: 'Написать в Instagram', call: 'Позвонить', bookHint: 'После запроса отель подтвердит наличие мест и цену.',
+    },
+    doc: {book: 'Бронь', home: 'Главная', path: 'Где вы находитесь', read: '{n} мин чтения', updated: 'Обновлено: {d}', all: 'Все статьи', more: 'Другие статьи', write: 'Написать в WhatsApp', call: 'Позвонить', details: 'Подробнее',
+      hello: 'Здравствуйте! Подскажите, пожалуйста, есть ли свободные места и какая цена.', asideTitle: 'Напишите дату, мы скажем, что свободно и сколько стоит', asideText: 'Заезд с {in}, выезд до {out}. {address}.',
+      photos: 'Фотографии', others: 'Другие категории', pages: 'Страницы', privacy: 'Конфиденциальность', lostTitle: 'Такой страницы нет', lostText: 'Возможно, ссылка устарела или в адресе ошибка. Скорее всего, вам нужно одно из этого:',
+      months: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
     },
     js: {
       dates: ' с {in} по {out}', date: ' с {in}', book: 'Здравствуйте! Интересует {type}{dates}. Подскажите, пожалуйста, есть ли свободные места и какая цена.', ask: 'Здравствуйте! {q}',
@@ -129,7 +141,7 @@ export const UI = {
   en: {
     sep: '.',
     page: {
-      skip: 'Skip to main content', nav: 'Main menu', langs: 'Site language', types: 'Cottages', menu: 'Menu', perks: 'Services', faq: 'Questions',
+      skip: 'Skip to main content', nav: 'Main menu', langs: 'Site language', types: 'Cottages', menu: 'Menu', perks: 'Services', faq: 'Questions', blog: 'Blog',
       book: 'Book now', in: 'Check-in', out: 'Check-out', vacancy: 'Check availability', about: 'About us', stars: '{n}-star hotel', seeTypes: 'See the cottages', askPrice: 'Ask for a price', photos: '{n} photos', photoView: 'Photos', prevPhoto: 'Previous photo', nextPhoto: 'Next photo',
       prevPerk: 'Previous services', nextPerk: 'Next services', groups: 'Menu sections', gone: 'Sold out',
       cart: 'Your basket', clear: 'Empty it', empty: 'Nothing here yet. Tap + next to a dish you like.', total: 'Total', code: 'Cottage code', note: 'Note (optional)', noteHint: 'For example, no onions',
@@ -138,6 +150,11 @@ export const UI = {
       fromIg: 'From Instagram', igLead: 'We share new photos from the cottages on our page, {at}.', seePost: 'View the post', prevPost: 'Previous post', nextPost: 'Next post',
       faqCall: 'Can’t find your answer? Call us:', map: 'Open in maps', close: 'Close', bookTitle: 'Booking request', category: 'Category', message: 'Your message',
       viaWa: 'Send on WhatsApp', viaIg: 'Message on Instagram', call: 'Call', bookHint: 'After you send the request, the hotel confirms availability and the price.',
+    },
+    doc: {book: 'Book', home: 'Home', path: 'You are here', read: '{n} min read', updated: 'Updated {d}', all: 'All articles', more: 'More articles', write: 'Message on WhatsApp', call: 'Call', details: 'Details',
+      hello: 'Hello! Could you tell me what is available and what it costs?', asideTitle: 'Send us your date and we will tell you what is free and the price', asideText: 'Check-in from {in}, check-out by {out}. {address}.',
+      photos: 'Photos', others: 'Other categories', pages: 'Pages', privacy: 'Privacy', lostTitle: 'This page does not exist', lostText: 'The link may be old or the address may have a typo. You were probably looking for one of these:',
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     },
     js: {
       dates: ' from {in} to {out}', date: ' from {in}', book: 'Hello! I am interested in a {type}{dates}. Could you tell me if it is available and what it costs?', ask: 'Hello! {q}',

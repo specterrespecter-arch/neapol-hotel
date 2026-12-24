@@ -1,6 +1,8 @@
 import seed from './content.json';
-import { renderSite, digits, siteUrl } from '../public/shared/render.js';
-import { LANGS, UI, langOf, translate, put } from '../public/shared/lang.js';
+import { digits, siteUrl } from '../public/shared/render.js';
+import { renderFile, typeOf } from '../public/shared/docs.js';
+import { routeError } from '../public/shared/routes.js';
+import { UI, langOf, translate, put } from '../public/shared/lang.js';
 
 const HOST = 'neapolhotel.com';
 const DAY = 86400;
@@ -60,15 +62,10 @@ const unhit = (db, key) => db.prepare('UPDATE rate SET n = n - 1 WHERE key = ? A
 
 /* ---------- Məzmun ---------- */
 let release = 'dev'; // yerləşdirilmiş kodun nömrəsi: dəyişəndə hazır səhifələr yenidən qurulur
-async function pages(db, content) {
-  const files = renderSite(content, { build: new Date().toISOString() });
-  const rows = await Promise.all(Object.entries(files).map(async ([k, body]) => [k, body, `"${release}-${(await sha(body)).slice(0, 16)}"`]));
-  return rows.map((r) => db.prepare('INSERT INTO site (key, body, etag) VALUES (?, ?, ?) ON CONFLICT (key) DO UPDATE SET body = excluded.body, etag = excluded.etag').bind(...r));
-}
 async function publish(db, content, who, note) {
   const out = await db.batch([
     db.prepare('INSERT INTO versions (at, who, note, content) VALUES (?, ?, ?, ?) RETURNING id').bind(now(), who, note, JSON.stringify(content)),
-    ...await pages(db, content),
+    db.prepare('DELETE FROM site'), // səhifələr ilk açılanda yenidən qurulur
     db.prepare('DELETE FROM versions WHERE id <= (SELECT MAX(id) FROM versions) - 200'),
   ]);
   return out[0].results[0].id;
@@ -77,17 +74,36 @@ const latest = async (db) => {
   const row = () => db.prepare('SELECT id, at, who, content FROM versions ORDER BY id DESC LIMIT 1').first();
   return (await row()) || (await publish(db, seed, 'Quraşdırma', 'Saytın ilk versiyası'), row());
 };
-async function page(req, env, key, type) {
-  const get = () => env.DB.prepare('SELECT body, etag FROM site WHERE key = ?').bind(key).first();
-  let row = await get();
-  if (!row?.etag.startsWith(`"${release}-`)) {
-    await env.DB.batch(await pages(env.DB, JSON.parse((await latest(env.DB)).content)));
-    row = await get();
-  }
-  const headers = { ETag: row.etag, 'Cache-Control': 'no-cache', 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Strict-Transport-Security': 'max-age=15552000' };
-  if (new URL(req.url).hostname.endsWith('.workers.dev') || (key.endsWith('index.html') && row.body.includes('name="robots" content="noindex'))) headers['X-Robots-Tag'] = 'noindex';
-  if ((req.headers.get('If-None-Match') || '').replace('W/', '') === row.etag) return new Response(null, { status: 304, headers });
-  return new Response(req.method === 'HEAD' ? null : row.body, { headers });
+/* Hazır səhifə "site" cədvəlində saxlanılır. ETag-da kodun və məzmunun nömrəsi var: biri dəyişəndə səhifə ilk açılışda yenidən qurulur. */
+async function ready(db, key) {
+  const get = () => db.prepare('SELECT v.id, s.body, s.etag FROM (SELECT MAX(id) AS id FROM versions) v LEFT JOIN site s ON s.key = ?').bind(key).first();
+  const row = await get();
+  if (row.id && row.etag?.startsWith(`"${release}-${row.id}-`)) return row;
+  const v = await latest(db);
+  const body = renderFile(JSON.parse(v.content), key, { build: new Date(v.at * 1000).toISOString() });
+  if (body === null) return null;
+  const etag = `"${release}-${v.id}-${(await sha(body)).slice(0, 16)}"`;
+  await db.prepare('INSERT INTO site (key, body, etag) VALUES (?, ?, ?) ON CONFLICT (key) DO UPDATE SET body = excluded.body, etag = excluded.etag').bind(key, body, etag).run();
+  return { body, etag };
+}
+async function page(req, env, key, status = 200) {
+  const row = await ready(env.DB, key);
+  if (!row) return null;
+  const headers = { ETag: row.etag, 'Cache-Control': 'no-cache', 'Content-Type': typeOf(key), 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Strict-Transport-Security': 'max-age=15552000' };
+  if (new URL(req.url).hostname.endsWith('.workers.dev') || row.body.includes('name="robots" content="noindex')) headers['X-Robots-Tag'] = 'noindex';
+  if (status === 200 && (req.headers.get('If-None-Match') || '').replace('W/', '') === row.etag) return new Response(null, { status: 304, headers });
+  return new Response(req.method === 'HEAD' ? null : row.body, { status, headers });
+}
+async function visit(req, env, url) {
+  const at = url.pathname;
+  if (!['GET', 'HEAD'].includes(req.method) || at === '/admin' || at.startsWith('/admin/')) return env.ASSETS.fetch(req);
+  if (['/sitemap.xml', '/robots.txt', '/llms.txt'].includes(at)) return page(req, env, at.slice(1));
+  const clean = at.replace(/index\.html$/, '').replace(/\/*$/, '/').replace(/^\/+/, '/').toLowerCase();
+  // Yalnız saytın öz ünvanlarına bənzəyən sorğu bazaya gedir
+  const found = /^\/([a-z0-9-]+\/){0,3}$/.test(clean) && await page(req, env, clean.slice(1));
+  if (found) return at === clean ? found : Response.redirect(`${url.origin}${clean}${url.search}`, 301);
+  if (/\.[a-z0-9]{2,5}$/i.test(at)) return env.ASSETS.fetch(req);
+  return page(req, env, `404/${langOf(at.split('/')[1])}`, 404);
 }
 
 /* ---------- Giriş ---------- */
@@ -250,6 +266,8 @@ const owner = {
     const ids = c.menu.groups.flatMap((g) => g.items).map((d) => d.id);
     need(new Set(ids).size === ids.length && ids.every(Boolean), 400, 'Menyuda təkrarlanan yemək var.');
     need(c.menu.groups.every((g) => g.items.every((d) => Number.isFinite(+d.price) && +d.price >= 0)), 400, 'Menyuda qiyməti düzgün olmayan yemək var.');
+    const bad = routeError(c);
+    need(!bad, 400, bad);
     return { id: await publish(db, c, user.name, text(body.note, 200) || 'Dəyişiklik'), at: now(), who: user.name };
   },
   async 'GET /versions'({ db }) { return (await db.prepare('SELECT id, at, who, note FROM versions ORDER BY id DESC LIMIT 60').all()).results; },
@@ -258,13 +276,16 @@ const owner = {
     need(v, 404, 'Versiya tapılmadı.');
     return JSON.parse(v.content);
   },
-  async 'POST /media'({ db, req }) {
+  async 'POST /media'({ db, req, url }) {
     const bytes = new Uint8Array(await req.arrayBuffer());
     need(bytes.length > 100 && bytes.length < 1800000, 413, 'Şəkil çox böyükdür.');
     const head = String.fromCharCode(...bytes.slice(0, 12));
     const type = head.startsWith('\xff\xd8\xff') ? ['jpg', 'image/jpeg'] : head.startsWith('RIFF') && head.endsWith('WEBP') ? ['webp', 'image/webp'] : null;
     need(type, 415, 'Yalnız şəkil yükləmək olar.');
-    const id = `${random(8)}.${type[0]}`;
+    // Fayl adı şəkildə nə olduğunu desin: vip-kottec-qonaq-otagi-3f9a1c2b7d.webp
+    const name = url.searchParams.get('name') || '';
+    need(/^[a-z0-9-]{0,60}$/.test(name), 400, 'Şəklin adı düzgün deyil.');
+    const id = `${name ? `${name}-` : ''}${random(name ? 5 : 8)}.${type[0]}`;
     await db.prepare('INSERT INTO media (id, type, bytes, at) VALUES (?, ?, ?, ?)').bind(id, type[1], bytes, now()).run();
     return { src: `media/${id}` };
   },
@@ -344,10 +365,6 @@ export default {
     if (url.hostname === `www.${HOST}` || (url.hostname === HOST && url.protocol === 'http:')) return Response.redirect(`https://${HOST}${url.pathname}${url.search}`, 301);
     try {
       if (url.pathname.startsWith('/api/')) return await api(req, env, url);
-      const home = Object.values(LANGS).map((l) => `/${l.dir}`).find((d) => [d, d.slice(0, -1), `${d}index.html`].includes(url.pathname));
-      if (home) return url.pathname === home ? await page(req, env, `${home.slice(1)}index.html`, 'text/html; charset=utf-8') : Response.redirect(`${url.origin}${home}${url.search}`, 301);
-      if (url.pathname === '/sitemap.xml') return await page(req, env, 'sitemap.xml', 'application/xml; charset=utf-8');
-      if (url.pathname === '/robots.txt') return await page(req, env, 'robots.txt', 'text/plain; charset=utf-8');
       if (url.pathname.startsWith('/media/')) {
         const cached = await caches.default.match(req);
         if (cached) return cached;
@@ -357,7 +374,7 @@ export default {
         if (req.method === 'GET') ctx.waitUntil(caches.default.put(req, res.clone()));
         return res;
       }
-      return env.ASSETS.fetch(req);
+      return await visit(req, env, url);
     } catch (e) {
       if (e instanceof Fail) return json({ error: e.message }, e.status);
       console.error(e.stack || e);

@@ -161,3 +161,9 @@ table.codes { width: 100%; max-width: 560px; border-collapse: collapse; } .codes
   .card .code { grid-column: 1 / -1; align-self: end; display: flex; justify-content: space-between; align-items: baseline; border-top: .3mm solid #57615a; padding-top: 2.5mm; } .card .code b { font: 700 17pt/1 var(--mono); color: #e3c66f; letter-spacing: .06em; } .card .code span { font-size: 8.5pt; color: #d5dad6; }
   #print h1 { font-size: 15pt; } #print table { margin-top: 5mm; border-collapse: collapse; } #print th, #print td { text-align: left; border: 1px solid #b7bfb8; padding: 1.6mm 8mm; } #print td:last-child { font: 600 12pt var(--mono); }
 }
+
+/* Bloq redaktoru */
+.sub { border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; } .sub > summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 500; } .sub[open] { padding-bottom: 16px; } .sub[open] > * + * { margin-top: 14px; }
+.sub > summary::before { content: "+"; width: 22px; color: var(--muted); } .sub[open] > summary::before { content: "-"; }
+.marks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .marks li { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); } .marks code { min-width: 170px; color: var(--ink, inherit); font: .95rem ui-monospace, Menlo, monospace; }
+.field small.mono { overflow-wrap: anywhere; } details.tr-az { padding: 0; } details.tr-az > summary { min-height: 36px; cursor: pointer; }

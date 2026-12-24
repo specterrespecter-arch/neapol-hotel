@@ -2,19 +2,39 @@
   "seo": {
     "name": "Neapol Villas & Rooms",
     "url": "https://neapolhotel.com/",
-    "title": "Neapol Villas & Rooms | Bakı-Sumqayıt yolunda özəl kotteclər",
-    "description": "Bakı-Sumqayıt şossesinin 14-cü kilometrində özəl qarajlı Premium və VIP kotteclər, standart otaqlar. Rezervasiya: +994 50 212 96 99.",
-    "shareTitle": "Neapol Villas & Rooms",
+    "title": "Neapol Hotel | Bakı-Sumqayıt yolunda özəl qarajlı kotteclər",
+    "description": "Bakı-Sumqayıt şossesi, 14-cü km. Özəl qarajlı Premium və VIP kotteclər, standart otaqlar, 7/24 otaq servisi. Rezervasiya: +994 50 212 96 99.",
+    "shareTitle": "Neapol Hotel: özəl qarajlı kotteclər",
     "shareText": "Bakı-Sumqayıt yolunda özəl qarajlı kotteclər və otaqlar.",
     "image": {
-      "src": "assets/img/og.jpg",
-      "alt": "",
+      "src": "assets/img/neapol-hotel/neapol-hotel-baki-sumqayit-yolu.jpg",
       "w": 1200,
-      "h": 630
+      "h": 630,
+      "alt": "Neapol Hotelin girişi: daş divarın üstündə dörd ulduzlu lövhə",
+      "tr": {
+        "ru": {
+          "alt": "Въезд в Neapol Hotel: вывеска с четырьмя звёздами на каменной стене"
+        },
+        "en": {
+          "alt": "Neapol Hotel entrance with the four-star sign on a stone wall"
+        }
+      }
     },
     "index": false,
     "google": "",
-    "ga": ""
+    "ga": "",
+    "tr": {
+      "ru": {
+        "title": "Neapol Hotel | Коттеджи с гаражом на шоссе Баку-Сумгаит",
+        "description": "Шоссе Баку-Сумгаит, 14-й км. Премиум- и VIP-коттеджи с собственным гаражом, стандартные номера, еда в номер 24/7. Бронирование: +994 50 212 96 99.",
+        "shareTitle": "Neapol Hotel: коттеджи с собственным гаражом"
+      },
+      "en": {
+        "title": "Neapol Hotel | Cottages with a private garage near Baku",
+        "description": "Baku-Sumgait highway, km 14. Premium and VIP cottages with a private garage, standard rooms and 24/7 room service. Booking: +994 50 212 96 99.",
+        "shareTitle": "Neapol Hotel: cottages with a private garage"
+      }
+    }
   },
   "contact": {
     "whatsapp": "+994 50 212 96 99",
@@ -43,25 +63,42 @@
       "perks": true,
       "menu": true,
       "instagram": true,
-      "faq": true
+      "faq": true,
+      "blog": true
     }
   },
   "hero": {
     "title": "Şəhərə yaxın,\nhər şeydən uzaq istirahət.",
     "image": {
-      "src": "assets/img/hero.webp",
-      "alt": "Axşam işıqları yanan villa",
-      "w": 2400,
-      "h": 1600,
-      "small": "assets/img/hero-m.webp"
+      "src": "assets/img/neapol-hotel/neapol-hotel-kottecler.webp",
+      "small": "assets/img/neapol-hotel/neapol-hotel-kottecler-kicik.webp",
+      "w": 2000,
+      "h": 1125,
+      "alt": "Neapol Hotelin axşam işıqları yanan kottecləri və həyət yolu",
+      "tr": {
+        "ru": {
+          "alt": "Коттеджи и двор Neapol Hotel с вечерней подсветкой"
+        },
+        "en": {
+          "alt": "Neapol Hotel cottages and driveway lit up in the evening"
+        }
+      }
     },
     "video": {
       "on": true,
       "src": "assets/video/qaraj.mp4",
       "small": "assets/video/qaraj-m.mp4",
-      "poster": "assets/img/hero-qaraj.webp",
-      "posterSmall": "assets/img/hero-qaraj-m.webp",
-      "alt": "Axşam işıqları yanan kotteclər, avtomobil özəl qaraja girir"
+      "poster": "assets/img/neapol-hotel/kottecler-video.webp",
+      "posterSmall": "assets/img/neapol-hotel/kottecler-video-m.webp",
+      "alt": "Neapol Hotelin axşam işıqları yanan kottecləri, avtomobil özəl qaraja girir",
+      "tr": {
+        "ru": {
+          "alt": "Коттеджи Neapol Hotel с вечерней подсветкой, автомобиль заезжает в собственный гараж"
+        },
+        "en": {
+          "alt": "Neapol Hotel cottages lit up in the evening as a car pulls into a private garage"
+        }
+      }
     }
   },
   "about": {
@@ -75,462 +112,928 @@
         "text": "Özəl qaraj və güzgülü yataq otağı",
         "booking": "Premium kottec",
         "image": {
-          "src": "assets/img/premium/kart.webp",
-          "alt": "",
+          "src": "assets/img/premium-kottec/premium-kottec-yataq-otagi.webp",
+          "alt": "Premium kottecin yataq otağı: hündür başlıqlı çarpayı və divar lampaları",
           "w": 1080,
-          "h": 722
+          "h": 722,
+          "tr": {
+            "ru": {
+              "alt": "Спальня премиум-коттеджа: кровать с высоким изголовьем и бра"
+            },
+            "en": {
+              "alt": "Premium cottage bedroom with a tall headboard and wall lamps"
+            }
+          }
         },
         "gallery": [
           {
             "image": {
-              "src": "assets/img/premium/01.webp",
-              "small": "assets/img/premium/01-s.webp",
-              "alt": "Premium kottec: ikinəfərlik çarpayı, hər iki tərəfdə güzgülü divar",
+              "src": "assets/img/premium-kottec/premium-kottec-guzgulu-yataq-otagi.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-guzgulu-yataq-otagi-kicik.webp",
+              "alt": "Premium kottecdə ikinəfərlik çarpayı, hər iki tərəfdə güzgü",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Двуспальная кровать с зеркалами по обе стороны в премиум-коттедже"
+                },
+                "en": {
+                  "alt": "Double bed with mirrors on both sides in the Premium cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/02.webp",
-              "small": "assets/img/premium/02-s.webp",
-              "alt": "Çarpayının yanında güzgülü divar və divar lampası",
+              "src": "assets/img/premium-kottec/premium-kottec-guzgu-ve-divar-lampasi.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-guzgu-ve-divar-lampasi-kicik.webp",
+              "alt": "Premium kottecdə çarpayının yanında güzgü və divar lampası",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Зеркало и бра у кровати в премиум-коттедже"
+                },
+                "en": {
+                  "alt": "Mirror and wall lamp beside the bed in the Premium cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/03.webp",
-              "small": "assets/img/premium/03-s.webp",
-              "alt": "Qonaq otağı: divan, masa və tünd reyka divar",
+              "src": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-divan.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-divan-kicik.webp",
+              "alt": "Premium kottecin qonaq otağı: divan, taxta masa və tünd reyka divar",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Гостиная премиум-коттеджа: диван, деревянный стол и тёмные рейки на стене"
+                },
+                "en": {
+                  "alt": "Premium cottage living room with a sofa, a wooden table and a dark slatted wall"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/04.webp",
-              "small": "assets/img/premium/04-s.webp",
-              "alt": "Qonaq otağında divan, kreslo və divar rəsmləri",
+              "src": "assets/img/premium-kottec/premium-kottec-divan-ve-kreslo.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-divan-ve-kreslo-kicik.webp",
+              "alt": "Premium kottecdə divan, kreslo və divar rəsmləri",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Диван, кресло и картины на стенах в премиум-коттедже"
+                },
+                "en": {
+                  "alt": "Sofa, armchair and wall paintings in the Premium cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/05.webp",
-              "small": "assets/img/premium/05-s.webp",
-              "alt": "Qapıdan yataq otağına baxış",
+              "src": "assets/img/premium-kottec/premium-kottec-yataq-otagina-giris.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-yataq-otagina-giris-kicik.webp",
+              "alt": "Premium kottecin yataq otağı qapıdan görünür",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Вид на спальню премиум-коттеджа из дверного проёма"
+                },
+                "en": {
+                  "alt": "View into the Premium cottage bedroom from the doorway"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/06.webp",
-              "small": "assets/img/premium/06-s.webp",
+              "src": "assets/img/premium-kottec/premium-kottec-yataq-otagi-isiqlandirma.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-yataq-otagi-isiqlandirma-kicik.webp",
               "alt": "Premium kottecin yataq otağı, tavanda gizli işıqlandırma",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Спальня премиум-коттеджа со скрытой подсветкой потолка"
+                },
+                "en": {
+                  "alt": "Premium cottage bedroom with hidden ceiling lighting"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/07.webp",
-              "small": "assets/img/premium/07-s.webp",
-              "alt": "Qonaq otağı və yataq otağına aparan dəhliz",
+              "src": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-ve-dehliz.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-ve-dehliz-kicik.webp",
+              "alt": "Premium kottecin qonaq otağı və yataq otağına aparan dəhliz",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Гостиная премиум-коттеджа и коридор, ведущий в спальню"
+                },
+                "en": {
+                  "alt": "Premium cottage living room and the hallway to the bedroom"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/08.webp",
-              "small": "assets/img/premium/08-s.webp",
-              "alt": "Qonaq otağında televizor, divan və masa",
+              "src": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-televizor.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-televizor-kicik.webp",
+              "alt": "Premium kottecin qonaq otağında televizor, masa və kreslolar",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Телевизор, стол и кресла в гостиной премиум-коттеджа"
+                },
+                "en": {
+                  "alt": "TV, table and armchairs in the Premium cottage living room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/09.webp",
-              "small": "assets/img/premium/09-s.webp",
-              "alt": "Qonaq otağının ümumi görünüşü, televizor və qarderob",
+              "src": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-umumi.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-umumi-kicik.webp",
+              "alt": "Premium kottecin qonaq otağı: televizor, tumba və qarderob",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Гостиная премиум-коттеджа: телевизор, тумба и гардероб"
+                },
+                "en": {
+                  "alt": "Premium cottage living room with a TV, a cabinet and a wardrobe"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/premium/10.webp",
-              "small": "assets/img/premium/10-s.webp",
-              "alt": "Qonaq otağı: divan, kreslo, qara pərdə və kondisioner",
+              "src": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-kondisioner.webp",
+              "small": "assets/img/premium-kottec/premium-kottec-qonaq-otagi-kondisioner-kicik.webp",
+              "alt": "Premium kottecin qonaq otağında divan, qara pərdə və kondisioner",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Диван, чёрные шторы и кондиционер в гостиной премиум-коттеджа"
+                },
+                "en": {
+                  "alt": "Sofa, black curtains and air conditioner in the Premium cottage living room"
+                }
+              }
             }
           }
-        ]
+        ],
+        "slugs": {
+          "az": "premium-kottec",
+          "ru": "premium-kottedzh",
+          "en": "premium-cottage"
+        },
+        "page": {
+          "title": "Premium kottec: özəl qarajlı ayrıca kottec",
+          "description": "Öz qarajı olan ayrıca kottec: güzgülü yataq otağı, qonaq otağı, TV və kondisioner. Bakı-Sumqayıt şossesinin 14-cü kilometri.",
+          "body": "Premium kottecdə əsas şey sadədir: ayrıca kottec və öz qarajınız. Maşın bayırda qalmır, axşam isə yalnız sizindir.\n\n## Kottecdə nə var\n\n- Özəl qaraj\n- İkinəfərlik çarpayısı və hər iki tərəfdə güzgülü divarı olan yataq otağı\n- Divanı, masası və TV-si olan qonaq otağı\n- Qarderob\n- Kondisioner\n\n## Bilmək yaxşıdır\n\n| | |\n|---|---|\n| Giriş | 14:00-dan |\n| Çıxış | 12:00-dək |\n| Otaq servisi | 7/24 |\n| Ünvan | Bakı-Sumqayıt şossesi, 14-cü km |\n| Ev heyvanı | Qəbul edilmir |\n\nVanna otağı və yemək masası lazımdırsa, [VIP kottecə](/vip-kottec/) baxın. Fərqi [ayrıca yazımızda](/blog/vip-premium-standart-ferqi/) cədvəllə göstərmişik.\n\nŞam yeməyini kottecə sifariş etmək olar: [menyunu](/#menyu) açın, kodu TV-nin yanındakı kartdan yazın.",
+          "tr": {
+            "ru": {
+              "title": "Премиум-коттедж с собственным гаражом",
+              "description": "Отдельный коттедж со своим гаражом: спальня с зеркалами, гостиная, телевизор и кондиционер. 14-й километр шоссе Баку-Сумгаит.",
+              "body": "В премиум-коттедже главное просто: отдельный коттедж и свой гараж. Машина не остаётся на улице, а вечер принадлежит только вам.\n\n## Что внутри\n\n- Собственный гараж\n- Спальня с двуспальной кроватью и зеркальными стенами с двух сторон\n- Гостиная с диваном, столом и телевизором\n- Шкаф для одежды\n- Кондиционер\n\n## Полезно знать\n\n| | |\n|---|---|\n| Заезд | с 14:00 |\n| Выезд | до 12:00 |\n| Еда в номер | круглосуточно |\n| Адрес | шоссе Баку-Сумгаит, 14-й км |\n| Животные | не принимаем |\n\nЕсли нужны ванная комната и обеденный стол, посмотрите [VIP-коттедж](/ru/vip-kottedzh/). Разницу мы показали таблицей [в отдельной статье](/ru/blog/chem-otlichayutsya-vip-premium-standart/).\n\nУжин можно заказать в коттедж: откройте [меню](/ru/#menyu) и введите код с карточки рядом с телевизором."
+            },
+            "en": {
+              "title": "Premium cottage with a private garage",
+              "description": "A separate cottage with its own garage: mirrored bedroom, living room, TV and air conditioning, at km 14 of the Baku-Sumgait highway.",
+              "body": "The idea of the Premium cottage is simple: a separate cottage and your own garage. The car is not left outside, and the evening is yours.\n\n## What is inside\n\n- A private garage\n- A bedroom with a double bed and mirrored walls on both sides\n- A living room with a sofa, a table and a TV\n- A wardrobe\n- Air conditioning\n\n## Good to know\n\n| | |\n|---|---|\n| Check-in | from 14:00 |\n| Check-out | by 12:00 |\n| Room service | 24/7 |\n| Address | Baku-Sumgait highway, km 14 |\n| Pets | not accepted |\n\nIf you need a tub and a dining table, look at the [VIP cottage](/en/vip-cottage/). We put the differences in a table in [a separate article](/en/blog/vip-premium-or-standard/).\n\nYou can order dinner to the cottage: open [the menu](/en/#menyu) and enter the code from the card next to the TV."
+            }
+          }
+        }
       },
       {
         "title": "VIP kotteclər",
         "text": "Özəl qaraj, ayrıca kottec, güzgülü otaq, vanna otağı, 7/24 servis",
         "booking": "VIP kottec",
         "image": {
-          "src": "assets/img/vip/kart.webp",
-          "alt": "",
+          "src": "assets/img/vip-kottec/vip-kottec-yataq-otagi.webp",
+          "alt": "VIP kottecin yataq otağı: mavi çarpayı, güzgülü divar və tavanda mavi işıq",
           "w": 1200,
-          "h": 965
+          "h": 965,
+          "tr": {
+            "ru": {
+              "alt": "Спальня VIP-коттеджа: синяя кровать, зеркальная стена и синяя подсветка потолка"
+            },
+            "en": {
+              "alt": "VIP cottage bedroom with a blue bed, a mirrored wall and blue ceiling lights"
+            }
+          }
         },
         "gallery": [
           {
             "image": {
-              "src": "assets/img/vip/01.webp",
-              "small": "assets/img/vip/01-s.webp",
-              "alt": "VIP kottec: mavi başlıqlı çarpayı, güzgülü divar və mavi işıqlandırma",
+              "src": "assets/img/vip-kottec/vip-kottec-mavi-carpayi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-mavi-carpayi-kicik.webp",
+              "alt": "VIP kottecdə mavi çarpayı, ayaq tərəfində puf və güzgülü divar",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Синяя кровать с пуфом и зеркальная стена в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Blue bed with a bench and a mirrored wall in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/02.webp",
-              "small": "assets/img/vip/02-s.webp",
-              "alt": "Çarpayının yanında güzgülü divar",
+              "src": "assets/img/vip-kottec/vip-kottec-guzgulu-divar.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-guzgulu-divar-kicik.webp",
+              "alt": "VIP kottecin yataq otağında çarpayının yanındakı güzgülü divar",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Зеркальная стена рядом с кроватью в спальне VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Mirrored wall beside the bed in the VIP cottage bedroom"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/03.webp",
-              "small": "assets/img/vip/03-s.webp",
-              "alt": "Köpüklü vanna, qızılgül ləçəkləri, şamlar və dəsmallar",
+              "src": "assets/img/vip-kottec/vip-kottec-vanna-samlar.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-vanna-samlar-kicik.webp",
+              "alt": "VIP kottecin vannası: köpük, qızılgül ləçəkləri, şamlar və ağ dəsmallar",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Ванна в VIP-коттедже: пена, лепестки роз, свечи и белые полотенца"
+                },
+                "en": {
+                  "alt": "VIP cottage bath with foam, rose petals, candles and white towels"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/04.webp",
-              "small": "assets/img/vip/04-s.webp",
-              "alt": "VIP kottecin qonaq otağı: divan, kreslolar, masa və televizor",
+              "src": "assets/img/vip-kottec/vip-kottec-qonaq-otagi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-qonaq-otagi-kicik.webp",
+              "alt": "VIP kottecin qonaq otağı: divan, kreslolar, taxta masa və televizor",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Гостиная VIP-коттеджа: диван, кресла, деревянный стол и телевизор"
+                },
+                "en": {
+                  "alt": "VIP cottage living room with a sofa, armchairs, a wooden table and a TV"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/05.webp",
-              "small": "assets/img/vip/05-s.webp",
-              "alt": "Dörd nəfərlik yemək masası",
+              "src": "assets/img/vip-kottec/vip-kottec-yemek-masasi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-yemek-masasi-kicik.webp",
+              "alt": "VIP kottecdə dörd nəfərlik yemək masası, boşqablar və qədəhlər",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Обеденный стол на четверых с посудой и бокалами в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Dining table for four with plates and glasses in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/06.webp",
-              "small": "assets/img/vip/06-s.webp",
-              "alt": "Mavi çarpayı və küncdən-küncə güzgülü divar",
+              "src": "assets/img/vip-kottec/vip-kottec-carpayi-ve-guzgu.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-carpayi-ve-guzgu-kicik.webp",
+              "alt": "Mavi yataq örtüyü və divar boyu güzgü, VIP kottec",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Синее покрывало и зеркало во всю стену, VIP-коттедж"
+                },
+                "en": {
+                  "alt": "Blue bed runner and a wall-length mirror in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/07.webp",
-              "small": "assets/img/vip/07-s.webp",
-              "alt": "Qonaq otağında televizor və kreslo",
+              "src": "assets/img/vip-kottec/vip-kottec-televizor-ve-kreslo.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-televizor-ve-kreslo-kicik.webp",
+              "alt": "VIP kottecin qonaq otağında kreslo və televizor",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Кресло и телевизор в гостиной VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Armchair and TV in the VIP cottage living room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/08.webp",
-              "small": "assets/img/vip/08-s.webp",
-              "alt": "VIP kottecin vanna otağı: şamlar və qızılgül ləçəkləri ilə vanna",
+              "src": "assets/img/vip-kottec/vip-kottec-vanna-otagi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-vanna-otagi-kicik.webp",
+              "alt": "VIP kottecin vanna otağı: qızılgül ləçəkli vanna və mavi işıqlı şüşə",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Ванная VIP-коттеджа: ванна с лепестками роз и стекло с синей подсветкой"
+                },
+                "en": {
+                  "alt": "VIP cottage bathroom with a petal-covered bath and a blue-lit glass panel"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/09.webp",
-              "small": "assets/img/vip/09-s.webp",
-              "alt": "Mavi başlıqlı çarpayının öndən görünüşü",
+              "src": "assets/img/vip-kottec/vip-kottec-iki-neferlik-carpayi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-iki-neferlik-carpayi-kicik.webp",
+              "alt": "VIP kottecdə hündür mavi başlıqlı ikinəfərlik çarpayı",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Двуспальная кровать с высоким синим изголовьем в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Double bed with a tall blue headboard in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/10.webp",
-              "small": "assets/img/vip/10-s.webp",
-              "alt": "Qonaq otağı, arxada yemək masası",
+              "src": "assets/img/vip-kottec/vip-kottec-qonaq-otagi-ve-yemek-masasi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-qonaq-otagi-ve-yemek-masasi-kicik.webp",
+              "alt": "VIP kottecdə qonaq otağı, arxada yemək masası və pərdələr",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Гостиная VIP-коттеджа, в глубине обеденный стол и шторы"
+                },
+                "en": {
+                  "alt": "VIP cottage living room with the dining table and curtains behind"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/11.webp",
-              "small": "assets/img/vip/11-s.webp",
-              "alt": "Çarpayının qarşısında televizor",
+              "src": "assets/img/vip-kottec/vip-kottec-yataq-otagi-televizor.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-yataq-otagi-televizor-kicik.webp",
+              "alt": "VIP kottecin yataq otağında çarpayının qarşısındakı televizor",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Телевизор напротив кровати в спальне VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "TV facing the bed in the VIP cottage bedroom"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/12.webp",
-              "small": "assets/img/vip/12-s.webp",
-              "alt": "Əl-üz yuyan, güzgü və diş fırçaları",
+              "src": "assets/img/vip-kottec/vip-kottec-el-uz-yuyan.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-el-uz-yuyan-kicik.webp",
+              "alt": "VIP kottecin vanna otağında əl-üz yuyan, güzgü və diş fırçaları",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Раковина, зеркало и зубные щётки в ванной VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Washbasin, mirror and toothbrushes in the VIP cottage bathroom"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/13.webp",
-              "small": "assets/img/vip/13-s.webp",
-              "alt": "Süfrəsi açılmış yemək masası",
+              "src": "assets/img/vip-kottec/vip-kottec-acilmis-sufre.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-acilmis-sufre-kicik.webp",
+              "alt": "VIP kottecdə süfrəsi açılmış yemək masası",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Накрытый обеденный стол в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Dining table set for a meal in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/14.webp",
-              "small": "assets/img/vip/14-s.webp",
-              "alt": "Yataq otağının tavanında mavi işıqlandırma",
+              "src": "assets/img/vip-kottec/vip-kottec-tavan-isiqlari.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-tavan-isiqlari-kicik.webp",
+              "alt": "VIP kottecin yataq otağında tavanın mavi işıqlandırması",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Синяя подсветка потолка в спальне VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Blue ceiling lighting in the VIP cottage bedroom"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/15.webp",
-              "small": "assets/img/vip/15-s.webp",
-              "alt": "Yataq otağına aparan dəhliz",
+              "src": "assets/img/vip-kottec/vip-kottec-dehliz.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-dehliz-kicik.webp",
+              "alt": "VIP kottecdə yataq otağına aparan dəhliz",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Коридор, ведущий в спальню VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Hallway leading to the VIP cottage bedroom"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/16.webp",
-              "small": "assets/img/vip/16-s.webp",
-              "alt": "Yataq otağı ilə vanna otağı arasında tutqun şüşə",
+              "src": "assets/img/vip-kottec/vip-kottec-tutqun-suse-divar.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-tutqun-suse-divar-kicik.webp",
+              "alt": "VIP kottecdə yataq otağı ilə vanna arasında tutqun şüşə",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Матовое стекло между спальней и ванной в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Frosted glass between the bedroom and the bath in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/17.webp",
-              "small": "assets/img/vip/17-s.webp",
-              "alt": "Qonaq otağında böyük televizor",
+              "src": "assets/img/vip-kottec/vip-kottec-boyuk-televizor.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-boyuk-televizor-kicik.webp",
+              "alt": "VIP kottecin qonaq otağında böyük televizor və altında tumba",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Большой телевизор и тумба в гостиной VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Large TV above a cabinet in the VIP cottage living room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/18.webp",
-              "small": "assets/img/vip/18-s.webp",
-              "alt": "Çarpayının yanında dolabça və telefon",
+              "src": "assets/img/vip-kottec/vip-kottec-carpayi-yani-telefon.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-carpayi-yani-telefon-kicik.webp",
+              "alt": "VIP kottecdə çarpayının yanında dolabça və otaq telefonu",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Тумбочка и телефон у кровати в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Bedside cabinet with a room phone in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/19.webp",
-              "small": "assets/img/vip/19-s.webp",
-              "alt": "Vanna otağının ümumi görünüşü",
+              "src": "assets/img/vip-kottec/vip-kottec-vanna-otagi-umumi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-vanna-otagi-umumi-kicik.webp",
+              "alt": "VIP kottecin vanna otağı bütövlükdə: vanna, əl-üz yuyan və qapı",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Ванная VIP-коттеджа целиком: ванна, раковина и дверь"
+                },
+                "en": {
+                  "alt": "Full view of the VIP cottage bathroom with bath, basin and door"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/20.webp",
-              "small": "assets/img/vip/20-s.webp",
-              "alt": "Qonaq otağında yumşaq mebel və naxışlı divar",
+              "src": "assets/img/vip-kottec/vip-kottec-yumsaq-mebel.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-yumsaq-mebel-kicik.webp",
+              "alt": "VIP kottecdə künc divan, kreslo və naxışlı divar kağızı",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Угловой диван, кресло и обои с узором в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Corner sofa, armchair and patterned wallpaper in the VIP cottage"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/21.webp",
-              "small": "assets/img/vip/21-s.webp",
-              "alt": "Vanna otağında təmiz dəsmallar və fen",
+              "src": "assets/img/vip-kottec/vip-kottec-desmal-ve-fen.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-desmal-ve-fen-kicik.webp",
+              "alt": "VIP kottecin vanna otağında təmiz dəsmallar və fen",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Чистые полотенца и фен в ванной VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Clean towels and a hairdryer in the VIP cottage bathroom"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/22.webp",
-              "small": "assets/img/vip/22-s.webp",
-              "alt": "Qonaq otağında divan, masa və kondisioner",
+              "src": "assets/img/vip-kottec/vip-kottec-divan-ve-kondisioner.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-divan-ve-kondisioner-kicik.webp",
+              "alt": "VIP kottecin qonaq otağında divan, masa və kondisioner",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Диван, стол и кондиционер в гостиной VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Sofa, table and air conditioner in the VIP cottage living room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/23.webp",
-              "small": "assets/img/vip/23-s.webp",
-              "alt": "Qonaq otağının ümumi görünüşü",
+              "src": "assets/img/vip-kottec/vip-kottec-qonaq-otagi-umumi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-qonaq-otagi-umumi-kicik.webp",
+              "alt": "VIP kottecin geniş qonaq otağının ümumi görünüşü",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Общий вид просторной гостиной VIP-коттеджа"
+                },
+                "en": {
+                  "alt": "Overall view of the spacious VIP cottage living room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/vip/24.webp",
-              "small": "assets/img/vip/24-s.webp",
-              "alt": "Naxışlı qapı və dəhliz",
+              "src": "assets/img/vip-kottec/vip-kottec-naxisli-qapi.webp",
+              "small": "assets/img/vip-kottec/vip-kottec-naxisli-qapi-kicik.webp",
+              "alt": "VIP kottecdə naxışlı qapı və uzun dəhliz",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Дверь с узором и длинный коридор в VIP-коттедже"
+                },
+                "en": {
+                  "alt": "Patterned door and a long hallway in the VIP cottage"
+                }
+              }
             }
           }
-        ]
+        ],
+        "slugs": {
+          "az": "vip-kottec",
+          "ru": "vip-kottedzh",
+          "en": "vip-cottage"
+        },
+        "page": {
+          "title": "VIP kottec: özəl qaraj və vanna otağı",
+          "description": "Bakı-Sumqayıt yolunda ayrıca kottec: özəl qaraj, güzgülü yataq otağı, vanna otağı, qonaq otağı və 4 nəfərlik yemək masası.",
+          "body": "VIP kottec iki nəfərin bütün axşamı bayıra çıxmadan keçirə biləcəyi yerdir. Maşın öz qarajınızda qalır, şam yeməyi də öz masanızda verilir.\n\n## Kottecdə nə var\n\n- Özəl qaraj, yalnız sizin maşın üçün\n- Güzgülü divarı və mavi işıqlandırması olan yataq otağı\n- Vanna otağı\n- Divan və kresloları olan qonaq otağı, böyük TV\n- 4 nəfərlik yemək masası\n- Kondisioner, saç qurudan, diş fırçaları\n\n## Bilmək yaxşıdır\n\n| | |\n|---|---|\n| Giriş | 14:00-dan |\n| Çıxış | 12:00-dək |\n| Otaq servisi | 7/24 |\n| Ünvan | Bakı-Sumqayıt şossesi, 14-cü km |\n| Ev heyvanı | Qəbul edilmir |\n\nYeməyi [menyudan](/#menyu) seçib kottecdən sifariş edirsiniz, kod TV-nin yanındakı kartda yazılıb.\n\nQərar verməmisinizsə, [üç kateqoriyanın müqayisəsinə](/blog/vip-premium-standart-ferqi/) baxın. Ad günü və ya ildönümü üçün gəlirsinizsə, [hazırlıq siyahısı](/blog/surpriz-gece-ucun-hazirliq/) işinizə yarayar.",
+          "tr": {
+            "ru": {
+              "title": "VIP-коттедж с гаражом и ванной комнатой",
+              "description": "Отдельный коттедж на шоссе Баку-Сумгаит: свой гараж, спальня с зеркалами, ванная комната, гостиная и обеденный стол на 4 человек.",
+              "body": "В VIP-коттедже вдвоём можно провести весь вечер и никуда не выходить. Машина стоит в вашем гараже, ужин накрывают за вашим столом.\n\n## Что внутри\n\n- Собственный гараж, только для вашей машины\n- Спальня с зеркальной стеной и синей подсветкой\n- Ванная комната\n- Гостиная с диваном и креслами, большой телевизор\n- Обеденный стол на 4 человек\n- Кондиционер, фен, зубные щётки\n\n## Полезно знать\n\n| | |\n|---|---|\n| Заезд | с 14:00 |\n| Выезд | до 12:00 |\n| Еда в номер | круглосуточно |\n| Адрес | шоссе Баку-Сумгаит, 14-й км |\n| Животные | не принимаем |\n\nБлюда выбираете [в меню](/ru/#menyu) и заказываете прямо из коттеджа, код указан на карточке рядом с телевизором.\n\nЕщё не решили? Посмотрите [сравнение трёх категорий](/ru/blog/chem-otlichayutsya-vip-premium-standart/). Если едете на день рождения или годовщину, пригодится [список подготовки](/ru/blog/syurpriz-na-dvoih/)."
+            },
+            "en": {
+              "title": "VIP cottage with a garage and a bathtub",
+              "description": "A separate cottage on the Baku-Sumgait highway: private garage, mirrored bedroom, bathroom with a tub, living room and a dining table for 4.",
+              "body": "The VIP cottage is where two people can spend the whole evening without going out. The car stays in your garage and dinner is served at your own table.\n\n## What is inside\n\n- A private garage for your car only\n- A bedroom with a mirrored wall and blue lighting\n- A bathroom with a tub\n- A living room with a sofa and armchairs, and a large TV\n- A dining table for 4\n- Air conditioning, a hair dryer and toothbrushes\n\n## Good to know\n\n| | |\n|---|---|\n| Check-in | from 14:00 |\n| Check-out | by 12:00 |\n| Room service | 24/7 |\n| Address | Baku-Sumgait highway, km 14 |\n| Pets | not accepted |\n\nChoose your dishes from [the menu](/en/#menyu) and order from the cottage. The code is on the card next to the TV.\n\nNot sure yet? See [the three categories compared](/en/blog/vip-premium-or-standard/). If you are coming for a birthday or an anniversary, [this checklist](/en/blog/planning-a-surprise-night/) will help."
+            }
+          }
+        }
       },
       {
         "title": "Standart otaqlar",
         "text": "Güzgülü divar, TV, divan, iş masası, qarderob",
         "booking": "Standart otaq",
         "image": {
-          "src": "assets/img/standart/kart.webp",
-          "alt": "",
+          "src": "assets/img/standart-otaq/standart-otaq-carpayi-ve-guzgu.webp",
+          "alt": "Standart otaq: ağ yataq dəsti ilə çarpayı və divarda güzgü",
           "w": 1080,
-          "h": 722
+          "h": 722,
+          "tr": {
+            "ru": {
+              "alt": "Стандартный номер: кровать с белым бельём и зеркало на стене"
+            },
+            "en": {
+              "alt": "Standard room with a white-made bed and a wall mirror"
+            }
+          }
         },
         "gallery": [
           {
             "image": {
-              "src": "assets/img/standart/01.webp",
-              "small": "assets/img/standart/01-s.webp",
-              "alt": "Standart otaq: ikinəfərlik çarpayı, pəncərə önündə masa və iki divan",
+              "src": "assets/img/standart-otaq/standart-otaq-iki-neferlik.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-iki-neferlik-kicik.webp",
+              "alt": "Standart otaqda ikinəfərlik çarpayı, pəncərənin önündə masa və iki kreslo",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Двуспальная кровать, стол и два кресла у окна в стандартном номере"
+                },
+                "en": {
+                  "alt": "Double bed, table and two armchairs by the window in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/02.webp",
-              "small": "assets/img/standart/02-s.webp",
-              "alt": "Çarpayının qarşısındakı güzgülü divar",
+              "src": "assets/img/standart-otaq/standart-otaq-guzgulu-divar.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-guzgulu-divar-kicik.webp",
+              "alt": "Standart otaqda güzgüdə əks olunan çarpayı",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Кровать отражается в зеркале стандартного номера"
+                },
+                "en": {
+                  "alt": "Bed reflected in the wall mirror of the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/03.webp",
-              "small": "assets/img/standart/03-s.webp",
-              "alt": "Pəncərə yanında masa və iki divan",
+              "src": "assets/img/standart-otaq/standart-otaq-oturma-gusesi.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-oturma-gusesi-kicik.webp",
+              "alt": "Standart otağın pəncərə yanındakı oturma guşəsi: masa və iki kreslo",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Уголок для отдыха у окна стандартного номера: стол и два кресла"
+                },
+                "en": {
+                  "alt": "Sitting corner by the window of the standard room with a table and two armchairs"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/04.webp",
-              "small": "assets/img/standart/04-s.webp",
-              "alt": "Ağ yataq dəsti və yumşaq çarpayı başlığı",
+              "src": "assets/img/standart-otaq/standart-otaq-yataq-desti.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-yataq-desti-kicik.webp",
+              "alt": "Standart otaqda ağ yataq dəsti və yumşaq çarpayı başlığı",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Белое бельё и мягкое изголовье кровати в стандартном номере"
+                },
+                "en": {
+                  "alt": "White bed linen and a padded headboard in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/05.webp",
-              "small": "assets/img/standart/05-s.webp",
-              "alt": "Çarpayının yanında taxta komod və rozetka",
+              "src": "assets/img/standart-otaq/standart-otaq-komod.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-komod-kicik.webp",
+              "alt": "Standart otaqda çarpayının yanında taxta komod və rozetka",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Деревянная тумба и розетка у кровати в стандартном номере"
+                },
+                "en": {
+                  "alt": "Wooden nightstand and socket beside the bed in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/06.webp",
-              "small": "assets/img/standart/06-s.webp",
-              "alt": "İş masasının üstündə otaq telefonu",
+              "src": "assets/img/standart-otaq/standart-otaq-otaq-telefonu.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-otaq-telefonu-kicik.webp",
+              "alt": "Standart otaqda iş masasının üstündə telefon",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Телефон на рабочем столе в стандартном номере"
+                },
+                "en": {
+                  "alt": "Phone on the desk in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/07.webp",
-              "small": "assets/img/standart/07-s.webp",
-              "alt": "Zolaqlı ağ yataq dəsti yaxından",
+              "src": "assets/img/standart-otaq/standart-otaq-ag-yataq-ortuyu.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-ag-yataq-ortuyu-kicik.webp",
+              "alt": "Standart otaqda zolaqlı ağ yataq örtüyü yaxından",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Белое бельё в полоску крупным планом, стандартный номер"
+                },
+                "en": {
+                  "alt": "Close-up of striped white bedding in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/08.webp",
-              "small": "assets/img/standart/08-s.webp",
-              "alt": "Standart otaq: geniş çarpayı, güzgülü divar və giriş qapısı",
+              "src": "assets/img/standart-otaq/standart-otaq-giris-qapisi.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-giris-qapisi-kicik.webp",
+              "alt": "Standart otaq: çarpayı, güzgülü divar və giriş qapısı",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Стандартный номер: кровать, зеркало на стене и входная дверь"
+                },
+                "en": {
+                  "alt": "Standard room with a bed, a wall mirror and the entrance door"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/09.webp",
-              "small": "assets/img/standart/09-s.webp",
-              "alt": "Siyirtməli taxta iş masası",
+              "src": "assets/img/standart-otaq/standart-otaq-is-masasi.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-is-masasi-kicik.webp",
+              "alt": "Standart otaqda siyirtməli taxta iş masası",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Деревянный рабочий стол с ящиком в стандартном номере"
+                },
+                "en": {
+                  "alt": "Wooden desk with a drawer in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/10.webp",
-              "small": "assets/img/standart/10-s.webp",
-              "alt": "Qalın qəhvəyi pərdələr",
+              "src": "assets/img/standart-otaq/standart-otaq-qalin-perdeler.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-qalin-perdeler-kicik.webp",
+              "alt": "Standart otaqda işığı kəsən qalın qəhvəyi pərdələr",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Плотные коричневые шторы в стандартном номере"
+                },
+                "en": {
+                  "alt": "Thick brown curtains in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/11.webp",
-              "small": "assets/img/standart/11-s.webp",
-              "alt": "Televizor, iş masası, qarderob və boy güzgüsü",
+              "src": "assets/img/standart-otaq/standart-otaq-televizor-ve-qarderob.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-televizor-ve-qarderob-kicik.webp",
+              "alt": "Standart otaqda televizor, iş masası, qarderob və boy güzgüsü",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Телевизор, рабочий стол, шкаф и зеркало в полный рост в стандартном номере"
+                },
+                "en": {
+                  "alt": "TV, desk, wardrobe and full-length mirror in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/12.webp",
-              "small": "assets/img/standart/12-s.webp",
-              "alt": "Çarpayının kənarı, arxada oturma guşəsi",
+              "src": "assets/img/standart-otaq/standart-otaq-taxta-doseme.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-taxta-doseme-kicik.webp",
+              "alt": "Standart otaqda çarpayının kənarı və taxta döşəmə",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Край кровати и деревянный пол в стандартном номере"
+                },
+                "en": {
+                  "alt": "Edge of the bed and the wooden floor in the standard room"
+                }
+              }
             }
           },
           {
             "image": {
-              "src": "assets/img/standart/13.webp",
-              "small": "assets/img/standart/13-s.webp",
-              "alt": "Standart otağın ümumi görünüşü, televizor və kondisioner",
+              "src": "assets/img/standart-otaq/standart-otaq-umumi-gorunus.webp",
+              "small": "assets/img/standart-otaq/standart-otaq-umumi-gorunus-kicik.webp",
+              "alt": "Standart otağın ümumi görünüşü: çarpayı, televizor, kondisioner və pəncərə",
               "w": 1080,
-              "h": 1350
+              "h": 1350,
+              "tr": {
+                "ru": {
+                  "alt": "Общий вид стандартного номера: кровать, телевизор, кондиционер и окно"
+                },
+                "en": {
+                  "alt": "Overall view of the standard room with a bed, TV, air conditioner and window"
+                }
+              }
             }
           }
-        ]
+        ],
+        "slugs": {
+          "az": "standart-otaq",
+          "ru": "standartnyy-nomer",
+          "en": "standard-room"
+        },
+        "page": {
+          "title": "Standart otaq: Bakı-Sumqayıt yolunda bir gecəlik",
+          "description": "İkinəfərlik çarpayı, iş masası, pəncərə önündə iki divan, TV və kondisioner. Yolda olanlar və şəhər kənarında qalmaq istəyənlər üçün.",
+          "body": "Standart otaq yolda olan, işə gələn və ya sadəcə rahat yatmaq istəyən qonaqlar üçündür. Şəhərin içinə girməyə ehtiyac yoxdur, otaq şossenin üstündədir.\n\n## Otaqda nə var\n\n- İkinəfərlik çarpayı və güzgülü divar\n- Pəncərə önündə masa və iki divan\n- İş masası və telefon\n- Qarderob və bütöv boy güzgüsü\n- TV və kondisioner\n\n## Bilmək yaxşıdır\n\n| | |\n|---|---|\n| Giriş | 14:00-dan |\n| Çıxış | 12:00-dək |\n| Otaq servisi | 7/24 |\n| Dayanacaq | Ərazidə, bütün qonaqlar üçün |\n| Ev heyvanı | Qəbul edilmir |\n\nQaraj istəyirsinizsə, [Premium kottec](/premium-kottec/) daha uyğundur: orada qaraj özəldir. Standart otaq üçün qarajı rezervasiya edəndə soruşun.\n\nYolu [buradan](/blog/neapol-hotele-nece-gelmek/) baxın.",
+          "tr": {
+            "ru": {
+              "title": "Стандартный номер на шоссе Баку-Сумгаит",
+              "description": "Двуспальная кровать, рабочий стол, два дивана у окна, телевизор и кондиционер. Для тех, кто в дороге или не хочет жить в центре.",
+              "body": "Стандартный номер подойдёт тем, кто в дороге, приехал по работе или просто хочет выспаться. Заезжать в центр города не нужно, отель стоит прямо на шоссе.\n\n## Что в номере\n\n- Двуспальная кровать и зеркальная стена\n- Стол и два дивана у окна\n- Рабочий стол и телефон\n- Шкаф и зеркало в полный рост\n- Телевизор и кондиционер\n\n## Полезно знать\n\n| | |\n|---|---|\n| Заезд | с 14:00 |\n| Выезд | до 12:00 |\n| Еда в номер | круглосуточно |\n| Парковка | на территории, для всех гостей |\n| Животные | не принимаем |\n\nНужен гараж? Тогда лучше [премиум-коттедж](/ru/premium-kottedzh/), там он собственный. Про гараж для стандартного номера спросите при бронировании.\n\n[Как до нас доехать](/ru/blog/kak-dobratsya/)."
+            },
+            "en": {
+              "title": "Standard room on the Baku-Sumgait highway",
+              "description": "A double bed, a desk, two sofas by the window, TV and air conditioning, for travellers and anyone who prefers to stay outside the city.",
+              "body": "The Standard room is for people on the road, on business or simply in need of good sleep. There is no need to drive into the city, the hotel is right on the highway.\n\n## What is in the room\n\n- A double bed and a mirrored wall\n- A table and two sofas by the window\n- A desk and a phone\n- A wardrobe and a full-length mirror\n- TV and air conditioning\n\n## Good to know\n\n| | |\n|---|---|\n| Check-in | from 14:00 |\n| Check-out | by 12:00 |\n| Room service | 24/7 |\n| Parking | on site, for all guests |\n| Pets | not accepted |\n\nNeed a garage? The [Premium cottage](/en/premium-cottage/) suits you better, because its garage is private. For a Standard room, ask about the garage when you book.\n\n[How to get here](/en/blog/how-to-get-here/)."
+            }
+          }
+        }
       }
     ]
   },
@@ -542,10 +1045,18 @@
         "badge": "Premium və VIP",
         "text": "Maşınınız yalnız sizin qarajda qalır",
         "image": {
-          "src": "assets/img/ozel-qaraj.webp",
-          "alt": "Gecə avtomobil kottecin açıq qarajına yaxınlaşır",
+          "src": "assets/img/xidmetler/ozel-qarajli-kottec.webp",
+          "alt": "Gecə avtomobil kottecin açıq özəl qarajına yaxınlaşır",
           "w": 900,
-          "h": 829
+          "h": 829,
+          "tr": {
+            "ru": {
+              "alt": "Ночью автомобиль подъезжает к открытому собственному гаражу коттеджа"
+            },
+            "en": {
+              "alt": "A car approaches the open private garage of a cottage at night"
+            }
+          }
         }
       },
       {
@@ -553,10 +1064,18 @@
         "badge": "7/24",
         "text": "Sifarişiniz qapınıza gətirilir",
         "image": {
-          "src": "assets/img/servis.webp",
-          "alt": "Ağ əlcəkli işçi otağa səhər yeməyi gətirir",
+          "src": "assets/img/xidmetler/otaq-servisi-seher-yemeyi.webp",
+          "alt": "Otaq servisi: ağ əlcəkli işçi otaqda səhər yeməyi süfrəsi açır",
           "w": 900,
-          "h": 600
+          "h": 600,
+          "tr": {
+            "ru": {
+              "alt": "Обслуживание в номере: сотрудник в белых перчатках накрывает завтрак"
+            },
+            "en": {
+              "alt": "Room service: a waiter in white gloves serves breakfast in the room"
+            }
+          }
         }
       },
       {
@@ -564,10 +1083,18 @@
         "badge": "Hamısında",
         "text": "Premium və VIP kotteclərdə, standart otaqlarda",
         "image": {
-          "src": "assets/img/guzgulu-otaq.webp",
-          "alt": "VIP kottecin yataq otağında güzgülü divar",
+          "src": "assets/img/xidmetler/guzgulu-yataq-otagi.webp",
+          "alt": "Güzgülü yataq otağı: mavi çarpayı başlığı və güzgülü divar",
           "w": 900,
-          "h": 828
+          "h": 828,
+          "tr": {
+            "ru": {
+              "alt": "Зеркальная спальня: синее изголовье кровати и зеркальная стена"
+            },
+            "en": {
+              "alt": "Mirrored bedroom with a blue headboard and a mirrored wall"
+            }
+          }
         }
       },
       {
@@ -575,10 +1102,18 @@
         "badge": "VIP",
         "text": "VIP kotteclərdə vanna otağı da var",
         "image": {
-          "src": "assets/img/vanna-otagi.webp",
-          "alt": "VIP kottecdə şamlar və qızılgül ləçəkləri ilə vanna",
+          "src": "assets/img/xidmetler/vannali-kottec.webp",
+          "alt": "Vannalı VIP kottec: şamlar və qızılgül ləçəkləri ilə hazırlanmış vanna",
           "w": 900,
-          "h": 828
+          "h": 828,
+          "tr": {
+            "ru": {
+              "alt": "VIP-коттедж с ванной: свечи и лепестки роз"
+            },
+            "en": {
+              "alt": "VIP cottage with a bath prepared with candles and rose petals"
+            }
+          }
         }
       },
       {
@@ -586,10 +1121,18 @@
         "badge": "Menyu üzrə",
         "text": "Şam yeməyi öz kottecinizdə",
         "image": {
-          "src": "assets/img/metbex.webp",
-          "alt": "Kamin yanındakı masaya balıq, çörək və çay süfrəsi açılır",
+          "src": "assets/img/xidmetler/kottecde-sam-yemeyi.webp",
+          "alt": "Kottecdə şam yeməyi: masada balıq, çörək və çay",
           "w": 900,
-          "h": 829
+          "h": 829,
+          "tr": {
+            "ru": {
+              "alt": "Ужин в коттедже: рыба, хлеб и чай на столе"
+            },
+            "en": {
+              "alt": "Dinner in a cottage: fish, bread and tea on the table"
+            }
+          }
         }
       },
       {
@@ -597,10 +1140,18 @@
         "badge": "Ərazidə",
         "text": "Bütün qonaqlar üçün rahat yer",
         "image": {
-          "src": "assets/img/dayanacaq.webp",
-          "alt": "Taxta divarlı örtülü dayanacaqda iki avtomobil",
+          "src": "assets/img/xidmetler/ortulu-dayanacaq.webp",
+          "alt": "Hotelin örtülü dayanacağında iki avtomobil",
           "w": 900,
-          "h": 829
+          "h": 829,
+          "tr": {
+            "ru": {
+              "alt": "Два автомобиля на крытой парковке отеля"
+            },
+            "en": {
+              "alt": "Two cars in the covered parking of the hotel"
+            }
+          }
         }
       },
       {
@@ -631,10 +1182,18 @@
             "price": 18,
             "off": false,
             "image": {
-              "src": "assets/img/menu/tike.webp",
-              "alt": "",
+              "src": "assets/img/menyu/quzu-tike-kabab.webp",
+              "alt": "Quzu tikə kabab: lavaş üstündə, yanında göyərti və soğan",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Кебаб из баранины на лаваше с зеленью и луком"
+                },
+                "en": {
+                  "alt": "Lamb tike kebab on flatbread with herbs and onion"
+                }
+              }
             }
           },
           {
@@ -644,10 +1203,18 @@
             "price": 14,
             "off": false,
             "image": {
-              "src": "assets/img/menu/lule.webp",
-              "alt": "",
+              "src": "assets/img/menyu/lule-kabab.webp",
+              "alt": "Lülə kabab: qırmızı soğan və yaşıl bibərlə mis boşqabda",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Люля-кебаб с красным луком и зелёным перцем на металлическом блюде"
+                },
+                "en": {
+                  "alt": "Lule kebab with red onion and green peppers on a metal platter"
+                }
+              }
             }
           },
           {
@@ -657,10 +1224,18 @@
             "price": 13,
             "off": false,
             "image": {
-              "src": "assets/img/menu/toyuq.webp",
-              "alt": "",
+              "src": "assets/img/menyu/toyuq-kabab.webp",
+              "alt": "Şişdə qızardılmış toyuq kabab",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Куриный шашлык на шампурах"
+                },
+                "en": {
+                  "alt": "Grilled chicken kebab on skewers"
+                }
+              }
             }
           },
           {
@@ -670,10 +1245,18 @@
             "price": 28,
             "off": false,
             "image": {
-              "src": "assets/img/menu/qizilbaliq.webp",
-              "alt": "",
+              "src": "assets/img/menyu/qizilbaliq-terevezle.webp",
+              "alt": "Qızılbalıq filesi, közdə bişmiş tərəvəz və limon",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Филе лосося с овощами на гриле и лимоном"
+                },
+                "en": {
+                  "alt": "Salmon fillet with grilled vegetables and lemon"
+                }
+              }
             }
           }
         ]
@@ -688,10 +1271,18 @@
             "price": 14,
             "off": false,
             "image": {
-              "src": "assets/img/menu/sezar.webp",
-              "alt": "",
+              "src": "assets/img/menyu/toyuqlu-sezar-salati.webp",
+              "alt": "Toyuqlu Sezar salatı: suxarı və parmezanla",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Салат «Цезарь» с курицей, сухариками и пармезаном"
+                },
+                "en": {
+                  "alt": "Chicken Caesar salad with croutons and parmesan"
+                }
+              }
             }
           },
           {
@@ -701,10 +1292,18 @@
             "price": 9,
             "off": false,
             "image": {
-              "src": "assets/img/menu/terevez.webp",
-              "alt": "",
+              "src": "assets/img/menyu/pendirli-terevez-salati.webp",
+              "alt": "Pomidor, xiyar və ağ pendirli tərəvəz salatı, üstündə nanə",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Салат из помидоров, огурцов и белого сыра с мятой"
+                },
+                "en": {
+                  "alt": "Tomato, cucumber and white cheese salad with mint"
+                }
+              }
             }
           },
           {
@@ -714,10 +1313,18 @@
             "price": 6,
             "off": false,
             "image": {
-              "src": "assets/img/menu/merci.webp",
-              "alt": "",
+              "src": "assets/img/menyu/merci-sorbasi.webp",
+              "alt": "Mərci şorbası, yanında limon və suxarı",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Чечевичный суп с лимоном и сухариками"
+                },
+                "en": {
+                  "alt": "Lentil soup with lemon and croutons"
+                }
+              }
             }
           },
           {
@@ -727,10 +1334,18 @@
             "price": 18,
             "off": false,
             "image": {
-              "src": "assets/img/menu/pendir.webp",
-              "alt": "",
+              "src": "assets/img/menyu/pendir-tabagi.webp",
+              "alt": "Pendir tabağı: göyərtili pendir, qoz və qaragilə",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Сырная тарелка: сыр с зеленью, грецкие орехи и голубика"
+                },
+                "en": {
+                  "alt": "Cheese board with herbed cheese, walnuts and blueberries"
+                }
+              }
             }
           }
         ]
@@ -745,10 +1360,18 @@
             "price": 25,
             "off": false,
             "image": {
-              "src": "assets/img/menu/sufre.webp",
-              "alt": "",
+              "src": "assets/img/menyu/seher-sufresi.webp",
+              "alt": "Səhər süfrəsi: pendir, mürəbbə, pomidor, xiyar və armudu stəkanda çay",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Завтрак: сыр, варенье, помидоры, огурцы и чай в стакане армуду"
+                },
+                "en": {
+                  "alt": "Breakfast table with cheese, jam, tomatoes, cucumbers and tea in an armudu glass"
+                }
+              }
             }
           },
           {
@@ -758,10 +1381,18 @@
             "price": 9,
             "off": false,
             "image": {
-              "src": "assets/img/menu/cigirtma.webp",
-              "alt": "",
+              "src": "assets/img/menyu/pomidor-cigirtmasi.webp",
+              "alt": "Tavada pomidor çığırtması, dörd yumurta ilə",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Яичница с помидорами на сковороде"
+                },
+                "en": {
+                  "alt": "Eggs cooked with tomatoes in a pan"
+                }
+              }
             }
           },
           {
@@ -771,10 +1402,18 @@
             "price": 10,
             "off": false,
             "image": {
-              "src": "assets/img/menu/sucuq.webp",
-              "alt": "",
+              "src": "assets/img/menyu/sucuqlu-yumurta.webp",
+              "alt": "Tavada sucuqlu yumurta, yanında çay",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Яичница с суджуком на сковороде и чай"
+                },
+                "en": {
+                  "alt": "Eggs with sujuk sausage in a pan, served with tea"
+                }
+              }
             }
           },
           {
@@ -784,10 +1423,18 @@
             "price": 9,
             "off": false,
             "image": {
-              "src": "assets/img/menu/omlet.webp",
-              "alt": "",
+              "src": "assets/img/menyu/pendirli-omlet.webp",
+              "alt": "Kiçik tavada pendirli omlet",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Омлет с сыром в маленькой сковороде"
+                },
+                "en": {
+                  "alt": "Cheese omelette in a small pan"
+                }
+              }
             }
           }
         ]
@@ -802,10 +1449,18 @@
             "price": 8,
             "off": false,
             "image": {
-              "src": "assets/img/menu/paxlava.webp",
-              "alt": "",
+              "src": "assets/img/menyu/pusteli-paxlava.webp",
+              "alt": "Dörd tikə püstəli paxlava",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Четыре кусочка фисташковой пахлавы"
+                },
+                "en": {
+                  "alt": "Four pieces of pistachio baklava"
+                }
+              }
             }
           },
           {
@@ -815,10 +1470,18 @@
             "price": 20,
             "off": false,
             "image": {
-              "src": "assets/img/menu/meyve.webp",
-              "alt": "",
+              "src": "assets/img/menyu/meyve-tabagi.webp",
+              "alt": "Meyvə tabağı: qarpız, üzüm, portağal və ananas",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Фруктовая тарелка: арбуз, виноград, апельсин и ананас"
+                },
+                "en": {
+                  "alt": "Fruit platter with watermelon, grapes, orange and pineapple"
+                }
+              }
             }
           },
           {
@@ -828,10 +1491,18 @@
             "price": 10,
             "off": false,
             "image": {
-              "src": "assets/img/menu/cay.webp",
-              "alt": "",
+              "src": "assets/img/menyu/cay-desgahi.webp",
+              "alt": "Çay dəsgahı: çaydandan armudu stəkana çay süzülür",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Чайный стол: чай наливают в стаканы армуду"
+                },
+                "en": {
+                  "alt": "Tea being poured into armudu glasses"
+                }
+              }
             }
           },
           {
@@ -841,10 +1512,18 @@
             "price": 7,
             "off": false,
             "image": {
-              "src": "assets/img/menu/sire.webp",
-              "alt": "",
+              "src": "assets/img/menyu/portagal-siresi.webp",
+              "alt": "Bir stəkan təzə portağal şirəsi",
               "w": 640,
-              "h": 440
+              "h": 440,
+              "tr": {
+                "ru": {
+                  "alt": "Стакан свежего апельсинового сока"
+                },
+                "en": {
+                  "alt": "Glass of fresh orange juice"
+                }
+              }
             }
           }
         ]
@@ -875,50 +1554,98 @@
     "gallery": [
       {
         "image": {
-          "src": "assets/img/n2.webp",
-          "alt": "",
+          "src": "assets/img/neapol-hotel/neapol-hotel-lovhesi.webp",
+          "alt": "Neapol Hotelin daş divar üstündəki lövhəsi",
           "w": 600,
-          "h": 600
+          "h": 600,
+          "tr": {
+            "ru": {
+              "alt": "Вывеска Neapol Hotel на каменной стене"
+            },
+            "en": {
+              "alt": "Neapol Hotel sign on the stone wall"
+            }
+          }
         }
       },
       {
         "image": {
-          "src": "assets/img/n1.webp",
-          "alt": "",
+          "src": "assets/img/neapol-hotel/ozel-qaraj-gece.webp",
+          "alt": "Gecə işıqlanan özəl qaraj və avtomobil, Neapol Hotel",
           "w": 600,
-          "h": 600
+          "h": 600,
+          "tr": {
+            "ru": {
+              "alt": "Освещённый ночью собственный гараж и автомобиль, Neapol Hotel"
+            },
+            "en": {
+              "alt": "Private garage lit at night with a car outside, Neapol Hotel"
+            }
+          }
         }
       },
       {
         "image": {
-          "src": "assets/img/n3.webp",
-          "alt": "",
+          "src": "assets/img/neapol-hotel/kottecler-gece.webp",
+          "alt": "Neapol Hotelin kottecləri gecə işıqlarında, yuxarıdan",
           "w": 600,
-          "h": 600
+          "h": 600,
+          "tr": {
+            "ru": {
+              "alt": "Коттеджи Neapol Hotel в ночной подсветке, вид сверху"
+            },
+            "en": {
+              "alt": "Neapol Hotel cottages lit at night, seen from above"
+            }
+          }
         }
       },
       {
         "image": {
-          "src": "assets/img/n4.webp",
-          "alt": "",
+          "src": "assets/img/neapol-hotel/giris-gece.webp",
+          "alt": "Gecə Neapol Hotelin işıqlı lövhəsi, qarşısında avtomobil",
           "w": 600,
-          "h": 600
+          "h": 600,
+          "tr": {
+            "ru": {
+              "alt": "Светящаяся вывеска Neapol Hotel ночью и автомобиль перед ней"
+            },
+            "en": {
+              "alt": "Illuminated Neapol Hotel sign at night with a car in front"
+            }
+          }
         }
       },
       {
         "image": {
-          "src": "assets/img/n5.webp",
-          "alt": "",
+          "src": "assets/img/neapol-hotel/kottec-fasadi-axsam.webp",
+          "alt": "Axşam kottecin sarmaşıqlı fasadı və divar fənərləri",
           "w": 600,
-          "h": 600
+          "h": 600,
+          "tr": {
+            "ru": {
+              "alt": "Фасад коттеджа с плющом и фонарями вечером"
+            },
+            "en": {
+              "alt": "Cottage facade with ivy and wall lanterns in the evening"
+            }
+          }
         }
       },
       {
         "image": {
-          "src": "assets/img/n6.webp",
-          "alt": "",
+          "src": "assets/img/neapol-hotel/ortulu-dayanacaq.webp",
+          "alt": "Neapol Hotelin örtülü dayanacağı",
           "w": 600,
-          "h": 600
+          "h": 600,
+          "tr": {
+            "ru": {
+              "alt": "Крытая парковка Neapol Hotel"
+            },
+            "en": {
+              "alt": "Covered parking at Neapol Hotel"
+            }
+          }
         }
       }
     ]
@@ -930,10 +1657,18 @@
         "quote": "Kotteclərimizdə evinizdəki kimi doğmalıq var.",
         "text": "Güzgülü yataq otaqları, özəl qarajlar və tam şəxsi məkan.",
         "image": {
-          "src": "assets/img/ig-1.jpg",
-          "alt": "Çay süfrəsi: çaydandan armudu stəkana çay süzülür",
+          "src": "assets/img/instagram/cay-sufresi.jpg",
+          "alt": "Çay süfrəsi: qara çaydandan armudu stəkana çay süzülür",
           "w": 880,
-          "h": 1100
+          "h": 1100,
+          "tr": {
+            "ru": {
+              "alt": "Чайный стол: чай из чёрного чайника наливают в армуду"
+            },
+            "en": {
+              "alt": "Tea poured from a black teapot into an armudu glass"
+            }
+          }
         }
       },
       {
@@ -941,10 +1676,18 @@
         "quote": "Seçici insanlar üçün xüsusi bir hotel.",
         "text": "Özəl qarajlı özəl kottec və özəl xidmət bir ünvanda.",
         "image": {
-          "src": "assets/img/ig-2.jpg",
-          "alt": "Otaqda səhər yeməyi: xalatlı qonaq çarpayıda meyvə tabağı ilə",
+          "src": "assets/img/instagram/otaqda-seher-yemeyi.jpg",
+          "alt": "Ağ xalatlı qonaq VIP kottecin çarpayısında səhər yeməyi yeyir",
           "w": 1100,
-          "h": 1100
+          "h": 1100,
+          "tr": {
+            "ru": {
+              "alt": "Гостья в белом халате завтракает на кровати в VIP-коттедже"
+            },
+            "en": {
+              "alt": "Guest in a white robe having breakfast in bed in the VIP cottage"
+            }
+          }
         }
       },
       {
@@ -952,10 +1695,18 @@
         "quote": "Hər kottecin öz hekayəsi var.",
         "text": "Premium, VIP və standart: kateqoriyanı özünüz seçirsiniz.",
         "image": {
-          "src": "assets/img/ig-3.jpg",
-          "alt": "Kottecdə şam yeməyi, arxada kamin",
+          "src": "assets/img/instagram/kottecde-sam-yemeyi.jpg",
+          "alt": "Kottecin qonaq otağında açılmış şam yeməyi süfrəsi",
           "w": 825,
-          "h": 1100
+          "h": 1100,
+          "tr": {
+            "ru": {
+              "alt": "Накрытый к ужину стол в гостиной коттеджа"
+            },
+            "en": {
+              "alt": "Table set for dinner in a cottage living room"
+            }
+          }
         }
       },
       {
@@ -963,10 +1714,18 @@
         "quote": "Özəl qarajlı premium kotteclərimizdə dincəlin!",
         "text": "Dəri başlıqlı çarpayı, taxta divar və yumşaq işıq.",
         "image": {
-          "src": "assets/img/ig-4.jpg",
-          "alt": "Premium kottecin yataq otağı",
+          "src": "assets/img/instagram/premium-kottecler.jpg",
+          "alt": "Premium kottecin çarpayısı və taxta reyka divarı",
           "w": 831,
-          "h": 1100
+          "h": 1100,
+          "tr": {
+            "ru": {
+              "alt": "Кровать и стена с деревянными рейками в премиум-коттедже"
+            },
+            "en": {
+              "alt": "Bed and wooden slatted wall in the Premium cottage"
+            }
+          }
         }
       },
       {
@@ -974,10 +1733,18 @@
         "quote": "Standart otaqlarımızda belə istirahətiniz ideal olsun!",
         "text": "TV, iş masası, qarderob və geniş çarpayı.",
         "image": {
-          "src": "assets/img/ig-5.jpg",
-          "alt": "Standart otağın interyeri",
+          "src": "assets/img/instagram/standart-otaqlar.jpg",
+          "alt": "Standart otaqda televizor, iş masası və çarpayı",
           "w": 890,
-          "h": 1100
+          "h": 1100,
+          "tr": {
+            "ru": {
+              "alt": "Телевизор, рабочий стол и кровать в стандартном номере"
+            },
+            "en": {
+              "alt": "TV, desk and bed in the standard room"
+            }
+          }
         }
       }
     ]
@@ -985,10 +1752,18 @@
   "faq": {
     "title": "Gəlməzdən əvvəl\nbilmək istədikləriniz",
     "image": {
-      "src": "assets/img/giris.webp",
-      "alt": "Gün batanda NEAPOL HOTEL lövhəsi və giriş qapısı",
+      "src": "assets/img/neapol-hotel/neapol-hotel-girisi.webp",
+      "alt": "Gün batanda Neapol Hotelin girişi və daş divardakı lövhəsi",
       "w": 1000,
-      "h": 893
+      "h": 893,
+      "tr": {
+        "ru": {
+          "alt": "Въезд в Neapol Hotel на закате и вывеска на каменной стене"
+        },
+        "en": {
+          "alt": "Entrance to Neapol Hotel at sunset with the sign on the stone wall"
+        }
+      }
     },
     "items": [
       {
@@ -1021,10 +1796,433 @@
     "title": "Özəl qarajlı kotteciniz hazırdır,\nsizi gözləyir.",
     "text": "Bu gecə və ya növbəti həftə sonu üçün tarix seçin.",
     "image": {
-      "src": "assets/img/son.webp",
-      "alt": "",
+      "src": "assets/img/neapol-hotel/ozel-qarajli-kottecler-gece.webp",
+      "alt": "Gecə Neapol Hotelin həyəti: açıq qarajlı kottec və ona yaxınlaşan avtomobil",
       "w": 2000,
-      "h": 1125
+      "h": 1125,
+      "tr": {
+        "ru": {
+          "alt": "Двор Neapol Hotel ночью: коттедж с открытым гаражом и подъезжающий автомобиль"
+        },
+        "en": {
+          "alt": "Neapol Hotel yard at night: a cottage with an open garage and an arriving car"
+        }
+      }
     }
+  },
+  "blog": {
+    "title": "Yola çıxmazdan əvvəl\noxumağa dəyər",
+    "lead": "Kottec necə seçilir, hotellərdə nə niyə belədir, yaxınlıqda nəyə baxmaq olar: Neapol Hotelin komandasından qısa və konkret yazılar.",
+    "tr": {
+      "ru": {
+        "title": "Почитать\nперед поездкой",
+        "lead": "Как выбрать коттедж, почему в отелях всё так устроено и что посмотреть рядом: короткие практичные заметки от команды Neapol Hotel."
+      },
+      "en": {
+        "title": "Worth reading\nbefore you set off",
+        "lead": "How to choose a cottage, why hotels work the way they do and what to see nearby: short, practical notes from the Neapol Hotel team."
+      }
+    },
+    "posts": [
+      {
+        "slugs": {
+          "az": "gunluk-kottec-secmek",
+          "ru": "kak-snyat-kottedzh-posutochno",
+          "en": "renting-a-cottage-near-baku"
+        },
+        "title": "Günlük kottec tutanda nəyi soruşmaq lazımdır",
+        "description": "Beh göndərməzdən əvvəl verəcəyiniz səkkiz sual, elandakı qiymətin arxasında qalan xərclər və fotoya baxıb səhvi tutmağın yolu.",
+        "body": "Günlük ev axtaran adam adətən eyni işi görür: elan saytını açır, ən yaxşı fotonu tapır, qiyməti soruşur və kartına bir az pul göndərir. Problem də çox vaxt burada başlayır. Fotodakı ev başqa ev çıxır, \"mərkəzə 10 dəqiqə\" yarım saat olur, səhər də məlum olur ki, təmizlik ayrıca puldur.\n\nAşağıdakı sualların hamısına bir zəngdə cavab almaq olar.\n\n## Zəng edəndə verəcəyiniz səkkiz sual\n\n1. **Dəqiq ünvan haradır?** Rayonun adı bəs etmir. Xəritədə nöqtə istəyin, sonra o yerin rəylərinə baxın.\n2. **Qiymətə nə daxildir?** İşıq, istilik, təmizlik, dəsmal. Qışda istilik ayrıca hesablanırsa, bunu əvvəlcədən bilmək lazımdır.\n3. **Neçə nəfər üçündür?** Bəzi evlərdə qiymət iki nəfərlikdir, hər əlavə qonaq üçün pul alınır.\n4. **Giriş və çıxış saat neçədədir?** Axşam gələcəksinizsə, açarı kimin verəcəyini soruşun.\n5. **Həyət və qaraj yalnız sizindir, yoxsa ortaqdır?** \"Qarajı var\" bəzən üç evin bir dayanacağı deməkdir.\n6. **Plan dəyişsə, beh qayıdır?** Cavabı mesajla yazdırın. Söhbətdə deyilən söz sonra yada düşmür.\n7. **Yemək məsələsi necədir?** Evdə mətbəx var, yoxsa sifariş edirsiniz? Gecə saat birdə nə yeyəcəksiniz?\n8. **Problem olsa, kimə zəng edim?** Kombi gecə sönəndə ev sahibinin telefonu açması vacibdir.\n\n## Fotoya necə baxmaq lazımdır\n\nEyni otağın bir neçə bucaqdan çəkilmiş fotosunu istəyin. Bir divar, bir çarpayı, bir pəncərə görünürsə, ev sahibi nəyisə göstərmir. Şübhəniz varsa, qısa video xahiş edin: telefonla otaqları bir dövrə gəzmək bir dəqiqə çəkir. Bundan boyun qaçıran adama pul göndərməyə dəyməz.\n\nElandakı şəkli Google-da şəkil axtarışına da atın. Eyni foto üç başqa elanda çıxırsa, sizinki də həmin evlərdən biridir, amma hansı olduğunu bilmirsiniz.\n\n## Qiymət nə qədər olur?\n\n2026-cı il dekabrın 22-də birev.az saytındakı günlük ev elanlarının orta qiyməti 150 manat idi, çoxu 80 ilə 250 manat arasında qalırdı. Bayram günlərində və şənbə axşamlarında rəqəm böyüyür. Ortadan çox ucuz elan görəndə səbəbini soruşun: bəzən ev köhnədir, bəzən də ümumiyyətlə yoxdur.\n\n> Evi görmədən və ünvanı bilmədən bütün məbləği köçürməyin. Beh istəyirlərsə, kiçik olsun və kimə göndərdiyiniz yazılı qalsın.\n\n## Kottec, villa, yoxsa hotel?\n\nBöyük bir qrupla gəlirsinizsə, bütöv villa sərfəlidir: xərc bölünür, mətbəx var, həyət geniş olur. İki nəfər üçün isə boş qalan dörd otağa görə pul vermiş olursunuz. İki nəfərə ayrıca girişi olan kiçik kottec və ya hotelin kotteci daha rahatdır: çarpayı hazırdır, qəbulda adam var, problem olanda zəng edəcəyiniz nömrə bəllidir.\n\nNeapol Hotel də belə işləyir. Kotteclər Bakı-Sumqayıt şossesinin 14-cü kilometrindədir, [Premium](/premium-kottec/) və [VIP kotteclərin](/vip-kottec/) hər birinin öz qarajı var, giriş 14:00-dan, çıxış 12:00-dək. Yuxarıdakı sualları bizə də verə bilərsiniz, cavabları WhatsApp-da yazırıq.",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/gunluk-kottec-axsam-isiqlari.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Alaqaranlıqda pəncərələri işıqlı kottec, ətrafında otlu təpələr",
+          "tr": {
+            "ru": {
+              "alt": "Коттедж со светящимися окнами в сумерках среди травянистых холмов"
+            },
+            "en": {
+              "alt": "Cottage with glowing windows at dusk among grassy hills"
+            }
+          }
+        },
+        "tr": {
+          "ru": {
+            "title": "Как снять коттедж посуточно: что спросить заранее",
+            "description": "Восемь вопросов до предоплаты, расходы, о которых в объявлении не пишут, и как по фотографиям понять, что что-то не так.",
+            "body": "Обычно всё происходит одинаково: открываем сайт с объявлениями, выбираем самое красивое фото, спрашиваем цену и переводим небольшую предоплату. На этом месте и начинаются сюрпризы. Дом на фото оказывается другим, «10 минут до центра» превращаются в полчаса, а утром выясняется, что уборка оплачивается отдельно.\n\nОтветы на все вопросы ниже можно получить за один звонок.\n\n## Восемь вопросов по телефону\n\n1. **Какой точный адрес?** Названия района мало. Попросите точку на карте и посмотрите отзывы об этом месте.\n2. **Что входит в цену?** Свет, отопление, уборка, полотенца. Если зимой отопление считают отдельно, это лучше знать сразу.\n3. **На сколько человек?** Иногда цена указана за двоих, а за каждого следующего гостя доплачивают.\n4. **Во сколько заезд и выезд?** Если приедете вечером, спросите, кто отдаст ключи.\n5. **Двор и гараж только ваши или общие?** «Гараж есть» порой означает одну стоянку на три дома.\n6. **Вернут ли предоплату, если планы изменятся?** Попросите ответить сообщением. Сказанное в разговоре потом никто не помнит.\n7. **Что с едой?** Есть кухня или нужно заказывать? Что вы будете есть в час ночи?\n8. **Кому звонить, если что-то сломается?** Когда ночью погаснет котёл, важно, чтобы хозяин взял трубку.\n\n## Как смотреть фотографии\n\nПопросите несколько снимков одной комнаты с разных сторон. Если видны только стена, кровать и окно, вам что-то недоговаривают. Есть сомнения? Попросите короткое видео: пройти по дому с телефоном занимает минуту. Если хозяин отказывается, переводить ему деньги не стоит.\n\nЕщё проверьте фото через поиск по картинкам. Если тот же снимок стоит в трёх других объявлениях, вы не знаете, какой из домов настоящий.\n\n## Сколько это стоит\n\n22 декабря 2026 года средняя цена посуточных домов на birev.az была 150 манатов, большинство объявлений укладывалось в диапазон от 80 до 250. В праздники и по субботам дороже. Если цена намного ниже средней, спросите почему: иногда дом просто старый, а иногда его вообще нет.\n\n> Не переводите всю сумму, пока не видели дом и не знаете адрес. Если просят предоплату, пусть она будет небольшой, а имя получателя останется в переписке.\n\n## Коттедж, вилла или отель\n\nДля большой компании удобнее целая вилла: расходы делятся, есть кухня, двор просторный. А вдвоём вы заплатите за четыре пустые комнаты. Для пары проще небольшой коттедж с отдельным входом или коттедж при отеле: постель готова, есть персонал, и понятно, кому звонить.\n\nТак устроен и Neapol Hotel. Коттеджи стоят на 14-м километре шоссе Баку-Сумгаит, у каждого [премиум-](/ru/premium-kottedzh/) и [VIP-коттеджа](/ru/vip-kottedzh/) свой гараж, заезд с 14:00, выезд до 12:00. Все восемь вопросов можно задать и нам, ответим в WhatsApp."
+          },
+          "en": {
+            "title": "Renting a cottage near Baku: what to ask first",
+            "description": "Eight questions to ask before you pay a deposit, the costs that listings leave out, and how to spot a problem in the photos.",
+            "body": "It usually goes the same way. You open a listings site, pick the best photo, ask the price and send a small deposit. That is where the trouble starts. The house in the photo turns out to be a different house, \"10 minutes from the centre\" takes half an hour, and in the morning you learn that cleaning costs extra.\n\nOne phone call is enough to get answers to everything below.\n\n## Eight questions for the call\n\n1. **What is the exact address?** The name of the district is not enough. Ask for a pin on the map and read the reviews for that spot.\n2. **What does the price include?** Electricity, heating, cleaning, towels. If heating is charged separately in winter, you want to know now.\n3. **How many people is it for?** Some prices cover two guests, and each extra person pays more.\n4. **When are check-in and check-out?** If you arrive in the evening, ask who will hand over the keys.\n5. **Are the yard and garage yours alone?** \"There is a garage\" sometimes means one parking spot shared by three houses.\n6. **Do you get the deposit back if plans change?** Ask for the answer in writing. Nobody remembers what was said on the phone.\n7. **What about food?** Is there a kitchen, or do you order in? What will you eat at one in the morning?\n8. **Who do I call if something breaks?** When the boiler goes out at night, you need the owner to pick up.\n\n## How to read the photos\n\nAsk for several photos of the same room from different corners. If all you see is one wall, one bed and one window, something is being left out. Still unsure? Ask for a short video. Walking through a house with a phone takes a minute, and if the owner refuses, do not send money.\n\nRun the photo through an image search too. If it appears in three other listings, you have no idea which house is real.\n\n## What it costs\n\nOn 22 December 2026 the average daily house on birev.az was listed at 150 AZN, and most were between 80 and 250. Holidays and Saturday nights cost more. If a price is far below average, ask why. Sometimes the house is just old. Sometimes it does not exist.\n\n> Never transfer the full amount before you have seen the house and know the address. If they want a deposit, keep it small and keep the recipient's name in the chat.\n\n## Cottage, villa or hotel?\n\nA whole villa makes sense for a big group: you split the cost, there is a kitchen and the yard is large. For two people it means paying for four empty rooms. Couples are better off with a small cottage with its own entrance, or a cottage at a hotel, where the bed is made and you know who to call.\n\nThat is how Neapol Hotel works. The cottages are at km 14 of the Baku-Sumgait highway, every [Premium](/en/premium-cottage/) and [VIP cottage](/en/vip-cottage/) has its own garage, check-in is from 14:00 and check-out by 12:00. Feel free to put all eight questions to us, we answer on WhatsApp."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "karvansaradan-hotele",
+          "ru": "ot-karavan-saraya-do-otelya",
+          "en": "from-caravanserai-to-hotel"
+        },
+        "title": "Karvansaradan hotelə: yol üstə gecələməyin tarixi",
+        "description": "Şəkidə 300 otaqlı karvansara, İçərişəhərdə üz-üzə iki qonaq evi və bir buxarı ilə qızan iki otaq. Tacirlər necə gecələyirdi?",
+        "body": "Hotel sözü bizə sonradan gəlib, işin özü isə yox. İpək yolu ilə gedən tacirin də axşam düşəndə eyni dərdi vardı: at harada dayanacaq, mal harada qalacaq, özü harada yatacaq. Cavab karvansara idi.\n\n## Bir qapı, bir həyət\n\nKarvansaralar qala kimi tikilirdi. Adətən bir darvazası olurdu, təhlükə yarananda onu bağlayırdılar və içəri girmək mümkün olmurdu. Ortada həyət və hovuz, ətrafında otaqlar.\n\nMərtəbələrin də öz işi vardı. Aşağıda anbar və dükanlar, yuxarıda qonaq otaqları. Şəkidəki Yuxarı Karvansarada otağın döşəməsində deşik olurdu, tacir oradan nərdivanla birbaşa öz malının yanına düşürdü. Malı gözündən uzaq qoymaq istəməyən adam üçün yaxşı həll idi.\n\n## Şəki: ölkənin ən böyüyü\n\n![Şəki karvansarasının daş tağlı dəhlizi](/assets/img/blog/seki-karvansaray-taglari.webp 1147x860) Foto: [shankar s.](https://commons.wikimedia.org/wiki/File:A_study_in_arches_in_the_Sheki_Caravanserai_%2837052045910%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)\n\nYuxarı Karvansaray XVIII əsrdə tikilib. [Şəki irs bazasının](https://sheki.heritage.org.az/heritage/7) yazdığına görə, 300-ə yaxın otağı var və Azərbaycanda qeydə alınan karvansaraların ən böyüyüdür. Bina yamacda durur: küçədən baxanda hündürlüyü 14 metrdir, həyətdən baxanda 8 metr.\n\nƏn maraqlısı odur ki, bina işini dəyişməyib. 1988-ci ildən burada hotel fəaliyyət göstərir.\n\n## İçərişəhər: üz-üzə iki qonşu\n\n![İçərişəhərdə üz-üzə duran Multani və Buxara karvansaralarının girişləri](/assets/img/blog/baki-multani-buxara-karvansaralari.webp 1085x860) Foto: [Ludvig14](https://commons.wikimedia.org/wiki/File:Baku_Multani%26Bukharacaravanserais_004_2252.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nBakıda Multani və Buxara karvansaraları bir-birinin qarşısındadır. Adları qonaqlarından qalıb: birində Hindistan tərəfdən, Multan şəhərindən gələnlər qalırdı, o birini Orta Asiya tacirləri tikdirmişdi. Multani XIV, Buxara XV əsrə aid edilir.\n\nBuxara karvansarasının 17 otağı var. İstilik sistemi isə ayrıca danışılmağa dəyər: buxarının bacası divarın içindən keçir, divar qızır və [bir buxarı iki otağı isidir](https://medeniyyet.info.az/page/news/12454/Buxara-karvansarasi.html). Kombi yox, boru yox.\n\n> Getməzdən əvvəl zəng edib soruşun. Bu binaların bir hissəsi restoran kimi işləyib, təmirə bağlandığı vaxtlar da olub.\n\n## Nə dəyişib, nə qalıb\n\n| O vaxt | İndi |\n|---|---|\n| Atı həyətdə bağlayırdılar | Maşını qaraja qoyursunuz |\n| Mal aşağı mərtəbədə qalırdı | Çamadan otaqda qalır |\n| Darvaza gecə bağlanırdı | Qapını özünüz kilidləyirsiniz |\n| Xəbəri karvan gətirirdi | Wi-Fi parolunu soruşursunuz |\n\nİstək isə eynidir: yolun yorğunluğu çıxsın, nəqliyyat etibarlı yerdə dursun, qapı bağlansın. Bizim kotteclərin [özəl qarajı](/premium-kottec/) da əslində köhnə həyətin kiçik variantıdır.\n\nBelə yerlər sizə maraqlıdırsa, [dünyanın qeyri-adi hotelləri](/blog/qeyri-adi-hoteller/) yazımıza da baxın.",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/seki-yuxari-karvansaray.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Şəkidəki Yuxarı Karvansaranın həyəti, iki mərtəbəli tağlar",
+          "tr": {
+            "ru": {
+              "alt": "Двор Верхнего караван-сарая в Шеки с двумя ярусами арок",
+              "credit": "Фото: [Ludvig14](https://commons.wikimedia.org/wiki/File:Sheki_Upper_Caravanserai_004_3931.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), обрезано"
+            },
+            "en": {
+              "alt": "Courtyard of the Upper Caravanserai in Sheki with two tiers of arches",
+              "credit": "Photo: [Ludvig14](https://commons.wikimedia.org/wiki/File:Sheki_Upper_Caravanserai_004_3931.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), cropped"
+            }
+          },
+          "credit": "Foto: [Ludvig14](https://commons.wikimedia.org/wiki/File:Sheki_Upper_Caravanserai_004_3931.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), kəsilib"
+        },
+        "tr": {
+          "ru": {
+            "title": "От караван-сарая до отеля: где ночевали купцы",
+            "description": "Караван-сарай на 300 комнат в Шеки, два соседа в Старом городе Баку и один камин на две комнаты. Как ночевали на Шёлковом пути.",
+            "body": "Слово «отель» пришло к нам поздно, а само дело старое. У купца на Шёлковом пути к вечеру были те же вопросы: где поставить лошадь, куда сложить товар и где лечь самому. Ответом был караван-сарай.\n\n## Одни ворота, один двор\n\nКараван-сараи строили как крепости. Ворота обычно были одни, при опасности их закрывали, и попасть внутрь было нельзя. В центре двор с бассейном, вокруг комнаты.\n\nУ этажей была своя работа. Внизу склады и лавки, наверху гости. В Верхнем караван-сарае Шеки в полу комнаты был люк, и купец спускался по лестнице прямо к своему товару. Удобно, если не любишь терять вещи из виду.\n\n## Шеки: самый большой в стране\n\n![Каменная галерея с арками в караван-сарае Шеки](/assets/img/blog/seki-karvansaray-taglari.webp 1147x860) Фото: [shankar s.](https://commons.wikimedia.org/wiki/File:A_study_in_arches_in_the_Sheki_Caravanserai_%2837052045910%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)\n\nВерхний караван-сарай построили в XVIII веке. По данным [базы наследия Шеки](https://sheki.heritage.org.az/heritage/7), в нём около 300 комнат, и это самый большой из известных караван-сараев Азербайджана. Здание стоит на склоне: со стороны улицы его высота 14 метров, со двора 8.\n\nСамое интересное, что профессию оно не сменило. С 1988 года здесь работает отель.\n\n## Старый город: соседи напротив\n\n![Входы караван-сараев Мултани и Бухара друг напротив друга в Старом городе Баку](/assets/img/blog/baki-multani-buxara-karvansaralari.webp 1085x860) Фото: [Ludvig14](https://commons.wikimedia.org/wiki/File:Baku_Multani%26Bukharacaravanserais_004_2252.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nВ Баку караван-сараи Мултани и Бухара стоят лицом друг к другу. Названия остались от гостей: в одном жили приезжие из Мултана, другой построили купцы из Средней Азии. Мултани относят к XIV веку, Бухару к XV.\n\nВ Бухаре 17 комнат. Отдельная история там с отоплением: дымоход идёт внутри стены, стена нагревается, и [один камин греет две комнаты](https://medeniyyet.info.az/page/news/12454/Buxara-karvansarasi.html). Без котла и без труб.\n\n> Перед визитом позвоните. Часть этих зданий работала как рестораны, бывало, что их закрывали на ремонт.\n\n## Что изменилось, а что осталось\n\n| Тогда | Сейчас |\n|---|---|\n| Лошадь привязывали во дворе | Машину ставите в гараж |\n| Товар лежал этажом ниже | Чемодан стоит в номере |\n| Ворота запирали на ночь | Дверь закрываете сами |\n| Новости привозил караван | Спрашиваете пароль от Wi-Fi |\n\nА желание то же самое: отдохнуть с дороги, знать, что транспорт в порядке, и закрыть за собой дверь. [Собственный гараж](/ru/premium-kottedzh/) в наших коттеджах, по сути, маленький вариант того самого двора.\n\nЕсли вам нравятся такие места, загляните в заметку про [необычные отели мира](/ru/blog/neobychnye-oteli-mira/)."
+          },
+          "en": {
+            "title": "From caravanserai to hotel: where merchants slept",
+            "description": "A 300-room caravanserai in Sheki, two old neighbours in Baku and one fireplace for two rooms: how travellers slept on the Silk Road.",
+            "body": "The word \"hotel\" is fairly new here. The job is not. A merchant on the Silk Road had the same worries every evening: where to leave the horse, where to put the goods and where to sleep. The answer was the caravanserai.\n\n## One gate, one courtyard\n\nCaravanserais were built like small forts. There was usually a single gate, and when there was trouble it was shut and nobody got in. Inside was a courtyard with a pool, and the rooms ran around it.\n\nEach floor had its job. Storage and shops were below, guests above. In the Upper Caravanserai in Sheki, rooms had a hatch in the floor with a ladder, so a merchant could climb straight down to his goods. A good arrangement for anyone who likes to keep an eye on things.\n\n## Sheki: the largest in the country\n\n![Stone arched passage inside the Sheki caravanserai](/assets/img/blog/seki-karvansaray-taglari.webp 1147x860) Photo: [shankar s.](https://commons.wikimedia.org/wiki/File:A_study_in_arches_in_the_Sheki_Caravanserai_%2837052045910%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)\n\nThe Upper Caravanserai dates from the 18th century. According to the [Sheki heritage database](https://sheki.heritage.org.az/heritage/7) it has about 300 rooms and is the largest recorded caravanserai in Azerbaijan. It stands on a slope, so it is 14 metres high from the street and only 8 from the courtyard.\n\nThe best part is that it never really changed careers. A hotel has operated there since 1988.\n\n## Baku's Old City: two neighbours\n\n![Entrances of the Multani and Bukhara caravanserais facing each other in Baku's Old City](/assets/img/blog/baki-multani-buxara-karvansaralari.webp 1085x860) Photo: [Ludvig14](https://commons.wikimedia.org/wiki/File:Baku_Multani%26Bukharacaravanserais_004_2252.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nIn Baku the Multani and Bukhara caravanserais face each other. They are named after their guests: one housed travellers from Multan, the other was built by merchants from Central Asia. Multani is dated to the 14th century, Bukhara to the 15th.\n\nBukhara has 17 rooms and a clever heating system. The chimney runs inside the wall, the wall warms up, and [one fireplace heats two rooms](https://medeniyyet.info.az/page/news/12454/Buxara-karvansarasi.html). No boiler, no pipes.\n\n> Call before you go. Some of these buildings have worked as restaurants, and at times they have been closed for repairs.\n\n## What changed and what did not\n\n| Then | Now |\n|---|---|\n| The horse was tied up in the yard | The car goes in the garage |\n| Goods were stored one floor down | The suitcase stays in the room |\n| The gate was locked at night | You lock your own door |\n| News came with the caravan | You ask for the Wi-Fi password |\n\nWhat people want is the same: to rest after the road, to know their transport is safe and to close the door. The [private garage](/en/premium-cottage/) at our cottages is a small version of that old courtyard.\n\nIf you like places like these, read about [unusual hotels around the world](/en/blog/unusual-hotels/)."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "yeni-yerde-yuxu",
+          "ru": "pochemu-ploho-spitsya-na-novom-meste",
+          "en": "why-you-sleep-badly-in-a-new-place"
+        },
+        "title": "Yeni yerdə ilk gecə niyə pis yatırıq",
+        "description": "Beynin yarısı növbədə qalır: alimlər bunu 2016-cı ildə ölçüb. Hoteldə ilk gecəni rahat keçirmək üçün yeddi sadə addım.",
+        "body": "Çarpayı rahatdır, otaq sakitdir, siz isə saat dörddə tavana baxırsınız. Yastıqdan şübhələnirsiniz, amma çox vaxt günah onda deyil. Bunun adı var: ilk gecə effekti.\n\n## Beyin növbə çəkir\n\n2016-cı ildə [Braun Universitetinin alimləri](https://www.brown.edu/news/2016-04-21/sleep) 35 könüllünün yuxusunu ölçdü. Yeni yerdə ilk gecə dərin yuxu zamanı beynin sol yarımkürəsindəki bir şəbəkə sağdakından daha ayıq qalırdı. Sağ qulağa verilən səs adamı daha tez oyadırdı. İkinci ölçmədə fərq yox olmuşdu.\n\nYəni beyin yad yerdə bir növ gözətçi saxlayır. Delfinlər də oxşar yatır, yarımkürələri növbə ilə dincəlir. Siz xəstə deyilsiniz, sadəcə bədən hələ buranın təhlükəsiz olduğuna inanmayıb.\n\n## Nə kömək edir\n\n1. **Tez gəlin.** Gecə on birdə girib on ikidə yatmaq çətindir. İşıqlı vaxtda otağı gəzin, vannaya, açarlara baxın.\n2. **Evdən tanış bir şey götürün.** Öz yastığınız ən yaxşısıdır. Yer yoxdursa, yastıq üzü də olar: tanış qoxu işə yarayır.\n3. **Otağı sərinləyin.** Klivlend Klinikası [15-19 dərəcə](https://health.clevelandclinic.org/what-is-the-ideal-sleeping-temperature-for-my-bedroom) məsləhət görür. Kondisioneri yatmazdan yarım saat əvvəl işə salın.\n4. **İşıqları söndürün.** Pərdəni axıra qədər çəkin, televizorun qırmızı lampasını örtün.\n5. **Səsi yoxlayın.** Soyuducu uğuldayırsa, yatmazdan əvvəl qəbula deyin. Gecə saat üçdə zəng etməkdən yaxşıdır.\n6. **Axşam qəhvəsini buraxın.** Yol yorğunluğu ilə qəhvə yaxşı cütlük deyil.\n7. **Adətinizi pozmayın.** Evdə yatmazdan əvvəl kitab oxuyursunuzsa, burada da oxuyun.\n\n## İki gecə bir gecədən niyə yaxşıdır\n\nƏgər ilk gecə bədən yerə öyrəşirsə, əsl istirahət ikinci gecədən başlayır. Bir gecəlik gəlirsinizsə, günortadan sonra gəlib axşamı yolda yox, otaqda keçirin. Bizdə giriş 14:00-dandır, bundan istifadə edin.\n\n> Səhər vacib işiniz varsa, zəngli saatı iki yerdə qurun. Pis yatmış adam birincini eşitmədən söndürür.\n\n## Yuxu yenə gəlmirsə\n\nÇarpayıda fırlanmayın. Qalxın, zəif işıqda on-on beş dəqiqə sakit bir şeylə məşğul olun, sonra qayıdın. Telefonu isə uzağa qoyun, çünki saata baxmaq yuxunu daha da qaçırır.\n\nYuxusuzluq evdə də həftələrlə davam edirsə, bu artıq hotelin məsələsi deyil, həkimə deməyə dəyər.",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/gece-yataq-otagi-saat.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Gecə yataq otağı: yığılmamış çarpayı və 4:12 göstərən saat",
+          "tr": {
+            "ru": {
+              "alt": "Ночная спальня: незаправленная кровать и часы, на которых 4:12"
+            },
+            "en": {
+              "alt": "Bedroom at night with an unmade bed and a clock showing 4:12"
+            }
+          }
+        },
+        "tr": {
+          "ru": {
+            "title": "Почему плохо спится на новом месте",
+            "description": "Половина мозга остаётся на дежурстве, и это измерили в 2016 году. Семь простых шагов, чтобы первая ночь в отеле прошла спокойно.",
+            "body": "Кровать удобная, в номере тихо, а вы в четыре утра смотрите в потолок. Подозрение падает на подушку, но чаще всего она ни при чём. У этого есть название: эффект первой ночи.\n\n## Мозг стоит на посту\n\nВ 2016 году [учёные Брауновского университета](https://www.brown.edu/news/2016-04-21/sleep) измерили сон 35 добровольцев. В первую ночь на новом месте одна из сетей левого полушария во время глубокого сна оставалась бодрее, чем в правом. Звук в правое ухо будил людей быстрее. При втором измерении разница исчезла.\n\nПолучается, в чужом месте мозг оставляет часового. Похоже спят дельфины, их полушария отдыхают по очереди. С вами всё в порядке, просто организм ещё не поверил, что здесь безопасно.\n\n## Что помогает\n\n1. **Приезжайте раньше.** Войти в одиннадцать и уснуть в двенадцать трудно. Осмотритесь при свете: где выключатели, где ванная.\n2. **Возьмите что-то из дома.** Лучше всего своя подушка. Нет места в сумке? Хватит наволочки, знакомый запах тоже работает.\n3. **Охладите комнату.** Клиника Кливленда советует [15-19 градусов](https://health.clevelandclinic.org/what-is-the-ideal-sleeping-temperature-for-my-bedroom). Включите кондиционер за полчаса до сна.\n4. **Уберите свет.** Задёрните шторы до конца, прикройте красный огонёк телевизора.\n5. **Проверьте звуки.** Если гудит холодильник, скажите на ресепшен до сна. Это лучше, чем звонить в три часа ночи.\n6. **Откажитесь от вечернего кофе.** С усталостью после дороги он сочетается плохо.\n7. **Сохраните привычку.** Читаете дома перед сном? Читайте и здесь.\n\n## Почему две ночи лучше одной\n\nЕсли в первую ночь тело привыкает, настоящий отдых начинается со второй. Приезжаете на одну ночь? Тогда лучше приехать днём и провести вечер в номере, а не в дороге. У нас заезд с 14:00, пользуйтесь.\n\n> Если утром важное дело, поставьте два будильника в разных местах. Невыспавшийся человек выключает первый, даже не просыпаясь.\n\n## Если сон так и не идёт\n\nНе ворочайтесь. Встаньте, займитесь чем-нибудь спокойным минут на десять-пятнадцать при слабом свете и вернитесь. Телефон положите подальше: чем чаще смотришь на часы, тем меньше хочется спать.\n\nЕсли бессонница неделями продолжается и дома, отель тут ни при чём. Об этом стоит поговорить с врачом."
+          },
+          "en": {
+            "title": "Why you sleep badly the first night in a hotel",
+            "description": "Half of your brain stays on duty, and researchers measured it in 2016. Seven simple steps for a calmer first night in a new place.",
+            "body": "The bed is comfortable, the room is quiet, and at four in the morning you are staring at the ceiling. You blame the pillow, but it is usually innocent. This has a name: the first-night effect.\n\n## Your brain is on guard\n\nIn 2016 [researchers at Brown University](https://www.brown.edu/news/2016-04-21/sleep) measured the sleep of 35 volunteers. On the first night in a new place, one network in the left half of the brain stayed more alert during deep sleep than the same network on the right. Sounds played into the right ear woke people faster. By the second session the difference was gone.\n\nSo in a strange place the brain leaves a guard on duty. Dolphins do something similar and rest one half at a time. Nothing is wrong with you. Your body just has not decided yet that this place is safe.\n\n## What helps\n\n1. **Arrive early.** Walking in at eleven and sleeping by twelve is hard. Look around in daylight, find the switches and the bathroom.\n2. **Bring something from home.** Your own pillow is best. No room in the bag? A pillowcase will do, a familiar smell helps.\n3. **Cool the room.** The Cleveland Clinic suggests [15 to 19 °C](https://health.clevelandclinic.org/what-is-the-ideal-sleeping-temperature-for-my-bedroom). Switch the air conditioning on half an hour before bed.\n4. **Get rid of light.** Close the curtains fully and cover the red dot on the TV.\n5. **Check for noise.** If the fridge hums, tell reception before bed. It beats calling at three in the morning.\n6. **Skip the evening coffee.** It does not mix well with a long drive.\n7. **Keep your habit.** If you read before sleep at home, read here too.\n\n## Why two nights beat one\n\nIf your body spends the first night getting used to the place, real rest starts on the second. Only staying one night? Come in the afternoon and spend the evening in the room, not on the road. Our check-in opens at 14:00, so use it.\n\n> If you have something important in the morning, set two alarms in two places. A tired person switches off the first one without waking up.\n\n## If sleep still does not come\n\nDo not lie there turning. Get up, do something quiet in dim light for ten or fifteen minutes, then go back. Put the phone out of reach, because checking the time only makes it worse.\n\nIf you sleep badly at home for weeks as well, the hotel is not the reason. That is worth raising with a doctor."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "yanardag-atesgah-qobustan",
+          "ru": "yanardag-ateshgyah-gobustan",
+          "en": "yanardag-ateshgah-gobustan-day-trip"
+        },
+        "title": "Yanardağ, Atəşgah və Qobustan: bir günlük marşrut",
+        "description": "Üç yeri bir günə necə sığışdırmaq olar: hansı ardıcıllıqla getmək, iş saatları, bilet qiymətləri və yolda vaxt itirməmək üçün qeydlər.",
+        "body": "Üç yerin üçünü də bir gündə görmək olar, amma ardıcıllıq vacibdir. Yanardağdan başlasanız, Qobustana çatanda qapı bağlı ola bilər. Tərsinə edin: səhər Qobustan, günortadan sonra Atəşgah, qaranlıq düşəndə Yanardağ.\n\n## Niyə bu ardıcıllıq\n\nQobustan 17:00-da bağlanır və ən uzaqdadır, şəhərdən 60-70 kilometr. Yanardağda isə alov gündüz zəif görünür, qaranlıqda bütün yamac işıqlanır. Atəşgah ortada qalır.\n\n| Saat | Yer | Nə qədər vaxt |\n|---|---|---|\n| 10:00 | Qobustan qoruğu və muzeyi | 2 saat |\n| 12:30 | Palçıq vulkanları kompleksi | 1 saat |\n| 15:30 | Atəşgah, Suraxanı | 45-90 dəqiqə |\n| 17:30 | Yanardağ, Məhəmmədi | 40 dəqiqə |\n\n## Qobustan\n\n![Qobustan qayasında insan və qayıq rəsmləri](/assets/img/blog/qobustan-qayaustu-resmler.webp 1200x675) Foto: [Antonio Kless](https://commons.wikimedia.org/wiki/File:Gobustan_Petroglyph_03.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nUNESCO siyahısında 2007-ci ildən var. Qayalarda 6000-dən çox rəsm qeydə alınıb: ovçular, qayıqlar, rəqs edən insanlar. Əvvəl muzeyə baxın, sonra qayalara qalxın, onda nəyə baxdığınızı bilirsiniz. Qaval daşı axtarmağı unutmayın: vuranda metal kimi səslənir.\n\nHər gün 10:00-17:00 açıqdır. Telefon: (012) 544-66-22.\n\n## Palçıq vulkanları\n\n![Qobustanda palçıq vulkanı, ağzında qabaran köpük](/assets/img/blog/qobustan-palciq-vulkani.webp 1200x800) Foto: [Bernard Gagnon](https://commons.wikimedia.org/wiki/File:Gobustan_mud_volcanoes_03.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)\n\nTurizm kompleksi 2024-cü ilin iyunundan işləyir, 10:00-19:00. Deşiklərə 5 metrdən yaxın durmaq olmaz, dron və piknik qadağandır. Yağışdan sonra köhnə ayaqqabı geyinin.\n\n## Atəşgah\n\n![Suraxanıda Atəşgah məbədi və daş həyəti](/assets/img/blog/atesgah-mebedi-suraxani.webp 1200x800) Foto: [Diego Delso](https://commons.wikimedia.org/wiki/File:Templo_de_fuego,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_23.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nSuraxanıda, Atamoğlan Rzayev küçəsindədir. Hücrələri tək-tək gəzin, hər birində başqa bir hekayə var. Avqustda 10:00-20:00 açıq idi, qışda saatlar dəyişə bilər, getməzdən əvvəl zəng edin. Maşınsız gəlirsinizsə, Koroğlu metrosundan 184 nömrəli avtobus gedir.\n\n## Yanardağ\n\n![Yanardağın yamacı, aşağıda yanan alov](/assets/img/blog/yanardag-yamac.webp 1200x800) Foto: [Diego Delso](https://commons.wikimedia.org/wiki/File:Yanar_Dag,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_02.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nYamacda təbii qaz illərdir yanır. Gördüyünüz bir divar alovdur, 15 dəqiqəyə baxılır, amma soyuq axşamda adamın ordan ayrılmağı gəlmir. 10:00-19:00 açıqdır, Koroğlu metrosundan 217 nömrəli avtobus var. Rəsmi məlumat: [yanardag.az](https://yanardag.az/).\n\n## Biletlər\n\n| Yer | Azərbaycan vətəndaşı | Əcnəbi |\n|---|---|---|\n| Qobustan | 5 AZN | 15 AZN |\n| Palçıq vulkanları | 5 AZN | 15 AZN |\n| Atəşgah | 2 AZN | 15 AZN |\n| Yanardağ | 2 AZN | 15 AZN |\n\nƏcnəbi qonağınız varsa, birləşmiş bilet alın: Yanardağ ilə Atəşgah birlikdə 25 manat, palçıq vulkanları ilə birlikdə 35 manat.\n\n> Qiymətlər və saatlar 2026-cı ilin dekabrında yoxlanılıb. Bəzi saytlarda Qobustan üçün başqa rəqəm yazılıb, ona görə çıxmazdan əvvəl qoruğa zəng edin.\n\n## Harada qalmaq\n\nAxşam Yanardağdan sonra şəhərin içinə girmək istəmirsinizsə, Neapol Hotel Bakı-Sumqayıt şossesindədir. Otaq servisi gecə də işləyir, yəni gec qayıtsanız da ac qalmırsınız. [Kateqoriyaların fərqinə baxın](/blog/vip-premium-standart-ferqi/).",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/yanardag-alov.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Yanardağda yamacdan çıxan alov yaxından",
+          "tr": {
+            "ru": {
+              "alt": "Пламя, выходящее из склона Янардага, крупным планом",
+              "credit": "Фото: [Diego Delso](https://commons.wikimedia.org/wiki/File:Yanar_Dag,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_04.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), обрезано"
+            },
+            "en": {
+              "alt": "Flames coming out of the Yanardag hillside, close up",
+              "credit": "Photo: [Diego Delso](https://commons.wikimedia.org/wiki/File:Yanar_Dag,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_04.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), cropped"
+            }
+          },
+          "credit": "Foto: [Diego Delso](https://commons.wikimedia.org/wiki/File:Yanar_Dag,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_04.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), kəsilib"
+        },
+        "tr": {
+          "ru": {
+            "title": "Янардаг, Атешгях и Гобустан за один день",
+            "description": "Как уместить три места в один день: в каком порядке ехать, часы работы, цены на билеты и где можно потерять время.",
+            "body": "Все три места можно увидеть за день, но важен порядок. Если начать с Янардага, к закрытию Гобустана вы рискуете опоздать. Поезжайте наоборот: утром Гобустан, после обеда Атешгях, с наступлением темноты Янардаг.\n\n## Почему именно так\n\nГобустан закрывается в 17:00 и находится дальше всего, в 60-70 километрах от города. На Янардаге днём огонь почти не виден, зато в темноте светится весь склон. Атешгях остаётся посередине.\n\n| Время | Место | Сколько нужно |\n|---|---|---|\n| 10:00 | Гобустанский заповедник и музей | 2 часа |\n| 12:30 | Комплекс грязевых вулканов | 1 час |\n| 15:30 | Атешгях, Сураханы | 45-90 минут |\n| 17:30 | Янардаг, Мехеммеди | 40 минут |\n\n## Гобустан\n\n![Наскальные рисунки людей и лодки в Гобустане](/assets/img/blog/qobustan-qayaustu-resmler.webp 1200x675) Фото: [Antonio Kless](https://commons.wikimedia.org/wiki/File:Gobustan_Petroglyph_03.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nВ списке ЮНЕСКО с 2007 года. На скалах насчитали больше 6000 рисунков: охотники, лодки, танцующие люди. Сначала зайдите в музей, потом поднимайтесь к скалам, так вы поймёте, на что смотрите. Найдите камень Гавалдаш: если по нему постучать, он звенит, как металл.\n\nОткрыто ежедневно с 10:00 до 17:00. Телефон: (012) 544-66-22.\n\n## Грязевые вулканы\n\n![Грязевой вулкан в Гобустане с пузырём в кратере](/assets/img/blog/qobustan-palciq-vulkani.webp 1200x800) Фото: [Bernard Gagnon](https://commons.wikimedia.org/wiki/File:Gobustan_mud_volcanoes_03.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)\n\nТуристический комплекс работает с июня 2024 года, с 10:00 до 19:00. К кратерам нельзя подходить ближе 5 метров, дроны и пикники запрещены. После дождя надевайте старую обувь.\n\n## Атешгях\n\n![Храм Атешгях в Сураханах и его каменный двор](/assets/img/blog/atesgah-mebedi-suraxani.webp 1200x800) Фото: [Diego Delso](https://commons.wikimedia.org/wiki/File:Templo_de_fuego,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_23.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nХрам огня стоит в Сураханах, на улице Атамоглана Рзаева. Обойдите кельи по одной, в каждой своя история. В августе он был открыт с 10:00 до 20:00, зимой часы могут отличаться, уточните перед поездкой. Без машины: автобус 184 от метро «Кёроглу».\n\n## Янардаг\n\n![Склон Янардага и огонь у его подножия](/assets/img/blog/yanardag-yamac.webp 1200x800) Фото: [Diego Delso](https://commons.wikimedia.org/wiki/File:Yanar_Dag,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_02.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nЗдесь из склона много лет выходит и горит природный газ. По сути это стена огня, посмотреть её можно за 15 минут, но холодным вечером уходить не хочется. Открыто с 10:00 до 19:00, от метро «Кёроглу» идёт автобус 217. Официальный сайт: [yanardag.az](https://yanardag.az/).\n\n## Билеты\n\n| Место | Граждане Азербайджана | Иностранцы |\n|---|---|---|\n| Гобустан | 5 AZN | 15 AZN |\n| Грязевые вулканы | 5 AZN | 15 AZN |\n| Атешгях | 2 AZN | 15 AZN |\n| Янардаг | 2 AZN | 15 AZN |\n\nИностранцам выгоднее общий билет: Янардаг и Атешгях вместе 25 манатов, с грязевыми вулканами 35.\n\n> Цены и часы проверены в декабре 2026 года. На некоторых сайтах для Гобустана указаны другие суммы, поэтому перед поездкой позвоните в заповедник.\n\n## Где остановиться\n\nЕсли после Янардага не хочется возвращаться в центр, Neapol Hotel стоит на шоссе Баку-Сумгаит. Еду в номер приносят и ночью, так что голодными не останетесь. [Чем отличаются категории](/ru/blog/chem-otlichayutsya-vip-premium-standart/)."
+          },
+          "en": {
+            "title": "Yanardag, Ateshgah and Gobustan in one day",
+            "description": "How to fit three places into one day: the order that works, opening hours, ticket prices and where people lose time.",
+            "body": "You can see all three in a day, but the order matters. Start with Yanardag and you may reach Gobustan after it has closed. Do it the other way round: Gobustan in the morning, Ateshgah in the afternoon, Yanardag after dark.\n\n## Why this order\n\nGobustan closes at 17:00 and is the farthest, 60 to 70 km from the city. At Yanardag the flames are faint in daylight, but after dark the whole slope glows. Ateshgah fits in between.\n\n| Time | Place | How long |\n|---|---|---|\n| 10:00 | Gobustan reserve and museum | 2 hours |\n| 12:30 | Mud volcano complex | 1 hour |\n| 15:30 | Ateshgah, Surakhani | 45-90 minutes |\n| 17:30 | Yanardag, Mahammadi | 40 minutes |\n\n## Gobustan\n\n![Rock carvings of people and a boat in Gobustan](/assets/img/blog/qobustan-qayaustu-resmler.webp 1200x675) Photo: [Antonio Kless](https://commons.wikimedia.org/wiki/File:Gobustan_Petroglyph_03.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nOn the UNESCO list since 2007. More than 6,000 carvings have been recorded on the rocks: hunters, boats, people dancing. See the museum first and then walk up to the rocks, so you know what you are looking at. Find the Gaval Dash stone, which rings like metal when you tap it.\n\nOpen daily from 10:00 to 17:00. Phone: (012) 544-66-22.\n\n## Mud volcanoes\n\n![Mud volcano in Gobustan with a bubble in its crater](/assets/img/blog/qobustan-palciq-vulkani.webp 1200x800) Photo: [Bernard Gagnon](https://commons.wikimedia.org/wiki/File:Gobustan_mud_volcanoes_03.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)\n\nThe visitor complex has been open since June 2024, from 10:00 to 19:00. You have to stay 5 metres away from the vents, and drones and picnics are not allowed. Wear old shoes after rain.\n\n## Ateshgah\n\n![The Ateshgah fire temple in Surakhani and its stone courtyard](/assets/img/blog/atesgah-mebedi-suraxani.webp 1200x800) Photo: [Diego Delso](https://commons.wikimedia.org/wiki/File:Templo_de_fuego,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_23.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nThe fire temple is in Surakhani, on Atamoghlan Rzayev Street. Go through the cells one by one, each has its own story. In August it was open from 10:00 to 20:00. Winter hours may differ, so check before you go. Without a car, take bus 184 from Koroglu metro station.\n\n## Yanardag\n\n![The Yanardag hillside with fire burning along its foot](/assets/img/blog/yanardag-yamac.webp 1200x800) Photo: [Diego Delso](https://commons.wikimedia.org/wiki/File:Yanar_Dag,_Baku,_Azerbaiy%C3%A1n,_2016-09-27,_DD_02.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)\n\nNatural gas has been burning out of this hillside for years. What you see is a wall of fire. Fifteen minutes is enough, although on a cold evening it is hard to walk away. Open from 10:00 to 19:00, with bus 217 from Koroglu metro station. Official site: [yanardag.az](https://yanardag.az/).\n\n## Tickets\n\n| Place | Azerbaijani citizens | Foreign visitors |\n|---|---|---|\n| Gobustan | 5 AZN | 15 AZN |\n| Mud volcanoes | 5 AZN | 15 AZN |\n| Ateshgah | 2 AZN | 15 AZN |\n| Yanardag | 2 AZN | 15 AZN |\n\nForeign visitors save money with a combined ticket: Yanardag and Ateshgah together cost 25 AZN, or 35 AZN with the mud volcanoes.\n\n> Prices and hours were checked in December 2026. Some websites list other prices for Gobustan, so call the reserve before you leave.\n\n## Where to stay\n\nIf you would rather not drive back into the centre after Yanardag, Neapol Hotel is on the Baku-Sumgait highway. Room service works at night too, so a late return does not mean going hungry. [Compare the categories](/en/blog/vip-premium-or-standard/)."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "qeyri-adi-hoteller",
+          "ru": "neobychnye-oteli-mira",
+          "en": "unusual-hotels"
+        },
+        "title": "Dünyanın qeyri-adi hotelləri: buz, duz və su altı",
+        "description": "705-ci ildən işləyən yapon qonaq evi, hər yaz əriyən hotel, duzdan divarlar və suyun altında yataq otağı.",
+        "body": "Hotel deyəndə göz önünə çarpayı, televizor və kiçik sabun gəlir. Aşağıdakı beş yerə isə adamlar şəhərə görə yox, hotelin özünə görə gedir.\n\n## Ən qədimi: Yaponiya, 705-ci il\n\n![Dağ çayının kənarında Nishiyama Onsen Keiunkan hoteli, Yaponiya](/assets/img/blog/nishiyama-onsen-keiunkan.webp 1200x800) Foto: [Sablier de Verrie](https://commons.wikimedia.org/wiki/File:Nishiyama_Onsen_Keiunkan.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nNishiyama Onsen Keiunkan Yamanaşi prefekturasında, dağın ətəyində isti su mənbələrinin yanında yerləşir. 705-ci ildə açılıb. 2011-ci ildə Ginnes onu dünyanın ən qədim hoteli kimi tanıyıb.\n\nBir düzəliş: bina o qədər köhnə deyil, indiki korpusların yaşı onilliklərlə ölçülür. Qədim olan işin özüdür.\n\n## Hər yaz əriyən: İsveç\n\n![Icehotel-də buzdan otaq: mavi işıq və maral dərisi salınmış çarpayı](/assets/img/blog/icehotel-jukkasjarvi-otaq.webp 1147x860) Foto: [L'Astorina](https://commons.wikimedia.org/wiki/File:Room_Icehotel_Jukkasj%C3%A4rvi_2012.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nJukkasyarvi kəndindəki Icehotel 1989-cu ildən bəri hər qış yenidən tikilir. Buzu yaxınlıqdakı Torne çayından kəsirlər, yazda bina əriyib həmin çaya qayıdır. İçəridə temperatur [mənfi 5 dərəcədir](https://www.icehotel.com/icehotel-365). İndi yanında bütün il açıq qalan soyuq korpus da var.\n\n## Ən kiçiyi: Osaka, 1979\n\n![Osakada kapsul hotel: üst-üstə düzülmüş yataq yerləri](/assets/img/blog/osaka-kapsul-hotel.webp 1147x860) Foto: [Syced](https://commons.wikimedia.org/wiki/File:August_2007_capsule_hotel_in_Osaka_3.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nİlk kapsul hotel Osakada açılıb. Layihə memar Kişo Kurokavanındır, fikir isə yerli sauna sahibindən gəlib. Otaq bir çarpayı boydadır: içəri sürünürsünüz, oturmaq olur, ayağa qalxmaq yox. Son qatara çatmayan işçi üçün taksidən ucuz başa gəlirdi. Fotoda Osakadakı kapsul hotellərdən biridir.\n\n## Duzdan divarlar: Boliviya\n\n![Uyuni duz səhrasının içində duz bloklarından tikilmiş hotel](/assets/img/blog/uyuni-duz-hoteli.webp 1147x860) Foto: [Granger](https://commons.wikimedia.org/wiki/File:Salt_hotel_-_Salar_de_Uyuni.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nUyuni dünyanın ən böyük duz səhrasıdır və orada tikinti materialı az, duz isə boldur. İlk duz hoteli 1990-cı illərin ortasında səhranın düz ortasında tikilib. Fotodakı bina da səhranın içindədir.\n\nƏn tanınmışı, Palacio de Sal, 2007-ci ildən kənarda, Uyuni şəhərindən 25 kilometr aralıda işləyir. Divar, döşəmə, stol və çarpayılar üçün bir milyona yaxın duz bloku gedib. [Qaydası da var](https://en.wikipedia.org/wiki/Palacio_de_Sal): divarları yalamaq olmaz.\n\n## Suyun altında yataq otağı: İsveç\n\n![Donmuş Mälaren gölünün üstündə qırmızı Utter Inn evciyi, Västerås](/assets/img/blog/utter-inn-malaren-golu.webp 1147x860) Foto: [Dependability](https://commons.wikimedia.org/wiki/File:Utter_Inn_fr%C3%A5n_norr_V%C3%A4ster%C3%A5s.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nYuxarıdan baxanda bu, Mälaren gölündə üzən balaca qırmızı evdir. Yataq otağı isə aşağıdadır, suyun 3 metr altında. Pərdəni açanda pəncərədən balıqlar baxır. Utter Inn-i 2000-ci ildə rəssam [Mikael Genberg](https://www.atlasobscura.com/places/the-utter-inn-vasteras-sweden) Västerås şəhəri üçün düzəldib. Otaq birdir, ora qayıqla gedilir və əsasən isti aylarda qonaq qəbul edir. Yola çıxmazdan əvvəl işlədiyini dəqiqləşdirin.\n\n## Getməzdən əvvəl\n\n| Hotel | Ölkə | Nəyə hazır olun |\n|---|---|---|\n| Keiunkan | Yaponiya | Dağ yolu |\n| Icehotel | İsveç | Soyuqda yatmaq |\n| Kapsul hotel | Yaponiya | Dar yer |\n| Palacio de Sal | Boliviya | Yüksəklik |\n| Utter Inn | İsveç | Tək otaq, qayıq yolu |\n\nUzağa getmək istəmirsinizsə, Şəkidə XVIII əsr karvansarasında qalmaq olar. Onun haqqında [ayrıca yazmışıq](/blog/karvansaradan-hotele/).",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/icehotel-jukkasjarvi-buz-zali.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "İsveçdəki Icehotel-in əsas zalı, buzdan heykəllər",
+          "tr": {
+            "ru": {
+              "alt": "Главный зал Icehotel в Швеции с ледяными скульптурами",
+              "credit": "Фото: [Laplandish](https://commons.wikimedia.org/wiki/File:Main_hall_icehotel_jukkasj%C3%A4rvi_08.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), обрезано"
+            },
+            "en": {
+              "alt": "Main hall of Icehotel in Sweden with ice sculptures",
+              "credit": "Photo: [Laplandish](https://commons.wikimedia.org/wiki/File:Main_hall_icehotel_jukkasj%C3%A4rvi_08.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped"
+            }
+          },
+          "credit": "Foto: [Laplandish](https://commons.wikimedia.org/wiki/File:Main_hall_icehotel_jukkasj%C3%A4rvi_08.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), kəsilib"
+        },
+        "tr": {
+          "ru": {
+            "title": "Необычные отели мира: лёд, соль и ночь под водой",
+            "description": "Японская гостиница, открытая в 705 году, отель, который тает каждую весну, стены из соли и спальня под водой.",
+            "body": "Обычно отель это кровать, телевизор и маленькое мыло. В эти пять мест едут не переночевать, а посмотреть на сам номер.\n\n## Самый старый: Япония, 705 год\n\n![Отель Nishiyama Onsen Keiunkan у горной реки, Япония](/assets/img/blog/nishiyama-onsen-keiunkan.webp 1200x800) Фото: [Sablier de Verrie](https://commons.wikimedia.org/wiki/File:Nishiyama_Onsen_Keiunkan.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nNishiyama Onsen Keiunkan стоит у подножия гор в префектуре Яманаси, рядом с горячими источниками. Открылся он в 705 году. В 2011 году Книга рекордов Гиннесса признала его старейшим отелем мира.\n\nОдна поправка: сами здания не такие старые, нынешним корпусам несколько десятилетий. Древнее здесь само дело.\n\n## Тает каждую весну: Швеция\n\n![Ледяной номер в Icehotel: голубой свет и кровать с оленьими шкурами](/assets/img/blog/icehotel-jukkasjarvi-otaq.webp 1147x860) Фото: [L'Astorina](https://commons.wikimedia.org/wiki/File:Room_Icehotel_Jukkasj%C3%A4rvi_2012.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nIcehotel в деревне Юккасъярви строят заново каждую зиму с 1989 года. Лёд берут из реки Турне, а весной отель тает и возвращается в ту же реку. Внутри [минус пять градусов](https://www.icehotel.com/icehotel-365). Теперь рядом есть и холодный корпус, открытый круглый год.\n\n## Самый маленький: Осака, 1979 год\n\n![Капсульный отель в Осаке: спальные места в два яруса](/assets/img/blog/osaka-kapsul-hotel.webp 1147x860) Фото: [Syced](https://commons.wikimedia.org/wiki/File:August_2007_capsule_hotel_in_Osaka_3.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nПервый капсульный отель открылся в Осаке. Проект сделал архитектор Кисё Курокава, а идею подал владелец местной сауны. Номер размером с кровать: заползаете внутрь, сидеть можно, стоять нет. Тем, кто опоздал на последний поезд, это обходилось дешевле такси. На фото один из капсульных отелей Осаки.\n\n## Стены из соли: Боливия\n\n![Отель из соляных блоков посреди солончака Уюни](/assets/img/blog/uyuni-duz-hoteli.webp 1147x860) Фото: [Granger](https://commons.wikimedia.org/wiki/File:Salt_hotel_-_Salar_de_Uyuni.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nУюни считается крупнейшим солончаком в мире. Стройматериалов там мало, зато соли сколько угодно. Первый соляной отель построили в середине 1990-х прямо посреди солончака. Здание на фото тоже стоит внутри него.\n\nСамый известный, Palacio de Sal, с 2007 года работает на краю, в 25 километрах от города Уюни. На стены, пол, столы и кровати ушло около миллиона соляных блоков. [Есть и правило](https://en.wikipedia.org/wiki/Palacio_de_Sal): стены не лизать.\n\n## Спальня под водой: Швеция\n\n![Красный домик Utter Inn на замёрзшем озере Меларен, Вестерос](/assets/img/blog/utter-inn-malaren-golu.webp 1147x860) Фото: [Dependability](https://commons.wikimedia.org/wiki/File:Utter_Inn_fr%C3%A5n_norr_V%C3%A4ster%C3%A5s.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nСверху это маленький красный домик, который плавает на озере Меларен. А спальня внизу, на глубине 3 метров. Отдёргиваете штору, и в окно смотрят рыбы. Utter Inn сделал в 2000 году художник [Микаэль Генберг](https://www.atlasobscura.com/places/the-utter-inn-vasteras-sweden) для города Вестерос. Номер всего один, добираются туда на лодке, гостей принимают в основном в тёплые месяцы. Перед поездкой уточните, открыт ли он.\n\n## К чему готовиться\n\n| Отель | Страна | К чему готовиться |\n|---|---|---|\n| Keiunkan | Япония | Горная дорога |\n| Icehotel | Швеция | Спать на холоде |\n| Капсульный отель | Япония | Теснота |\n| Palacio de Sal | Боливия | Высота |\n| Utter Inn | Швеция | Один номер, путь на лодке |\n\nЕсли далеко ехать не хочется, в Шеки можно остановиться в караван-сарае XVIII века. О нём у нас есть [отдельная заметка](/ru/blog/ot-karavan-saraya-do-otelya/)."
+          },
+          "en": {
+            "title": "Unusual hotels: ice, salt and a night underwater",
+            "description": "A Japanese inn open since 705, a hotel that melts every spring, walls made of salt and a bedroom underwater.",
+            "body": "Say \"hotel\" and most of us picture a bed, a TV and a tiny soap. People go to these five places for the room itself.\n\n## The oldest: Japan, 705\n\n![Nishiyama Onsen Keiunkan hotel beside a mountain river in Japan](/assets/img/blog/nishiyama-onsen-keiunkan.webp 1200x800) Photo: [Sablier de Verrie](https://commons.wikimedia.org/wiki/File:Nishiyama_Onsen_Keiunkan.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nNishiyama Onsen Keiunkan sits at the foot of the mountains in Yamanashi, next to hot springs. It opened in 705, and in 2011 Guinness World Records recognised it as the oldest hotel in the world.\n\nOne correction: the buildings are not that old, the current ones go back a few decades. It is the business that is ancient.\n\n## The one that melts: Sweden\n\n![Ice room at Icehotel with blue light and a bed covered in reindeer hides](/assets/img/blog/icehotel-jukkasjarvi-otaq.webp 1147x860) Photo: [L'Astorina](https://commons.wikimedia.org/wiki/File:Room_Icehotel_Jukkasj%C3%A4rvi_2012.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nIcehotel in the village of Jukkasjärvi has been rebuilt every winter since 1989. The ice is cut from the Torne River, and in spring the hotel melts back into it. Inside it is [minus five degrees](https://www.icehotel.com/icehotel-365). There is now a cold building next door that stays open all year.\n\n## The smallest: Osaka, 1979\n\n![Capsule hotel in Osaka with sleeping pods stacked in two rows](/assets/img/blog/osaka-kapsul-hotel.webp 1147x860) Photo: [Syced](https://commons.wikimedia.org/wiki/File:August_2007_capsule_hotel_in_Osaka_3.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nThe first capsule hotel opened in Osaka. Architect Kisho Kurokawa designed it, and the idea came from a local sauna owner. The room is the size of a bed: you crawl in, you can sit up, you cannot stand. If you had missed the last train, it cost less than a taxi. The photo shows one of the capsule hotels in Osaka.\n\n## Walls of salt: Bolivia\n\n![Hotel built of salt blocks in the middle of the Uyuni salt flat](/assets/img/blog/uyuni-duz-hoteli.webp 1147x860) Photo: [Granger](https://commons.wikimedia.org/wiki/File:Salt_hotel_-_Salar_de_Uyuni.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)\n\nUyuni is the largest salt flat in the world. Building materials are scarce there, but salt is everywhere. The first salt hotel went up in the mid-1990s, right in the middle of the flat. The building in the photo stands out there too.\n\nThe best known one, Palacio de Sal, has been on the edge of the flat since 2007, 25 kilometres from the town of Uyuni. About a million salt blocks went into its walls, floors, tables and beds. [It has one rule](https://en.wikipedia.org/wiki/Palacio_de_Sal): no licking the walls.\n\n## A bedroom underwater: Sweden\n\n![The red Utter Inn cabin on the frozen Lake Mälaren, Västerås](/assets/img/blog/utter-inn-malaren-golu.webp 1147x860) Photo: [Dependability](https://commons.wikimedia.org/wiki/File:Utter_Inn_fr%C3%A5n_norr_V%C3%A4ster%C3%A5s.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)\n\nFrom above it is a little red house floating on Lake Mälaren. The bedroom is downstairs, 3 metres below the surface. Open the curtain and fish look in. Artist [Mikael Genberg](https://www.atlasobscura.com/places/the-utter-inn-vasteras-sweden) made Utter Inn for the city of Västerås in 2000. There is only one room, you reach it by boat, and it mostly takes guests in the warmer months. Check that it is open before you travel.\n\n## Before you go\n\n| Hotel | Country | Be ready for |\n|---|---|---|\n| Keiunkan | Japan | A mountain road |\n| Icehotel | Sweden | Sleeping in the cold |\n| Capsule hotel | Japan | Tight space |\n| Palacio de Sal | Bolivia | Altitude |\n| Utter Inn | Sweden | One room, a boat ride |\n\nIf you would rather stay closer, you can sleep in an 18th-century caravanserai in Sheki. We wrote [a separate story](/en/blog/from-caravanserai-to-hotel/) about it."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "hoteller-niye-bele-isleyir",
+          "ru": "pochemu-v-otelyah-vse-tak",
+          "en": "why-hotels-do-things-this-way"
+        },
+        "title": "Hotellərdə niyə belədir: beş maraqlı cavab",
+        "description": "Yataq dəsti niyə ağdır, 13-cü mərtəbə hara yox olur, plastik açarı kim düşünüb və otaq niyə saat 14:00-dan verilir.",
+        "body": "Hoteldə bəzi şeylər o qədər adidir ki, səbəbini soruşmaq yada düşmür. Halbuki hər birinin arxasında ya pul, ya qorxu, ya da çox praktik bir hesab var.\n\n## Yataq dəsti niyə ağdır?\n\nÇünki ağda ləkə gizlənmir. Əvvəllər hotellər əksinə edirdi: güllü örtük salırdılar ki, ləkə görünməsin. 1999-cu ildə Westin şəbəkəsi ağappaq \"Heavenly Bed\" çarpayısını təqdim etdi, sonra ABŞ şəbəkələrinin çoxu onun ardınca getdi. Şirkətin nümayəndəsi [sonradan danışırdı](https://abcnews.com/Travel/story?id=7590208&page=1) ki, təmizlik üzrə qiymətləri də qalxıb: qonaq çarpayını təmiz görəndə bütün hoteli təmiz sayır.\n\nPraktik tərəfi də var. Ağ parçaların hamısını bir yerdə, isti suda yumaq olur, rəngi solmur.\n\n## 13-cü mərtəbə hara yox olur?\n\nBəzi binalarda liftdə 12-dən sonra 14 gəlir. Mərtəbə yerindədir, sadəcə adı başqadır. Səbəb rəqəmdən qorxan qonaqlardır.\n\nİnternetdə tez-tez belə bir rəqəm gəzir: guya binaların 85 faizi 13-ü buraxır. Bunu lift şirkəti Otis-ə aid edirlər, amma şirkət [bu rəqəmi təsdiqləyə bilməyib](https://www.history.com/articles/13th-floor-skipped-superstition). Hündür Nyu-York binaları üzrə 2024-cü il araşdırmasında isə yaşayış binalarının cəmi 13,5 faizində 13-cü mərtəbə öz adı ilə yazılıb.\n\n## Plastik açarı kim düşünüb?\n\nNorveçli mühəndis Tor Sörnes. 1970-ci illərdə o, yenidən kodlaşdırıla bilən kartla açılan qıfıl düzəltdi. İlk kartlarda maqnit zolağı yox idi, [deşiklər vardı](https://en.wikipedia.org/wiki/Tor_S%C3%B8rnes). Əsas fikir sadədir: qonaq gedir, kod dəyişir, itən açar heç nəyi açmır.\n\n> Kartı telefonla bir cibdə saxlamayın. Maqnit zolaqlı kart bəzən bundan sonra işləmir, qəbulda isə onu bir dəqiqəyə yeniləyirlər.\n\n## Çıxış 12:00-dır, giriş niyə 14:00-dan?\n\nAradakı iki saat təmizlik üçündür. Dəst dəyişir, vanna yuyulur, nəsə xarabdırsa düzəldilir. Bütün qonaqlar eyni saatda çıxdığı üçün iş də eyni vaxta yığılır.\n\nBuna görə tez gəlmək istəyirsinizsə, əvvəlcədən yazın. Gecə boş qalan otaq varsa, hotel adətən kömək edə bilir. Bizdə də saatlar belədir: giriş 14:00, çıxış 12:00.\n\n## Otaqda telefon hələ də niyə durur?\n\nHamının cibində telefon var, amma otaqdakı aparatın üstünlüyü başqadır: batareyası bitmir, nömrə axtarmaq lazım deyil və zəng edəndə qəbul hansı otaqdan danışdığınızı görür. Gecə saat üçdə təcili bir şey olanda bu, vacibdir.\n\nHotel dilindəki qısaltmalar da sizi çaşdırırsa, [hotel sözlüyümüzə](/blog/hotel-sozluyu/) baxın.",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/hotel-dehlizi-qirmizi-qapilar.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Qaranlıq hotel dəhlizində işıqlanan iki qırmızı qapı",
+          "tr": {
+            "ru": {
+              "alt": "Две освещённые красные двери в тёмном коридоре отеля"
+            },
+            "en": {
+              "alt": "Two lit red doors in a dark hotel corridor"
+            }
+          }
+        },
+        "tr": {
+          "ru": {
+            "title": "Почему в отелях всё так: пять ответов",
+            "description": "Почему бельё белое, куда пропадает 13-й этаж, кто придумал пластиковый ключ и отчего в номер пускают только с 14:00.",
+            "body": "Некоторые вещи в отелях настолько привычны, что мы не спрашиваем о причине. А за каждой стоят деньги, страх или очень практичный расчёт.\n\n## Почему бельё белое?\n\nНа белом пятно не спрячешь. Раньше отели делали наоборот: стелили цветастые покрывала, чтобы пятен не было видно. В 1999 году сеть Westin показала белоснежную кровать Heavenly Bed, и за ней пошло большинство американских сетей. В компании [потом рассказывали](https://abcnews.com/Travel/story?id=7590208&page=1), что выросли и оценки за чистоту: гость видит чистую постель и считает чистым весь отель.\n\nЕсть и бытовая причина. Всё белое можно стирать вместе в горячей воде, и цвет не выгорит.\n\n## Куда пропадает 13-й этаж?\n\nВ некоторых зданиях после кнопки 12 сразу идёт 14. Этаж на месте, просто называется иначе. Причина в гостях, которые боятся числа.\n\nВ интернете любят цифру: якобы 85 процентов зданий пропускают 13. Её приписывают производителю лифтов Otis, но компания [не смогла её подтвердить](https://www.history.com/articles/13th-floor-skipped-superstition). А исследование 2024 года по высотным жилым домам Нью-Йорка показало, что 13-й этаж под своим номером есть только в 13,5 процента из них.\n\n## Кто придумал пластиковый ключ?\n\nНорвежский инженер Тор Сёрнес. В 1970-х он сделал замок с картой, которую можно перекодировать. Магнитной полосы на первых картах не было, [были отверстия](https://en.wikipedia.org/wiki/Tor_S%C3%B8rnes). Идея простая: гость уезжает, код меняется, потерянный ключ ничего не открывает.\n\n> Не носите карту в одном кармане с телефоном. Карта с магнитной полосой после этого иногда перестаёт работать. На ресепшен её обновят за минуту.\n\n## Выезд до 12:00, а заезд почему с 14:00?\n\nДва часа между ними уходят на уборку. Меняют бельё, моют ванную, чинят, если что-то сломалось. Все уезжают в одно время, поэтому и работа собирается в одно время.\n\nХотите приехать раньше? Напишите заранее. Если ночью номер пустовал, отель обычно может помочь. У нас часы такие же: заезд с 14:00, выезд до 12:00.\n\n## Зачем в номере до сих пор телефон?\n\nМобильный есть у каждого, но у аппарата в номере свои плюсы: он не разряжается, номер искать не нужно, а на ресепшен сразу видно, из какой комнаты звонят. В три часа ночи это важно.\n\nЕсли вас путают сокращения при бронировании, загляните в наш [словарь отеля](/ru/blog/slovar-otelya/)."
+          },
+          "en": {
+            "title": "Why hotels do it this way: five small answers",
+            "description": "Why the sheets are white, where the 13th floor goes, who invented the key card and why your room is not ready before 14:00.",
+            "body": "Some things in hotels are so normal that nobody asks why. Behind each one there is money, fear or a very practical calculation.\n\n## Why are the sheets white?\n\nBecause white hides nothing. Hotels used to do the opposite and spread floral covers so that stains would not show. In 1999 Westin introduced its all-white Heavenly Bed, and most US chains followed. The company [later said](https://abcnews.com/Travel/story?id=7590208&page=1) its cleanliness scores went up too: guests see a clean bed and assume the whole hotel is clean.\n\nThere is a laundry reason as well. White linen can all be washed together in hot water, and there is no colour to fade.\n\n## Where does the 13th floor go?\n\nIn some buildings the lift jumps from 12 to 14. The floor is there, it just has another name, for the sake of guests who fear the number.\n\nYou will often read that 85 percent of buildings skip 13. The figure is credited to the lift maker Otis, but the company [could not confirm it](https://www.history.com/articles/13th-floor-skipped-superstition). A 2024 study of high-rise condos in New York found that only 13.5 percent had a floor labelled 13.\n\n## Who invented the key card?\n\nA Norwegian engineer called Tor Sørnes. In the 1970s he built a lock that opened with a card you could recode. The first cards had no magnetic strip, [they had holes](https://en.wikipedia.org/wiki/Tor_S%C3%B8rnes). The idea is simple: the guest leaves, the code changes, and a lost key opens nothing.\n\n> Do not keep the card in the same pocket as your phone. Magnetic cards sometimes stop working after that. Reception can fix it in a minute.\n\n## Check-out is at 12:00, so why is check-in at 14:00?\n\nThe two hours in between are for cleaning. Linen is changed, the bathroom is washed and anything broken gets fixed. Everyone leaves at the same time, so all the work lands at the same time.\n\nIf you want to arrive early, write in advance. When a room stood empty overnight, a hotel can usually help. Our hours are the same: check-in from 14:00, check-out by 12:00.\n\n## Why is there still a phone in the room?\n\nEveryone has a mobile, but the room phone has its strengths. The battery never dies, you do not have to look up a number, and reception sees which room is calling. At three in the morning that matters.\n\nIf booking abbreviations confuse you, see our [hotel glossary](/en/blog/hotel-glossary/)."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "vip-premium-standart-ferqi",
+          "ru": "chem-otlichayutsya-vip-premium-standart",
+          "en": "vip-premium-or-standard"
+        },
+        "title": "VIP, Premium və Standart: hansını seçmək",
+        "description": "Üç kateqoriyanın real fərqi: qaraj hansında var, vanna otağı hansında, oturmağa yer necədir. Cədvəl və qısa məsləhət.",
+        "body": "VIP ilə Premium-un fərqi nədir? Qısa cavab belədir: ikisində də özəl qaraj və güzgülü yataq otağı var, VIP-də üstəlik vanna otağı və yemək masası olur. Standart isə kottec yox, hotel otağıdır.\n\n## Bir baxışda\n\n| | VIP kottec | Premium kottec | Standart otaq |\n|---|---|---|---|\n| Özəl qaraj | Var | Var | Zəng edəndə soruşun |\n| Ayrıca kottec | Bəli | Bəli | Xeyr, hotel otağı |\n| Güzgülü divar | Yataq otağında | Yataq otağında | Var |\n| Vanna otağı | Var | Rezervasiyada soruşun | Rezervasiyada soruşun |\n| Oturmaq üçün yer | Divan, kreslolar, 4 nəfərlik yemək masası | Divan və masa | Pəncərə önündə iki divan və masa |\n| TV və kondisioner | Var | Var | Var |\n\n## Nə vaxt VIP\n\nAxşamın çoxunu kottecdə keçirəcəksinizsə. Şam yeməyi üçün masa var, yemək soyumadan süfrəyə qoyulur, sonra qonaq otağına keçirsiniz. Vanna otağı da bu kateqoriyadadır. Ad günü, ildönümü və ya uzun həftədən sonra bir gecə üçün ən uyğunu budur. [VIP kottecin fotolarına baxın](/vip-kottec/).\n\n## Nə vaxt Premium\n\nSizə əsas olan ayrıca kottec və qarajdırsa, vanna isə vacib deyilsə. Maşın öz qarajınızda, siz öz kottecinizdə. İçəridə güzgülü yataq otağı, qonaq otağı, qarderob və TV var. [Premium kottec](/premium-kottec/) iki nəfərin rahat gecəsi üçün kifayətdir.\n\n## Nə vaxt Standart\n\nBir gecə yatıb səhər yola çıxacaqsınızsa. Otaqda ikinəfərlik çarpayı, iş masası, pəncərə önündə iki divan, bütöv boy güzgüsü və telefon var. Bakıdan Quba və Xaçmaz tərəfə gedənlər, ya da şəhərdə işi olub mərkəzdə qalmaq istəməyənlər üçün rahat seçimdir. [Standart otağa baxın](/standart-otaq/).\n\n## Hamısında eyni olan\n\nGiriş 14:00-dan, çıxış 12:00-dəkdir. Ərazidə dayanacaq var. Otaq servisi gecə-gündüz işləyir: yeməyi [saytdakı menyudan](/#menyu) seçirsiniz, kod TV-nin yanındakı kartda yazılıb. Ev heyvanı ilə qəbul etmirik, bunu əvvəlcədən deyirik ki, yolda qalmayasınız.\n\nQiyməti niyə burada yazmırıq? Çünki tarixə görə dəyişir, köhnə rəqəm isə sizi çaşdırar. Tarixi yazın, həmin gün üçün dəqiq məbləği deyək.",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/hotel-otagi-zeif-isiqda.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Zəif işıqlı hotel otağı: çarpayı, torşer və güzgülü dolab",
+          "tr": {
+            "ru": {
+              "alt": "Номер отеля в приглушённом свете: кровать, лампа и зеркальный шкаф"
+            },
+            "en": {
+              "alt": "Dimly lit hotel room with a bed, a lamp and a mirrored cabinet"
+            }
+          }
+        },
+        "tr": {
+          "ru": {
+            "title": "VIP, Премиум и Стандарт: что выбрать",
+            "description": "Чем отличаются три категории: где есть свой гараж, где ванная комната и сколько места, чтобы посидеть. Таблица и короткий совет.",
+            "body": "Чем VIP отличается от Премиума? Коротко: гараж и спальня с зеркалами есть в обоих, а в VIP добавляются ванная комната и обеденный стол. Стандарт устроен иначе, это не коттедж, а номер в отеле.\n\n## Сравнение\n\n| | VIP-коттедж | Премиум-коттедж | Стандартный номер |\n|---|---|---|---|\n| Свой гараж | Есть | Есть | Спросите при бронировании |\n| Отдельный коттедж | Да | Да | Нет, номер в отеле |\n| Зеркальная стена | В спальне | В спальне | Есть |\n| Ванная комната | Есть | Спросите при бронировании | Спросите при бронировании |\n| Где посидеть | Диван, кресла, обеденный стол на 4 человек | Диван и стол | Два дивана и стол у окна |\n| Телевизор и кондиционер | Есть | Есть | Есть |\n\n## Когда брать VIP\n\nКогда собираетесь провести в коттедже почти весь вечер. Есть стол для ужина, а после можно перейти в гостиную. Ванная комната тоже в этой категории. Для дня рождения, годовщины или ночи после тяжёлой недели это самый подходящий вариант. [Фотографии VIP-коттеджа](/ru/vip-kottedzh/).\n\n## Когда брать Премиум\n\nКогда важны отдельный коттедж и гараж, а ванная не обязательна. Машина в вашем гараже, вы в своём коттедже. Внутри спальня с зеркалами, гостиная, шкаф и телевизор. Для спокойной ночи вдвоём [премиум-коттеджа](/ru/premium-kottedzh/) достаточно.\n\n## Когда брать Стандарт\n\nКогда нужно переночевать и утром ехать дальше. В номере двуспальная кровать, рабочий стол, два дивана у окна, зеркало в полный рост и телефон. Удобно тем, кто едет в сторону Губы и Хачмаза или работает в городе, но не хочет жить в центре. [Посмотреть номер](/ru/standartnyy-nomer/).\n\n## Что одинаково везде\n\nЗаезд с 14:00, выезд до 12:00. На территории есть парковка. Еду в номер приносят круглосуточно: выбираете блюда [в меню на сайте](/ru/#menyu), код для заказа указан на карточке рядом с телевизором. С животными не принимаем, говорим об этом заранее, чтобы вы не остались в дороге без ночлега.\n\nПочему здесь нет цен? Они зависят от даты, а старая цифра только собьёт вас с толку. Напишите дату, и мы назовём точную сумму."
+          },
+          "en": {
+            "title": "VIP, Premium or Standard: which one to pick",
+            "description": "The real difference between our three categories: which has a garage, which has a bathroom with a tub, and how much space there is to sit.",
+            "body": "What is the difference between VIP and Premium? The short answer: both have a private garage and a mirrored bedroom, and VIP adds a bathroom with a tub and a dining table. Standard is different, it is a hotel room and not a cottage.\n\n## Side by side\n\n| | VIP cottage | Premium cottage | Standard room |\n|---|---|---|---|\n| Private garage | Yes | Yes | Ask when booking |\n| Separate cottage | Yes | Yes | No, a hotel room |\n| Mirrored wall | In the bedroom | In the bedroom | Yes |\n| Bathroom with a tub | Yes | Ask when booking | Ask when booking |\n| Where you sit | Sofa, armchairs, dining table for 4 | Sofa and table | Two sofas and a table by the window |\n| TV and air conditioning | Yes | Yes | Yes |\n\n## Pick VIP\n\nWhen you plan to spend most of the evening inside. There is a table for dinner and a living room for afterwards. The tub is in this category too. It suits a birthday, an anniversary or one good night after a long week. [See the VIP cottage](/en/vip-cottage/).\n\n## Pick Premium\n\nWhen a separate cottage and a garage matter and a tub does not. Your car is in your own garage and you are in your own cottage. Inside you get a mirrored bedroom, a living room, a wardrobe and a TV. For a quiet night for two, the [Premium cottage](/en/premium-cottage/) is enough.\n\n## Pick Standard\n\nWhen you need a night's sleep and leave in the morning. The room has a double bed, a desk, two sofas by the window, a full-length mirror and a phone. It works well if you are driving on to Guba or Khachmaz, or have business in the city but do not want to stay in the centre. [See the room](/en/standard-room/).\n\n## The same in all three\n\nCheck-in is from 14:00 and check-out by 12:00. There is parking on site. Room service runs around the clock: choose from [the menu on this site](/en/#menyu) and use the code on the card next to the TV. We do not accept pets, and we say so early so nobody is left without a room.\n\nWhy no prices here? They change with the date, and an old number would only mislead you. Send us your date and we will give you the exact amount."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "hotel-sozluyu",
+          "ru": "slovar-otelya",
+          "en": "hotel-glossary"
+        },
+        "title": "Hotel sözlüyü: BB, HB, twin və başqa sözlər",
+        "description": "Rezervasiya edəndə qarşınıza çıxan qısaltmalar sadə dildə: qidalanma növləri, çarpayı tipləri, depozit, no-show və gec çıxış.",
+        "body": "Rezervasiya səhifəsində \"DBL, BB, non-refundable\" yazılıb və siz razılaşırsınız, çünki otaq gözəldir. Sonra məlum olur ki, şam yeməyi daxil deyilmiş, pul da geri qayıtmır. Bu sözlük belə hallar üçündür.\n\n## Yemək: iki hərf, böyük fərq\n\n| Qısaltma | Açılışı | Nə daxildir |\n|---|---|---|\n| RO | Room only | Yalnız otaq |\n| BB | Bed and breakfast | Səhər yeməyi |\n| HB | Half board | Səhər yeməyi və şam |\n| FB | Full board | Üç öğün |\n| AI | All inclusive | Yemək və içkilərin çoxu |\n\nHB və FB-də içki çox vaxt ayrıca hesablanır. Bunu soruşmaq bir dəqiqə çəkir, soruşmamaq isə hesabda görünür.\n\n## Çarpayı: double, yoxsa twin?\n\n- **SGL (single)**: bir nəfər üçün.\n- **DBL (double)**: iki nəfər, bir böyük çarpayı.\n- **TWIN**: iki nəfər, iki ayrı çarpayı.\n- **TRPL (triple)**: üç nəfər. Üçüncü yer bəzən açılan kreslo olur.\n- **Extra bed**: əlavə çarpayı, adətən pulludur.\n\nDostunuzla gəlirsinizsə, \"double\" yazmazdan əvvəl bir də düşünün.\n\n## Bir-birinə oxşayan otaqlar\n\n**Connecting rooms** arasında içəridən qapı olan iki otaqdır, uşaqlı ailələr üçün rahatdır. **Adjoining rooms** isə sadəcə yanaşı otaqlardır, qapı yoxdur. Sayt bunları bəzən qarışdırır, ona görə zəng edib dəqiqləşdirin.\n\n## Pul və vaxt\n\n**Depozit**: hotelin əvvəlcədən saxladığı məbləğ. Otaqda problem yoxdursa, qayıdır.\n\n**Non-refundable**: qiyməti ucuzdur, plan dəyişsə, pul qayıtmır.\n\n**No-show**: gəlmədiniz və xəbər də vermədiniz. Hotel adətən ən azı bir gecənin pulunu tutur. Gecikirsinizsə, bir mesaj yazın, otağınız başqasına verilməsin.\n\n**Early check-in** və **late check-out**: vaxtından tez giriş və gec çıxış. Otaq boşdursa mümkündür, pulsuz olub-olmadığını əvvəlcədən soruşun.\n\n**Overbooking**: hotel otaqdan çox rezervasiya götürüb. Belə olanda sizə başqa yer təklif etməlidirlər. Bunu yazılı istəyin.\n\n> Bir cümlə çox şeyi həll edir: \"Qiymətə nə daxildir və plan dəyişsə, nə olur?\" Cavabı mesajla alın.\n\n## Bizdə necədir?\n\nNeapol Hoteldə söz oyunu yoxdur. Giriş 14:00-dan, çıxış 12:00-dəkdir, yemək otağa 7/24 gətirilir və ayrıca sifariş olunur. Kateqoriyaların fərqini [ayrıca cədvəldə](/blog/vip-premium-standart-ferqi/) yazmışıq. Ev və ya kottec tutursunuzsa, [bu səkkiz sual](/blog/gunluk-kottec-secmek/) da lazım olacaq.",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/hotel-resepsiya-zengi.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Taxta piştaxtada hotelin mis zəngi və resepsiya lövhəsi",
+          "tr": {
+            "ru": {
+              "alt": "Латунный звонок и табличка ресепшен на деревянной стойке отеля"
+            },
+            "en": {
+              "alt": "Brass bell and reception sign on a wooden hotel desk"
+            }
+          }
+        },
+        "tr": {
+          "ru": {
+            "title": "Словарь отеля: BB, HB, twin и другие слова",
+            "description": "Сокращения при бронировании простым языком: типы питания и кроватей, депозит, no-show, ранний заезд и поздний выезд.",
+            "body": "На странице бронирования написано «DBL, BB, non-refundable», и вы соглашаетесь, потому что номер красивый. Потом выясняется, что ужин не входит, а деньги не возвращают. Этот словарь для таких случаев.\n\n## Питание: две буквы, большая разница\n\n| Сокращение | Расшифровка | Что входит |\n|---|---|---|\n| RO | Room only | Только номер |\n| BB | Bed and breakfast | Завтрак |\n| HB | Half board | Завтрак и ужин |\n| FB | Full board | Трёхразовое питание |\n| AI | All inclusive | Еда и большинство напитков |\n\nПри HB и FB напитки часто считают отдельно. Спросить об этом минута, а не спросить видно потом по счёту.\n\n## Кровать: double или twin?\n\n- **SGL (single)**: для одного.\n- **DBL (double)**: двое, одна большая кровать.\n- **TWIN**: двое, две отдельные кровати.\n- **TRPL (triple)**: трое. Третье место иногда оказывается раскладным креслом.\n- **Extra bed**: дополнительная кровать, обычно платная.\n\nЕсли едете с приятелем, подумайте ещё раз, прежде чем выбирать double.\n\n## Похожие названия номеров\n\n**Connecting rooms** это два номера с дверью между ними, удобно для семьи с детьми. **Adjoining rooms** просто соседние номера, двери нет. На сайтах их иногда путают, поэтому лучше позвонить и уточнить.\n\n## Деньги и время\n\n**Депозит**: сумма, которую отель удерживает заранее. Если с номером всё в порядке, её возвращают.\n\n**Non-refundable**: дешевле, но при отмене деньги не вернут.\n\n**No-show**: вы не приехали и не предупредили. Обычно отель удерживает стоимость хотя бы одной ночи. Опаздываете? Напишите сообщение, чтобы номер не отдали другим.\n\n**Early check-in** и **late check-out**: ранний заезд и поздний выезд. Возможны, если номер свободен. Платно это или нет, спросите заранее.\n\n**Overbooking**: отель принял броней больше, чем есть номеров. В этом случае вам должны предложить другое место. Попросите об этом письменно.\n\n> Одна фраза решает многое: «Что входит в цену и что будет, если планы изменятся?» Ответ получите сообщением.\n\n## А как у нас?\n\nВ Neapol Hotel без загадок. Заезд с 14:00, выезд до 12:00, еду приносят в номер круглосуточно, она заказывается отдельно. Чем отличаются категории, мы собрали [в таблице](/ru/blog/chem-otlichayutsya-vip-premium-standart/). А если снимаете дом или коттедж, пригодятся [эти восемь вопросов](/ru/blog/kak-snyat-kottedzh-posutochno/)."
+          },
+          "en": {
+            "title": "Hotel glossary: BB, HB, twin and other words",
+            "description": "Booking abbreviations in plain language: meal plans, bed types, deposit, no-show, early check-in and late check-out.",
+            "body": "The booking page says \"DBL, BB, non-refundable\" and you agree, because the room looks nice. Later you learn that dinner is not included and the money is not coming back. This glossary is for moments like that.\n\n## Meals: two letters, big difference\n\n| Short form | Stands for | What you get |\n|---|---|---|\n| RO | Room only | Just the room |\n| BB | Bed and breakfast | Breakfast |\n| HB | Half board | Breakfast and dinner |\n| FB | Full board | Three meals |\n| AI | All inclusive | Meals and most drinks |\n\nWith HB and FB, drinks are often charged separately. Asking takes a minute. Not asking shows up on the bill.\n\n## Beds: double or twin?\n\n- **SGL (single)**: for one person.\n- **DBL (double)**: two people, one large bed.\n- **TWIN**: two people, two separate beds.\n- **TRPL (triple)**: three people. The third bed is sometimes a fold-out chair.\n- **Extra bed**: an additional bed, usually for a fee.\n\nIf you are travelling with a friend, think twice before you pick \"double\".\n\n## Rooms that sound the same\n\n**Connecting rooms** have a door between them, which suits families with children. **Adjoining rooms** are simply next to each other, with no door. Websites mix these up, so call and check.\n\n## Money and time\n\n**Deposit**: an amount the hotel holds in advance. If the room is fine, you get it back.\n\n**Non-refundable**: cheaper, but if you cancel, the money stays with the hotel.\n\n**No-show**: you did not come and did not tell anyone. The hotel usually charges at least one night. Running late? Send a message so your room is not given away.\n\n**Early check-in** and **late check-out**: arriving before or leaving after the usual time. Possible if the room is free. Ask in advance whether it costs extra.\n\n**Overbooking**: the hotel took more bookings than it has rooms. In that case it should offer you another place. Ask for that in writing.\n\n> One sentence solves a lot: \"What is included in the price, and what happens if my plans change?\" Get the answer as a message.\n\n## How it works here\n\nThere are no riddles at Neapol Hotel. Check-in is from 14:00 and check-out by 12:00. Food comes to your room around the clock and is ordered separately. We put the difference between our categories [in a table](/en/blog/vip-premium-or-standard/). And if you are renting a house or cottage, you will need [these eight questions](/en/blog/renting-a-cottage-near-baku/)."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "surpriz-gece-ucun-hazirliq",
+          "ru": "syurpriz-na-dvoih",
+          "en": "planning-a-surprise-night"
+        },
+        "title": "İki nəfərlik sürpriz gecə: hazırlıq siyahısı",
+        "description": "Ad günü və ya ildönümü üçün kottecdə sürpriz: üç gün əvvəldən başlayan siyahı, saat planı və çox adamın unutduğu şeylər.",
+        "body": "Sürprizi pozan adətən büdcə olmur, xırda şey olur. Tort soyuducuda qalıb, açar gec verilib, ya da telefonun ekranında \"rezervasiyanız təsdiqləndi\" mesajı görünüb. Aşağıdakı siyahını izləsəniz, bunların heç biri olmayacaq.\n\n## Üç gün əvvəl\n\n- Kotteci sifariş edin və mesajları telefonda gizli saxlayın.\n- Bəzək üçün nə etmək olar, bunu hoteldən soruşun: şar, şam, ləçək. Hər yerin öz qaydası var, son dəqiqədə \"olmaz\" eşitməkdənsə, indi soruşmaq yaxşıdır.\n- Tort sifariş edin. Adı yazdırırsınızsa, hərfləri mesajla göndərin, telefonda deməyin.\n- Uydurma səbəb tapın. \"Dostlar şam yeməyinə çağırıb\" həmişə işləyir.\n\n## Bir gün əvvəl\n\n- Çantanı yığın: pal-paltar, şarj cihazı, kiçik kalonka, kibrit, qayçı və yapışqan lent.\n- Mahnı siyahısını telefona yükləyin. İnternetə ümid etməyin.\n- Hədiyyəni maşına qoyun, evdə tapılmasın.\n\n## Həmin gün\n\nBizdə giriş 14:00-dandır. Plan belə ola bilər:\n\n| Saat | Nə edirsiniz |\n|---|---|\n| 14:00 | Kotteci götürürsünüz, əşyaları yerləşdirirsiniz |\n| 15:00 | Bəzək və musiqi |\n| 17:00 | Qayıdıb onu götürürsünüz |\n| 19:00 | Birlikdə kottecdəsiniz |\n| 19:30 | Şam yeməyi |\n\nÖzəl qaraj burada çox kömək edir: maşın bayırda görünmür, kim gəldiyi də bilinmir. Qaraj həm [Premium](/premium-kottec/), həm də [VIP kotteclərdə](/vip-kottec/) var.\n\n## Yemək\n\nÖzünüz bişirmək istəmirsinizsə, otaq servisi gecə-gündüz işləyir. Menyunu əvvəlcədən [saytda](/#menyu) açın, nə istədiyinizi seçin, yerində vaxt itirməyin. Sifariş üçün kod kottecdə, TV-nin yanındakı kartdadır. VIP kottecdə dörd nəfərlik yemək masası var, süfrəni orada qurmaq rahatdır.\n\n## Şam məsələsi\n\nƏsl şam gözəl görünür, amma pərdə, saç və ləçək yanında təhlükəlidir. Batareya ilə işləyən şamlar bir metrdən fərqlənmir və yatmazdan əvvəl söndürməyi unutsanız, heç nə olmur.\n\n## Unudulan üç şey\n\n1. Bıçaq və iki boşqab. Tort əldə yeyilmir.\n2. Vazasız gül. Səhərə solur.\n3. Səhər planı. Çıxış 12:00-dəkdir, ona görə səhər yeməyini 10:00-a yaxın sifariş edin.\n\n## Təklif üçündürsə\n\nÜzüyü çantada yox, cibinizdə saxlayın. Foto çəkmək üçün telefonu əvvəlcədən rəfə qoyub videoya basın, sonra kadr kəsərsiniz. Və yeməkdən əvvəl deyin. Əks halda yeməyin dadını nə siz bilirsiniz, nə də o.",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/sam-isiginda-sufre.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Şam işığında bəzədilmiş süfrə və qədəhlər",
+          "tr": {
+            "ru": {
+              "alt": "Стол с бокалами при свете свечей"
+            },
+            "en": {
+              "alt": "Table with wine glasses lit by candles"
+            }
+          }
+        },
+        "tr": {
+          "ru": {
+            "title": "Вечер-сюрприз на двоих: список подготовки",
+            "description": "День рождения или годовщина в коттедже: что сделать за три дня, план по часам и мелочи, о которых чаще всего забывают.",
+            "body": "Сюрприз обычно портит не бюджет, а мелочь. Торт остался в холодильнике, ключи отдали позже, на экране телефона всплыло «ваша бронь подтверждена». С этим списком такого не случится.\n\n## За три дня\n\n- Забронируйте коттедж и спрячьте переписку.\n- Спросите у отеля, как можно украсить комнату: шары, свечи, лепестки. У каждого места свои правила, лучше узнать их сейчас.\n- Закажите торт. Если на нём будет имя, отправьте его сообщением, не диктуйте по телефону.\n- Придумайте повод. «Друзья зовут на ужин» работает всегда.\n\n## За день\n\n- Соберите сумку: одежда, зарядка, маленькая колонка, спички, ножницы, скотч.\n- Скачайте музыку на телефон, на интернет не рассчитывайте.\n- Подарок сразу положите в машину, чтобы его не нашли дома.\n\n## В этот день\n\nУ нас заезд с 14:00. План может быть таким:\n\n| Время | Что делаете |\n|---|---|\n| 14:00 | Заселяетесь и раскладываете вещи |\n| 15:00 | Украшения и музыка |\n| 17:00 | Едете за вторым человеком |\n| 19:00 | Вы вдвоём в коттедже |\n| 19:30 | Ужин |\n\nЗдесь очень помогает собственный гараж: машину снаружи не видно. Он есть и в [премиум-](/ru/premium-kottedzh/), и в [VIP-коттеджах](/ru/vip-kottedzh/).\n\n## Ужин\n\nЕсли готовить не хочется, еду в номер приносят круглосуточно. Откройте [меню на сайте](/ru/#menyu) заранее и выберите блюда, чтобы не тратить на это вечер. Код для заказа лежит в коттедже, на карточке рядом с телевизором. В VIP-коттедже есть обеденный стол на четверых, накрывать удобно на нём.\n\n## Про свечи\n\nНастоящие свечи красивые, но рядом со шторами, волосами и лепестками они опасны. Свечи на батарейках уже с метра не отличить, и ничего страшного, если вы забудете их погасить.\n\n## Три вещи, которые забывают\n\n1. Нож и две тарелки. Торт руками не едят.\n2. Вазу. Без воды цветы завянут к утру.\n3. План на утро. Выезд до 12:00, поэтому завтрак закажите ближе к 10:00.\n\n## Если это предложение\n\nКольцо держите в кармане, а не в сумке. Телефон заранее поставьте на полку и включите видео, кадры вырежете потом. И скажите всё до ужина. Иначе вкуса еды не заметит никто из вас."
+          },
+          "en": {
+            "title": "A surprise night for two: a checklist",
+            "description": "A birthday or anniversary in a cottage: what to do three days ahead, a plan by the hour and the small things people forget.",
+            "body": "A surprise is rarely ruined by the budget. It is ruined by something small. The cake is still in the fridge at home, the keys came late, or \"your booking is confirmed\" lit up on the phone screen. Follow this list and none of that will happen.\n\n## Three days before\n\n- Book the cottage and hide the chat.\n- Ask the hotel what decorations are allowed: balloons, candles, petals. Every place has its own rules, and it is better to hear them now.\n- Order the cake. If there is a name on it, send the spelling in a message.\n- Invent a reason. \"Friends invited us for dinner\" always works.\n\n## The day before\n\n- Pack a bag: clothes, a charger, a small speaker, matches, scissors and tape.\n- Download the playlist. Do not count on the internet.\n- Put the gift in the car so nobody finds it at home.\n\n## On the day\n\nOur check-in is from 14:00. The plan could look like this:\n\n| Time | What you do |\n|---|---|\n| 14:00 | Check in and unpack |\n| 15:00 | Decorations and music |\n| 17:00 | Go and pick them up |\n| 19:00 | You are both at the cottage |\n| 19:30 | Dinner |\n\nA private garage helps a lot here, because the car cannot be seen from outside. Both [Premium](/en/premium-cottage/) and [VIP cottages](/en/vip-cottage/) have one.\n\n## Dinner\n\nIf you do not feel like cooking, room service runs around the clock. Open [the menu](/en/#menyu) in advance and choose, so you do not spend the evening on it. The order code is in the cottage, on the card next to the TV. The VIP cottage has a dining table for four, which is the easiest place to set things up.\n\n## About candles\n\nReal candles look lovely, but they are dangerous near curtains, hair and petals. From a metre away you cannot tell battery candles apart, and nothing happens if you fall asleep with them on.\n\n## Three things people forget\n\n1. A knife and two plates. You cannot eat a cake with your hands.\n2. A vase. Without water the flowers are gone by morning.\n3. The morning. Check-out is by 12:00, so order breakfast for around 10:00.\n\n## If you are proposing\n\nKeep the ring in your pocket and not in the bag. Put your phone on a shelf and start recording early, you can cut the frames later. And ask before dinner. Otherwise neither of you will taste the food."
+          }
+        }
+      },
+      {
+        "slugs": {
+          "az": "neapol-hotele-nece-gelmek",
+          "ru": "kak-dobratsya",
+          "en": "how-to-get-here"
+        },
+        "title": "Neapol Hotelə necə gəlmək olar",
+        "description": "Bakıdan, Sumqayıtdan və hava limanından yol: məsafələr, qatar variantı, taksi üçün ünvan və gecə gələnlər üçün qeydlər.",
+        "body": "Hotel Bakı-Sumqayıt şossesinin 14-cü kilometrindədir. Ən asan yol naviqatora \"Neapol Hotel\" yazmaqdır. Naviqator tapmasa, koordinat işləyir: 40.4768, 49.7343. [Google Xəritədə açın](https://www.google.com/maps/search/?api=1&query=Neapol%20Hotel%2040.4768%2C49.7343).\n\n## Məsafələr\n\n| Haradan | Məsafə |\n|---|---|\n| Xırdalan | 8 km |\n| Bakı | 14 km |\n| Heydər Əliyev Mərkəzi | 21 km |\n| Hava limanı | 40 km |\n\n## Bakıdan maşınla\n\nSumqayıt istiqamətində şosseyə çıxın və 14-cü kilometri gözləyin. İş günlərinin axşamı şəhərdən çıxış sıx olur, vaxtınız varsa, bir az tez, ya da axşam yeməyindən sonra çıxın.\n\nGirişi necə tanımaq olar? Sarı daş divarın üstündə iri hərflərlə \"NEAPOL HOTEL\" yazılıb. Axşam yazı işıqlanır.\n\n## Sumqayıtdan\n\nYol qısadır, eyni şosse ilə Bakı istiqamətinə gəlirsiniz.\n\n## Hava limanından\n\n40 kilometrdir. Taksi tətbiqində gedəcəyiniz yeri \"Neapol Hotel\" kimi axtarın, tapılmasa nöqtəni xəritədə özünüz qoyun və sürücüyə \"Sumqayıt şossesi, 14-cü kilometr\" deyin. Gecə reysi ilə gəlirsinizsə, uçuş saatını bizə əvvəlcədən yazın.\n\n## Maşınsız: qatar və taksi\n\nBakı ilə Xırdalan arasında elektrik qatarı işləyir, yol təxminən 26 dəqiqə çəkir. Xırdalandan hotelə 8 kilometr qalır, onu taksi ilə gəlmək olar. Qatarın saatları tez-tez dəyişir, ona görə burada yazmırıq: cədvəli [ADY-nin saytında](https://ticket.ady.az/) yoxlayın.\n\n## Maşını hara qoymalı\n\nƏrazidə bütün qonaqlar üçün dayanacaq var. [Premium](/premium-kottec/) və [VIP kottec](/vip-kottec/) götürənlərin maşını öz qarajında qalır: qapını bağlayırsınız, vəssalam.\n\n## Gəlməzdən əvvəl\n\n- Giriş 14:00-dandır. Tez gəlirsinizsə, zəng edib kottecin hazır olub-olmadığını soruşun.\n- Rezervasiya mesajındakı kateqoriyanı və tarixi telefonda əlinizin altında saxlayın.\n- Yolu tapmasanız, zəng edin: [+994 50 212 96 99](tel:+994502129699).",
+        "date": "2026-12-25",
+        "updated": "",
+        "on": true,
+        "image": {
+          "src": "assets/img/blog/gun-batanda-sose.jpg",
+          "w": 1200,
+          "h": 630,
+          "alt": "Gün batandan sonra şossedə işıqları yanan maşınlar",
+          "tr": {
+            "ru": {
+              "alt": "Машины с включёнными фарами на шоссе после заката"
+            },
+            "en": {
+              "alt": "Cars with headlights on a highway after sunset"
+            }
+          }
+        },
+        "tr": {
+          "ru": {
+            "title": "Как добраться до Neapol Hotel",
+            "description": "Дорога из Баку, Сумгаита и аэропорта: расстояния, вариант с электричкой, адрес для такси и заметки для тех, кто едет ночью.",
+            "body": "Отель стоит на 14-м километре шоссе Баку-Сумгаит. Проще всего набрать в навигаторе «Neapol Hotel». Если не находит, введите координаты: 40.4768, 49.7343. [Открыть в Google Картах](https://www.google.com/maps/search/?api=1&query=Neapol%20Hotel%2040.4768%2C49.7343).\n\n## Расстояния\n\n| Откуда | Сколько |\n|---|---|\n| Хырдалан | 8 км |\n| Баку | 14 км |\n| Центр Гейдара Алиева | 21 км |\n| Аэропорт | 40 км |\n\n## На машине из Баку\n\nВыезжайте на шоссе в сторону Сумгаита и следите за километрами, нужен 14-й. По будням вечером выезд из города загружен. Если есть возможность, выезжайте пораньше или уже после ужина.\n\nКак узнать въезд? По стене из жёлтого камня с большими буквами «NEAPOL HOTEL». Вечером надпись подсвечена.\n\n## Из Сумгаита\n\nЕхать недолго, по тому же шоссе в сторону Баку.\n\n## Из аэропорта\n\n40 километров. В приложении такси ищите «Neapol Hotel». Если не находит, поставьте точку на карте сами и скажите водителю: «Сумгаитское шоссе, 14-й километр». Если прилетаете ночью, напишите нам время рейса заранее.\n\n## Без машины: электричка и такси\n\nМежду Баку и Хырдаланом ходит электричка, дорога занимает около 26 минут. От Хырдалана до отеля остаётся 8 километров, их проще проехать на такси. Расписание часто меняется, поэтому смотрите его [на сайте железной дороги](https://ticket.ady.az/).\n\n## Где оставить машину\n\nНа территории есть парковка для всех гостей. У тех, кто снимает [премиум-](/ru/premium-kottedzh/) или [VIP-коттедж](/ru/vip-kottedzh/), машина стоит в собственном гараже.\n\n## Перед выездом\n\n- Заезд с 14:00. Если приедете раньше, позвоните и узнайте, готов ли коттедж.\n- Держите под рукой сообщение с датой и категорией.\n- Заблудились? Звоните: [+994 50 212 96 99](tel:+994502129699)."
+          },
+          "en": {
+            "title": "How to get to Neapol Hotel",
+            "description": "Directions from Baku, Sumgait and the airport: distances, the train option, what to tell a taxi driver and notes for late arrivals.",
+            "body": "The hotel is at km 14 of the Baku-Sumgait highway. The easiest way is to type \"Neapol Hotel\" into your navigation app. If it finds nothing, use the coordinates: 40.4768, 49.7343. [Open in Google Maps](https://www.google.com/maps/search/?api=1&query=Neapol%20Hotel%2040.4768%2C49.7343).\n\n## Distances\n\n| From | Distance |\n|---|---|\n| Khirdalan | 8 km |\n| Baku | 14 km |\n| Heydar Aliyev Center | 21 km |\n| Airport | 40 km |\n\n## By car from Baku\n\nTake the highway towards Sumgait and watch for kilometre 14. Traffic out of the city is heavy on weekday evenings, so leave a little early or after dinner if you can.\n\nHow will you know the entrance? Look for a yellow stone wall with NEAPOL HOTEL in large letters. The sign is lit in the evening.\n\n## From Sumgait\n\nIt is a short drive on the same highway, towards Baku.\n\n## From the airport\n\nIt is 40 km. Search for \"Neapol Hotel\" in your taxi app. If it does not come up, drop the pin yourself and tell the driver \"Sumqayıt şossesi, 14-cü kilometr\", which means km 14 of the Sumgait highway. If you land at night, send us your flight time in advance.\n\n## Without a car: train and taxi\n\nA commuter train runs between Baku and Khirdalan and takes about 26 minutes. From Khirdalan it is another 8 km, easiest by taxi. The timetable changes often, so check it on [the railway's website](https://ticket.ady.az/).\n\n## Where to leave the car\n\nThere is on-site parking for all guests. If you book a [Premium](/en/premium-cottage/) or [VIP cottage](/en/vip-cottage/), your car stays in your own garage.\n\n## Before you set off\n\n- Check-in is from 14:00. If you will be early, call and ask whether the cottage is ready.\n- Keep the message with your date and category at hand.\n- Lost? Call us: [+994 50 212 96 99](tel:+994502129699)."
+          }
+        }
+      }
+    ]
   }
 }

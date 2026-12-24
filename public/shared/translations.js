@@ -569,4 +569,152 @@ export const WORDS = {
     ru: "Общий вид стандартного номера с телевизором и кондиционером",
     en: "Overview of the standard room with a TV and air conditioning",
   },
+  "Güzgülü divar, TV, divan, iş masası, qarderob": {
+    ru: "Зеркальная стена, ТВ, диван, рабочий стол, шкаф",
+    en: "Mirrored wall, TV, sofa, desk, wardrobe",
+  },
+  "Hamısında": {
+    ru: "Во всех",
+    en: "In all",
+  },
+  "Premium və VIP kotteclərdə, standart otaqlarda": {
+    ru: "В премиум- и VIP-коттеджах и стандартных номерах",
+    en: "In Premium and VIP cottages and standard rooms",
+  },
+  "Premium kottec: ikinəfərlik çarpayı, hər iki tərəfdə güzgülü divar": {
+    ru: "Премиум-коттедж: двуспальная кровать и зеркальные стены с двух сторон",
+    en: "Premium cottage: double bed with mirrored walls on both sides",
+  },
+  "Çarpayının yanında güzgülü divar və divar lampası": {
+    ru: "Зеркальная стена у кровати и настенный светильник",
+    en: "Mirrored wall beside the bed and a wall lamp",
+  },
+  "Qonaq otağı: divan, masa və tünd reyka divar": {
+    ru: "Гостиная: диван, стол и тёмная реечная стена",
+    en: "Living room: sofa, table and a dark slatted wall",
+  },
+  "Qonaq otağında divan, kreslo və divar rəsmləri": {
+    ru: "Диван, кресло и картины на стенах гостиной",
+    en: "Sofa, armchair and wall paintings in the living room",
+  },
+  "Qapıdan yataq otağına baxış": {
+    ru: "Вид на спальню из дверного проёма",
+    en: "View into the bedroom from the doorway",
+  },
+  "Premium kottecin yataq otağı, tavanda gizli işıqlandırma": {
+    ru: "Спальня премиум-коттеджа со скрытой подсветкой потолка",
+    en: "Premium cottage bedroom with hidden ceiling lighting",
+  },
+  "Qonaq otağı və yataq otağına aparan dəhliz": {
+    ru: "Гостиная и коридор в спальню",
+    en: "Living room and the hallway to the bedroom",
+  },
+  "Qonaq otağında televizor, divan və masa": {
+    ru: "Телевизор, диван и стол в гостиной",
+    en: "TV, sofa and table in the living room",
+  },
+  "Qonaq otağının ümumi görünüşü, televizor və qarderob": {
+    ru: "Общий вид гостиной с телевизором и шкафом",
+    en: "Overview of the living room with a TV and wardrobe",
+  },
+  "Qonaq otağı: divan, kreslo, qara pərdə və kondisioner": {
+    ru: "Гостиная: диван, кресло, чёрные шторы и кондиционер",
+    en: "Living room: sofa, armchair, black curtains and air conditioning",
+  },
+  "VIP kottec: mavi başlıqlı çarpayı, güzgülü divar və mavi işıqlandırma": {
+    ru: "VIP-коттедж: кровать с синим изголовьем, зеркальная стена и синяя подсветка",
+    en: "VIP cottage: bed with a blue headboard, mirrored wall and blue lighting",
+  },
+  "Çarpayının yanında güzgülü divar": {
+    ru: "Зеркальная стена рядом с кроватью",
+    en: "Mirrored wall next to the bed",
+  },
+  "Köpüklü vanna, qızılgül ləçəkləri, şamlar və dəsmallar": {
+    ru: "Ванна с пеной, лепестки роз, свечи и полотенца",
+    en: "Bubble bath with rose petals, candles and towels",
+  },
+  "VIP kottecin qonaq otağı: divan, kreslolar, masa və televizor": {
+    ru: "Гостиная VIP-коттеджа: диван, кресла, стол и телевизор",
+    en: "VIP cottage living room: sofa, armchairs, table and TV",
+  },
+  "Dörd nəfərlik yemək masası": {
+    ru: "Обеденный стол на четверых",
+    en: "Dining table for four",
+  },
+  "Mavi çarpayı və küncdən-küncə güzgülü divar": {
+    ru: "Синяя кровать и зеркальные стены в углу",
+    en: "Blue bed with mirrored walls in the corner",
+  },
+  "Qonaq otağında televizor və kreslo": {
+    ru: "Телевизор и кресло в гостиной",
+    en: "TV and armchair in the living room",
+  },
+  "VIP kottecin vanna otağı: şamlar və qızılgül ləçəkləri ilə vanna": {
+    ru: "Ванная VIP-коттеджа: ванна со свечами и лепестками роз",
+    en: "VIP cottage bathroom: bathtub with candles and rose petals",
+  },
+  "Mavi başlıqlı çarpayının öndən görünüşü": {
+    ru: "Кровать с синим изголовьем, вид спереди",
+    en: "Bed with a blue headboard, front view",
+  },
+  "Qonaq otağı, arxada yemək masası": {
+    ru: "Гостиная, в глубине обеденный стол",
+    en: "Living room with the dining table behind",
+  },
+  "Çarpayının qarşısında televizor": {
+    ru: "Телевизор напротив кровати",
+    en: "TV opposite the bed",
+  },
+  "Əl-üz yuyan, güzgü və diş fırçaları": {
+    ru: "Раковина, зеркало и зубные щётки",
+    en: "Washbasin, mirror and toothbrushes",
+  },
+  "Süfrəsi açılmış yemək masası": {
+    ru: "Накрытый обеденный стол",
+    en: "Dining table set for a meal",
+  },
+  "Yataq otağının tavanında mavi işıqlandırma": {
+    ru: "Синяя подсветка потолка в спальне",
+    en: "Blue ceiling lighting in the bedroom",
+  },
+  "Yataq otağına aparan dəhliz": {
+    ru: "Коридор, ведущий в спальню",
+    en: "Hallway leading to the bedroom",
+  },
+  "Yataq otağı ilə vanna otağı arasında tutqun şüşə": {
+    ru: "Матовое стекло между спальней и ванной",
+    en: "Frosted glass between the bedroom and the bathroom",
+  },
+  "Qonaq otağında böyük televizor": {
+    ru: "Большой телевизор в гостиной",
+    en: "Large TV in the living room",
+  },
+  "Çarpayının yanında dolabça və telefon": {
+    ru: "Прикроватная тумба с телефоном",
+    en: "Bedside table with a phone",
+  },
+  "Vanna otağının ümumi görünüşü": {
+    ru: "Общий вид ванной комнаты",
+    en: "Overview of the bathroom",
+  },
+  "Qonaq otağında yumşaq mebel və naxışlı divar": {
+    ru: "Мягкая мебель и стена с узором в гостиной",
+    en: "Sofas and a patterned wall in the living room",
+  },
+  "Vanna otağında təmiz dəsmallar və fen": {
+    ru: "Чистые полотенца и фен в ванной",
+    en: "Fresh towels and a hairdryer in the bathroom",
+  },
+  "Qonaq otağında divan, masa və kondisioner": {
+    ru: "Диван, стол и кондиционер в гостиной",
+    en: "Sofa, table and air conditioning in the living room",
+  },
+  "Qonaq otağının ümumi görünüşü": {
+    ru: "Общий вид гостиной",
+    en: "Overview of the living room",
+  },
+  "Naxışlı qapı və dəhliz": {
+    ru: "Дверь с узором и коридор",
+    en: "Decorated door and the hallway",
+  },
 };

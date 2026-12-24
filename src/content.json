@@ -67,26 +67,336 @@
         "text": "Özəl qaraj və güzgülü yataq otağı",
         "booking": "Premium kottec",
         "image": {
-          "src": "assets/img/premium.webp",
+          "src": "assets/img/premium/kart.webp",
           "alt": "",
-          "w": 1500,
-          "h": 1000
-        }
+          "w": 1080,
+          "h": 722
+        },
+        "gallery": [
+          {
+            "image": {
+              "src": "assets/img/premium/01.webp",
+              "small": "assets/img/premium/01-s.webp",
+              "alt": "Premium kottec: ikinəfərlik çarpayı, hər iki tərəfdə güzgülü divar",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/02.webp",
+              "small": "assets/img/premium/02-s.webp",
+              "alt": "Çarpayının yanında güzgülü divar və divar lampası",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/03.webp",
+              "small": "assets/img/premium/03-s.webp",
+              "alt": "Qonaq otağı: divan, masa və tünd reyka divar",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/04.webp",
+              "small": "assets/img/premium/04-s.webp",
+              "alt": "Qonaq otağında divan, kreslo və divar rəsmləri",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/05.webp",
+              "small": "assets/img/premium/05-s.webp",
+              "alt": "Qapıdan yataq otağına baxış",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/06.webp",
+              "small": "assets/img/premium/06-s.webp",
+              "alt": "Premium kottecin yataq otağı, tavanda gizli işıqlandırma",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/07.webp",
+              "small": "assets/img/premium/07-s.webp",
+              "alt": "Qonaq otağı və yataq otağına aparan dəhliz",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/08.webp",
+              "small": "assets/img/premium/08-s.webp",
+              "alt": "Qonaq otağında televizor, divan və masa",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/09.webp",
+              "small": "assets/img/premium/09-s.webp",
+              "alt": "Qonaq otağının ümumi görünüşü, televizor və qarderob",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/premium/10.webp",
+              "small": "assets/img/premium/10-s.webp",
+              "alt": "Qonaq otağı: divan, kreslo, qara pərdə və kondisioner",
+              "w": 1080,
+              "h": 1350
+            }
+          }
+        ]
       },
       {
         "title": "VIP kotteclər",
         "text": "Özəl qaraj, ayrıca kottec, güzgülü otaq, vanna otağı, 7/24 servis",
         "booking": "VIP kottec",
         "image": {
-          "src": "assets/img/vip.webp",
+          "src": "assets/img/vip/kart.webp",
           "alt": "",
-          "w": 1000,
-          "h": 734
-        }
+          "w": 1200,
+          "h": 965
+        },
+        "gallery": [
+          {
+            "image": {
+              "src": "assets/img/vip/01.webp",
+              "small": "assets/img/vip/01-s.webp",
+              "alt": "VIP kottec: mavi başlıqlı çarpayı, güzgülü divar və mavi işıqlandırma",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/02.webp",
+              "small": "assets/img/vip/02-s.webp",
+              "alt": "Çarpayının yanında güzgülü divar",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/03.webp",
+              "small": "assets/img/vip/03-s.webp",
+              "alt": "Köpüklü vanna, qızılgül ləçəkləri, şamlar və dəsmallar",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/04.webp",
+              "small": "assets/img/vip/04-s.webp",
+              "alt": "VIP kottecin qonaq otağı: divan, kreslolar, masa və televizor",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/05.webp",
+              "small": "assets/img/vip/05-s.webp",
+              "alt": "Dörd nəfərlik yemək masası",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/06.webp",
+              "small": "assets/img/vip/06-s.webp",
+              "alt": "Mavi çarpayı və küncdən-küncə güzgülü divar",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/07.webp",
+              "small": "assets/img/vip/07-s.webp",
+              "alt": "Qonaq otağında televizor və kreslo",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/08.webp",
+              "small": "assets/img/vip/08-s.webp",
+              "alt": "VIP kottecin vanna otağı: şamlar və qızılgül ləçəkləri ilə vanna",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/09.webp",
+              "small": "assets/img/vip/09-s.webp",
+              "alt": "Mavi başlıqlı çarpayının öndən görünüşü",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/10.webp",
+              "small": "assets/img/vip/10-s.webp",
+              "alt": "Qonaq otağı, arxada yemək masası",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/11.webp",
+              "small": "assets/img/vip/11-s.webp",
+              "alt": "Çarpayının qarşısında televizor",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/12.webp",
+              "small": "assets/img/vip/12-s.webp",
+              "alt": "Əl-üz yuyan, güzgü və diş fırçaları",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/13.webp",
+              "small": "assets/img/vip/13-s.webp",
+              "alt": "Süfrəsi açılmış yemək masası",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/14.webp",
+              "small": "assets/img/vip/14-s.webp",
+              "alt": "Yataq otağının tavanında mavi işıqlandırma",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/15.webp",
+              "small": "assets/img/vip/15-s.webp",
+              "alt": "Yataq otağına aparan dəhliz",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/16.webp",
+              "small": "assets/img/vip/16-s.webp",
+              "alt": "Yataq otağı ilə vanna otağı arasında tutqun şüşə",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/17.webp",
+              "small": "assets/img/vip/17-s.webp",
+              "alt": "Qonaq otağında böyük televizor",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/18.webp",
+              "small": "assets/img/vip/18-s.webp",
+              "alt": "Çarpayının yanında dolabça və telefon",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/19.webp",
+              "small": "assets/img/vip/19-s.webp",
+              "alt": "Vanna otağının ümumi görünüşü",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/20.webp",
+              "small": "assets/img/vip/20-s.webp",
+              "alt": "Qonaq otağında yumşaq mebel və naxışlı divar",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/21.webp",
+              "small": "assets/img/vip/21-s.webp",
+              "alt": "Vanna otağında təmiz dəsmallar və fen",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/22.webp",
+              "small": "assets/img/vip/22-s.webp",
+              "alt": "Qonaq otağında divan, masa və kondisioner",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/23.webp",
+              "small": "assets/img/vip/23-s.webp",
+              "alt": "Qonaq otağının ümumi görünüşü",
+              "w": 1080,
+              "h": 1350
+            }
+          },
+          {
+            "image": {
+              "src": "assets/img/vip/24.webp",
+              "small": "assets/img/vip/24-s.webp",
+              "alt": "Naxışlı qapı və dəhliz",
+              "w": 1080,
+              "h": 1350
+            }
+          }
+        ]
       },
       {
         "title": "Standart otaqlar",
-        "text": "TV, iş masası, qarderob",
+        "text": "Güzgülü divar, TV, divan, iş masası, qarderob",
         "booking": "Standart otaq",
         "image": {
           "src": "assets/img/standart/kart.webp",
@@ -243,8 +553,8 @@
       },
       {
         "title": "Güzgülü yataq otağı",
-        "badge": "Premium və VIP",
-        "text": "Premium və VIP kotteclərin özəl interyeri",
+        "badge": "Hamısında",
+        "text": "Premium və VIP kotteclərdə, standart otaqlarda",
         "image": {
           "src": "assets/img/guzgu.webp",
           "alt": "Güzgülü divardan görünən yataq otağı",

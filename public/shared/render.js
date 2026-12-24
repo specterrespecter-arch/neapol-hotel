@@ -1,4 +1,5 @@
 /* content.json -> saytın faylları. Həm server (src/worker.js), həm də admin paneldəki önizləmə bunu işlədir. */
+import { LANGS, UI, localize, put } from './lang.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const digits = (s) => String(s ?? '').replace(/\D/g, '');
@@ -10,16 +11,18 @@ const heading = (s) => lines(s).map((l) => `<span class="line"><span>${esc(l)}</
 // Mətndə [söz](#menyu) yazılışı keçidə çevrilir
 const rich = (s) => esc(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${link(u)}">${t}</a>`);
 const icon = (n, hide) => `<svg${hide ? ' aria-hidden="true"' : ''}><use href="#i-${n}"/></svg>`;
+// Səhifə /ru/ və /en/ altında da açılır, ona görə fayl ünvanları kökdən yazılır
+const file = (s) => (!s || /^(https?:|\/|data:|blob:)/.test(s) ? s : `/${s}`);
 const img = (p, { alt = true, lazy = true, cls = '', soft = false } = {}) =>
-  `<img${cls ? ` class="${cls}"` : ''} src="${esc(p?.src)}" alt="${alt ? esc(p?.alt) : ''}"${lazy ? ' loading="lazy"' : ''}${p?.w ? ` width="${+p.w}" height="${+p.h}"` : ''}${soft ? ' data-soft' : ''}>`;
-export const money = (n) => {
+  `<img${cls ? ` class="${cls}"` : ''} src="${esc(file(p?.src))}" alt="${alt ? esc(p?.alt) : ''}"${lazy ? ' loading="lazy"' : ''}${p?.w ? ` width="${+p.w}" height="${+p.h}"` : ''}${soft ? ' data-soft' : ''}>`;
+export const money = (n, sep = ',') => {
   const v = Math.round(Number(n) * 100) / 100;
-  return `${Number.isInteger(v) ? v : v.toFixed(2).replace('.', ',')} AZN`;
+  return `${Number.isInteger(v) ? v : v.toFixed(2).replace('.', sep)} AZN`;
 };
 export const igHandle = (s) => String(s ?? '').trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?].*$/, '');
 export const siteUrl = (c) => `${String(c.seo.url || '').replace(/\/+$/, '')}/`;
 
-function schema(c) {
+function schema(c, url) {
   const k = c.contact;
   const same = [k.instagram && `https://www.instagram.com/${igHandle(k.instagram)}/`, k.facebook].filter(Boolean);
   return {
@@ -27,7 +30,7 @@ function schema(c) {
     '@type': 'Hotel',
     name: c.seo.name,
     description: c.seo.description,
-    url: siteUrl(c),
+    url,
     image: siteUrl(c) + c.seo.image.src,
     address: { '@type': 'PostalAddress', streetAddress: k.address, addressLocality: k.city, addressCountry: 'AZ' },
     ...(k.lat && k.lng ? { geo: { '@type': 'GeoCoordinates', latitude: +k.lat, longitude: +k.lng } } : {}),
@@ -67,22 +70,22 @@ const SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 </svg>`;
 
 const sections = {
-  about: (c) => `  <section class="story" id="haqqimizda">
+  about: (c, t) => `  <section class="story" id="haqqimizda">
     <div class="story-pin">
       <div class="story-grid wrap">
-        <p class="label">Haqqımızda</p>
+        <p class="label">${t.about}</p>
         <p class="story-text" data-ink>${esc(c.about.text)}</p>
-        ${c.contact.stars ? `<div class="stars" role="img" aria-label="${+c.contact.stars} ulduzlu hotel">${icon('star').repeat(+c.contact.stars)}</div>` : '<div></div>'}
-        ${c.look.sections.types ? `<a class="btn-line" href="#kotteclar">Kotteclərə bax <i>${icon('arrow')}</i></a>` : ''}
+        ${c.contact.stars ? `<div class="stars" role="img" aria-label="${put(t.stars, { n: +c.contact.stars })}">${icon('star').repeat(+c.contact.stars)}</div>` : '<div></div>'}
+        ${c.look.sections.types ? `<a class="btn-line" href="#kotteclar">${t.seeTypes} <i>${icon('arrow')}</i></a>` : ''}
       </div>
     </div>
   </section>`,
 
-  types: (c) => `  <section class="types" id="kotteclar">
+  types: (c, w) => `  <section class="types" id="kotteclar">
     <div class="wrap">
       <div class="head">
         <h2 data-lines>${heading(c.types.title)}</h2>
-        <button class="btn-line" type="button" data-book>Qiymət soruş <i>${icon('arrow')}</i></button>
+        <button class="btn-line" type="button" data-book>${w.askPrice} <i>${icon('arrow')}</i></button>
       </div>
       <div class="bento">
 ${c.types.items.map((t, i) => `        <button class="tile${i ? '' : ' tile-big'}" type="button" data-book="${esc(t.booking)}" data-soft>
@@ -94,68 +97,69 @@ ${c.types.items.map((t, i) => `        <button class="tile${i ? '' : ' tile-big'
     </div>
   </section>`,
 
-  perks: (c) => `  <section class="perks" id="xidmatlar">
+  perks: (c, t) => `  <section class="perks" id="xidmatlar">
     <div class="wrap head">
       <h2 data-lines>${heading(c.perks.title)}</h2>
       <div class="arrows">
-        <button type="button" data-rail="-1" aria-label="Əvvəlki xidmətlər">${icon('left')}</button>
-        <button type="button" data-rail="1" aria-label="Növbəti xidmətlər">${icon('right')}</button>
+        <button type="button" data-rail="-1" aria-label="${t.prevPerk}">${icon('left')}</button>
+        <button type="button" data-rail="1" aria-label="${t.nextPerk}">${icon('right')}</button>
       </div>
     </div>
-    <ul class="rail" id="rail" tabindex="0" aria-label="Xidmətlər">
+    <ul class="rail" id="rail" tabindex="0" aria-label="${t.perks}">
 ${c.perks.items.map((p) => `      <li data-soft>${img(p.image)}<div><strong>${esc(p.title)}</strong><b>${esc(p.badge)}</b></div><p>${esc(p.text)}</p></li>`).join('\n')}
     </ul>
   </section>`,
 
-  menu: (c) => `  <section class="menu" id="menyu">
+  menu: (c, t, sep, langs) => `  <section class="menu" id="menyu">
     <div class="wrap">
+      <div class="menu-langs" id="menu-langs" hidden>${langs}</div>
       <div class="head">
         <h2 data-lines>${heading(c.menu.title)}</h2>
         <p>${esc(c.menu.lead)}</p>
       </div>
       <div class="menu-grid">
         <div>
-          <div class="tabs" id="tabs" role="tablist" aria-label="Menyu bölmələri">
+          <div class="tabs" id="tabs" role="tablist" aria-label="${t.groups}">
 ${c.menu.groups.map((g, i) => `            <button type="button" role="tab" id="tab-${i}" aria-controls="dishes-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${esc(g.title)}</button>`).join('\n')}
           </div>
           <div id="dishes">
 ${c.menu.groups.map((g, i) => `            <div role="tabpanel" id="dishes-${i}" aria-labelledby="tab-${i}"${i ? ' hidden' : ''}><ul class="dishes">
-${g.items.map((d) => `              <li${d.off ? ' class="off"' : ''}>${d.image?.src ? `<img src="${esc(d.image.src)}" alt="" width="640" height="440" loading="lazy">` : '<span class="no-img"></span>'}<div class="dish"><h3>${esc(d.name)}</h3><p>${esc(d.about)}</p></div><div class="dish-buy"><b>${money(d.price)}</b>${d.off ? '<span class="gone">Bitib</span>' : `<div data-slot="${esc(d.id)}"></div>`}</div></li>`).join('\n')}
+${g.items.map((d) => `              <li${d.off ? ' class="off"' : ''}>${d.image?.src ? `<img src="${esc(file(d.image.src))}" alt="" width="640" height="440" loading="lazy">` : '<span class="no-img"></span>'}<div class="dish"><h3>${esc(d.name)}</h3><p>${esc(d.about)}</p></div><div class="dish-buy"><b>${money(d.price, sep)}</b>${d.off ? '<span class="gone">${t.gone}</span>' : `<div data-slot="${esc(d.id)}"></div>`}</div></li>`).join('\n')}
             </ul></div>`).join('\n')}
           </div>
         </div>
         <form class="cart" id="cart" aria-labelledby="cart-title">
-          <div class="cart-top"><h3 id="cart-title">Səbət</h3><button type="button" id="cart-clear" hidden>Boşalt</button></div>
+          <div class="cart-top"><h3 id="cart-title">${t.cart}</h3><button type="button" id="cart-clear" hidden>${t.clear}</button></div>
           <p class="cart-room" id="cart-room" hidden></p>
-          <p class="cart-empty" id="cart-empty">Hələ boşdur. Bəyəndiyiniz yeməyin yanındakı + düyməsini basın.</p>
+          <p class="cart-empty" id="cart-empty">${t.empty}</p>
           <ul class="cart-list" id="cart-list"></ul>
           <div class="cart-order" id="cart-order" hidden>
-            <p class="cart-sum"><span>Cəmi</span><strong id="cart-total"></strong></p>
-            <label for="cart-code">Kottecin kodu</label>
+            <p class="cart-sum"><span>${t.total}</span><strong id="cart-total"></strong></p>
+            <label for="cart-code">${t.code}</label>
             <input id="cart-code" name="code" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="16" aria-describedby="code-says">
             <p class="code-says" id="code-says" role="status"></p>
-            <label>Qeyd (istəyə görə)<input name="note" type="text" autocomplete="off" maxlength="200" placeholder="Məsələn, soğansız"></label>
-            <button class="btn" type="submit">Sifarişi WhatsApp-a göndər</button>
-            <p class="cart-hint" id="cart-hint" role="status">Hazırlanma vaxtını və yekun məbləği hotel mesajda təsdiqləyir.</p>
+            <label>${t.note}<input name="note" type="text" autocomplete="off" maxlength="200" placeholder="${t.noteHint}"></label>
+            <button class="btn" type="submit">${t.send}</button>
+            <p class="cart-hint" id="cart-hint" role="status">${t.cartHint}</p>
           </div>
         </form>
       </div>
     </div>
   </section>`,
 
-  call: (c) => {
+  call: (c, t) => {
     const near = c.call.near.map((n) => `<li>${esc(n.place)} <b>${esc(n.km)}</b></li>`).join('');
-    const drift = c.call.gallery.map((g) => `<img src="${esc(g.image.src)}" alt="" loading="lazy">`).join('');
+    const drift = c.call.gallery.map((g) => `<img src="${esc(file(g.image.src))}" alt="" loading="lazy">`).join('');
     return `  <section class="call">
     <div class="wrap call-text" data-soft>
-      <p class="label">Rezervasiya</p>
+      <p class="label">${t.booking}</p>
       <h2>${lines(c.call.title).map(esc).join('<br>')}</h2>
       <p>${esc(c.call.text)}</p>
-      <button class="btn btn-arrow" type="button" data-book>Rezerv et <i>${icon('arrow')}</i></button>
+      <button class="btn btn-arrow" type="button" data-book>${t.book} <i>${icon('arrow')}</i></button>
       <p class="tiny">${icon('pin', true)} ${esc(c.contact.address)}</p>
     </div>
 ${near ? `
-    <div class="near" aria-label="Yaxınlıqdakı yerlər">
+    <div class="near" aria-label="${t.near}">
       <ul>${near}</ul>
       <ul aria-hidden="true">${near}</ul>
       <ul aria-hidden="true">${near}</ul>
@@ -167,17 +171,17 @@ ${near ? `
         <div>${drift}</div>
       </div>
       <form class="ask" id="ask">
-        <label for="ask-text">Sualınızı yazın, mesajı sizin üçün hazırlayaq.</label>
+        <label for="ask-text">${t.ask}</label>
         <div class="ask-field">
-          <input id="ask-text" name="q" type="text" placeholder="Bu şənbə boş kottec var?" autocomplete="off" required>
-          <button type="submit" aria-label="Mesajı hazırla">${icon('arrow')}</button>
+          <input id="ask-text" name="q" type="text" placeholder="${t.askHint}" autocomplete="off" required>
+          <button type="submit" aria-label="${t.askSend}">${icon('arrow')}</button>
         </div>
       </form>
     </div>
   </section>`;
   },
 
-  instagram: (c) => {
+  instagram: (c, t) => {
     const at = igHandle(c.contact.instagram);
     return `  <section class="words" id="instagram">
     <div class="wrap words-grid">
@@ -185,30 +189,30 @@ ${near ? `
 ${c.instagram.posts.map((p, i) => `        <a href="${esc(link(p.url))}" target="_blank" rel="noopener" data-pos="${i}"${i ? ' tabindex="-1"' : ''}>${img(p.image)}</a>`).join('\n')}
       </div>
       <div class="words-side">
-        <p class="label">Instagram-dan</p>
-        <p class="words-lead">Kotteclərdən yeni kadrları <a href="https://www.instagram.com/${esc(at)}/" target="_blank" rel="noopener">@${esc(at)}</a> səhifəmizdə paylaşırıq.</p>
+        <p class="label">${t.fromIg}</p>
+        <p class="words-lead">${put(t.igLead, { at: `<a href="https://www.instagram.com/${esc(at)}/" target="_blank" rel="noopener">@${esc(at)}</a>` })}</p>
       </div>
       <div class="slides" aria-live="polite">
 ${c.instagram.posts.map((p, i) => `        <figure class="slide${i ? '' : ' on'}"${i ? ' inert' : ''}>
           <blockquote>${esc(p.quote)}</blockquote>
           <p>${esc(p.text)}</p>
-          <figcaption><img src="assets/img/logo.jpg" alt="" width="44" height="44"><span>${esc(at)}<a href="${esc(link(p.url))}" target="_blank" rel="noopener">Paylaşıma bax</a></span></figcaption>
+          <figcaption><img src="/assets/img/logo.jpg" alt="" width="44" height="44"><span>${esc(at)}<a href="${esc(link(p.url))}" target="_blank" rel="noopener">${t.seePost}</a></span></figcaption>
         </figure>`).join('\n')}
       </div>
       <div class="arrows"${c.instagram.posts.length < 2 ? ' hidden' : ''}>
-        <button type="button" data-word="-1" aria-label="Əvvəlki paylaşım">${icon('left')}</button>
-        <button type="button" data-word="1" aria-label="Növbəti paylaşım">${icon('right')}</button>
+        <button type="button" data-word="-1" aria-label="${t.prevPost}">${icon('left')}</button>
+        <button type="button" data-word="1" aria-label="${t.nextPost}">${icon('right')}</button>
       </div>
     </div>
   </section>`;
   },
 
-  faq: (c) => {
+  faq: (c, t) => {
     const p = c.contact.phones[0];
     return `  <section class="faq wrap" id="suallar">
     <div class="head">
       <h2 data-lines>${heading(c.faq.title)}</h2>
-      <p>Burada cavab tapmasanız, zəng edin: <a href="tel:+${digits(p)}">${esc(p)}</a></p>
+      <p>${t.faqCall} <a href="tel:+${digits(p)}">${esc(p)}</a></p>
     </div>
     <div class="faq-grid">
       <div class="qa" id="qa">
@@ -219,22 +223,31 @@ ${c.faq.items.map((q, i) => `        <div class="q${i ? '' : ' open'}"><h3><butt
   </section>`;
   },
 };
+// Hər dildə səhifə digər dillərdəki qarşılığını göstərir, qalan dillər üçün əsas səhifə Azərbaycan dilindədir
+const alternates = (root) => [...Object.keys(LANGS).map((l) => [l, root + LANGS[l].dir]), ['x-default', root]];
 export const SECTION_ORDER = ['about', 'types', 'perks', 'menu', 'call', 'instagram', 'faq'];
 
-export function renderPage(c, { build = '', preview = false } = {}) {
+export function renderPage(content, { build = '', preview = false, lang = 'az' } = {}) {
+  const c = localize(content, lang);
+  const { page: t, js, sep } = UI[lang];
   const k = c.contact;
   const s = c.seo;
   const on = (n) => n === 'call' || c.look.sections[n] !== false;
   const at = igHandle(k.instagram);
   const wa = digits(k.whatsapp);
-  const url = siteUrl(c);
-  const nav = [['types', 'kotteclar', 'Kotteclər'], ['menu', 'menyu', 'Menyu'], ['perks', 'xidmatlar', 'Xidmətlər'], ['faq', 'suallar', 'Suallar']];
+  const root = siteUrl(c);
+  const url = root + LANGS[lang].dir;
+  const nav = [['types', 'kotteclar'], ['menu', 'menyu'], ['perks', 'xidmatlar'], ['faq', 'suallar']];
+  const langs = `<div class="langs" role="group" aria-label="${t.langs}">${Object.keys(LANGS).map((l) => `<a href="/${LANGS[l].dir}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>`;
   const tint = c.look.gold !== DEFAULT_LOOK.gold || c.look.night !== DEFAULT_LOOK.night;
   const color = (v, d) => (/^#[0-9a-f]{6}$/i.test(v) ? v : d);
   const gold = color(c.look.gold, DEFAULT_LOOK.gold);
   const night = color(c.look.night, DEFAULT_LOOK.night);
   const data = {
     phone: wa,
+    lang,
+    sep,
+    t: js,
     instagram: at,
     ...(preview ? { preview } : {}),
     menu: on('menu') ? c.menu.groups.flatMap((g) => g.items).filter((d) => !d.off).map(({ id, name, price }) => ({ id, name, price: +price })) : [],
@@ -243,7 +256,7 @@ export function renderPage(c, { build = '', preview = false } = {}) {
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(k.lat && k.lng ? `Neapol Hotel ${k.lat},${k.lng}` : `Neapol Hotel ${k.address}`)}`;
 
   return `<!DOCTYPE html>
-<html lang="az">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -251,57 +264,59 @@ export function renderPage(c, { build = '', preview = false } = {}) {
 <meta name="description" content="${esc(s.description)}">
 <meta name="robots" content="${s.index ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}">
 <link rel="canonical" href="${esc(url)}">
+${alternates(root).map(([l, u]) => `<link rel="alternate" hreflang="${l}" href="${esc(u)}">`).join('\n')}
 <meta name="theme-color" content="${night}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="az_AZ">
+<meta property="og:locale" content="${LANGS[lang].locale}">
+${Object.keys(LANGS).filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${LANGS[l].locale}">`).join('\n')}
 <meta property="og:site_name" content="${esc(s.name)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(s.shareTitle || s.title)}">
 <meta property="og:description" content="${esc(s.shareText || s.description)}">
-<meta property="og:image" content="${esc(url + s.image.src)}">
+<meta property="og:image" content="${esc(root + s.image.src.replace(/^\//, ''))}">
 <meta name="twitter:card" content="summary_large_image">
 ${s.google ? `<meta name="google-site-verification" content="${esc(s.google)}">\n` : ''}<meta name="build" content="${esc(build)}">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/host-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${lang === 'en' ? '' : `<link rel="preload" href="/assets/fonts/${lang === 'ru' ? 'onest-cyrillic' : 'host-grotesk-latin-ext'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n`}<link rel="stylesheet" href="/styles.css">
 ${tint ? `<style>:root{--gold:${gold};--gold-hi:color-mix(in srgb,${gold} 82%,white);--night:${night};--ink:${night}}</style>\n` : ''}${preview ? '' : "<script>document.documentElement.classList.add('js')</script>"}
 <script type="application/ld+json">
-${json(schema(c), 2)}
+${json(schema(c, url), 2)}
 </script>
 ${ga && !preview ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${ga}')</script>\n` : ''}</head>
 <body>
 
 ${SPRITE}
 
-<a class="skip" href="#main">Əsas məzmuna keç</a>
+<a class="skip" href="#main">${t.skip}</a>
 
 <header class="hero" id="top">
   <div class="hero-photo">
-    <img src="${esc(c.hero.image.src)}"${c.hero.image.small ? ` srcset="${esc(c.hero.image.small)} 1200w, ${esc(c.hero.image.src)} ${+c.hero.image.w || 2400}w" sizes="(max-width: 700px) 170vw, 110vw"` : ''} width="${+c.hero.image.w || 2400}" height="${+c.hero.image.h || 1600}" alt="${esc(c.hero.image.alt)}" fetchpriority="high">
+    <img src="${esc(file(c.hero.image.src))}"${c.hero.image.small ? ` srcset="${esc(file(c.hero.image.small))} 1200w, ${esc(file(c.hero.image.src))} ${+c.hero.image.w || 2400}w" sizes="(max-width: 700px) 170vw, 110vw"` : ''} width="${+c.hero.image.w || 2400}" height="${+c.hero.image.h || 1600}" alt="${esc(c.hero.image.alt)}" fetchpriority="high">
   </div>
   <svg class="hero-mark" aria-hidden="true"><use href="#wordmark"/></svg>
 
-  <nav class="nav wrap" aria-label="Əsas menyu">
+  <nav class="nav wrap" aria-label="${t.nav}">
     <div class="nav-links">
-${nav.filter(([n]) => on(n)).map(([, id, t]) => `      <a href="#${id}">${t}</a>`).join('\n')}
+${nav.filter(([n]) => on(n)).map(([n, id]) => `      <a href="#${id}">${t[n]}</a>`).join('\n')}
     </div>
-    <button class="btn" type="button" data-book>Rezerv et</button>
+    ${langs}
+    <button class="btn" type="button" data-book>${t.book}</button>
   </nav>
 
   <div class="hero-foot wrap">
     <h1><span class="visually-hidden">${esc(s.name)}: </span>${heading(c.hero.title)}</h1>
     <form class="stay" id="stay">
-      <label><span>Giriş</span><input type="date" name="in"></label>
-      <label><span>Çıxış</span><input type="date" name="out"></label>
-      <button class="btn" type="submit">Boş yer soruş</button>
+      <label><span>${t.in}</span><input type="date" name="in"></label>
+      <label><span>${t.out}</span><input type="date" name="out"></label>
+      <button class="btn" type="submit">${t.vacancy}</button>
     </form>
   </div>
 </header>
 
 <main id="main">
 
-${SECTION_ORDER.filter(on).map((n) => sections[n](c)).join('\n\n')}
+${SECTION_ORDER.filter(on).map((n) => sections[n](c, t, sep, langs)).join('\n\n')}
 </main>
 
 <footer class="foot">
@@ -310,7 +325,7 @@ ${SECTION_ORDER.filter(on).map((n) => sections[n](c)).join('\n\n')}
     <div class="foot-cta">
       <h2 data-lines>${heading(c.footer.title)}</h2>
       <p>${esc(c.footer.text)}</p>
-      <button class="btn" type="button" data-book>Rezerv et</button>
+      <button class="btn" type="button" data-book>${t.book}</button>
     </div>
     <div class="foot-row">
       <address>
@@ -319,53 +334,55 @@ ${SECTION_ORDER.filter(on).map((n) => sections[n](c)).join('\n\n')}
       <div class="foot-links">
         ${at ? `<a href="https://www.instagram.com/${esc(at)}/" target="_blank" rel="noopener">Instagram</a>` : ''}
         ${k.facebook ? `<a href="${esc(link(k.facebook))}" target="_blank" rel="noopener">Facebook</a>` : ''}
-        <a href="${esc(map)}" target="_blank" rel="noopener">Xəritədə aç</a>
+        <a href="${esc(map)}" target="_blank" rel="noopener">${t.map}</a>
       </div>
     </div>
     <svg class="foot-mark" role="img" aria-label="Neapol" data-soft><use href="#wordmark"/></svg>
     <div class="foot-row foot-legal">
+      ${langs}
       <span>© ${build ? build.slice(0, 4) : new Date().getFullYear()} ${esc(s.name)}</span>
     </div>
   </div>
 </footer>
 
 <dialog class="book" id="book" aria-labelledby="book-title">
-  <form method="dialog"><button class="book-x" aria-label="Bağla">${icon('close')}</button></form>
-  <h2 id="book-title">Rezervasiya sorğusu</h2>
+  <form method="dialog"><button class="book-x" aria-label="${t.close}">${icon('close')}</button></form>
+  <h2 id="book-title">${t.bookTitle}</h2>
   <form id="book-form">
     <fieldset>
-      <legend>Kateqoriya</legend>
+      <legend>${t.category}</legend>
       <div class="chips">
 ${c.types.items.map((t, i) => `        <label><input type="radio" name="type" value="${esc(t.booking)}"${i ? '' : ' checked'}><span>${esc(t.booking)}</span></label>`).join('\n')}
       </div>
     </fieldset>
     <div class="book-dates">
-      <label>Giriş<input type="date" name="in"></label>
-      <label>Çıxış<input type="date" name="out"></label>
+      <label>${t.in}<input type="date" name="in"></label>
+      <label>${t.out}<input type="date" name="out"></label>
     </div>
-    <label class="book-msg">Mesajınız<textarea name="msg" rows="4"></textarea></label>
+    <label class="book-msg">${t.message}<textarea name="msg" rows="4"></textarea></label>
   </form>
   <div class="book-send">
-    <a class="btn" id="send-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp ilə göndər</a>
-    ${at ? '<button class="btn-plain" id="send-ig" type="button">Instagram-da yaz</button>' : ''}
-    <a class="btn-plain" href="tel:+${digits(k.phones[0])}">Zəng et</a>
+    <a class="btn" id="send-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener">${t.viaWa}</a>
+    ${at ? `<button class="btn-plain" id="send-ig" type="button">${t.viaIg}</button>` : ''}
+    <a class="btn-plain" href="tel:+${digits(k.phones[0])}">${t.call}</a>
   </div>
-  <p class="book-hint" id="book-hint" role="status">Sorğu göndəriləndən sonra boş yeri və qiyməti otel təsdiqləyir.</p>
+  <p class="book-hint" id="book-hint" role="status">${t.bookHint}</p>
 </dialog>
 ${on('menu') ? '\n<button class="cart-pill" id="cart-pill" type="button" hidden></button>\n' : ''}
 <script type="application/json" id="site-data">${json(data)}</script>
-<script src="script.js" defer></script>
+<script src="/script.js" defer></script>
 </body>
 </html>
 `;
 }
 
 export function renderSite(c, { build }) {
-  const url = siteUrl(c);
+  const root = siteUrl(c);
+  const links = alternates(root).map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join('');
   return {
-    'index.html': renderPage(c, { build }),
-    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${esc(url)}</loc><lastmod>${build.slice(0, 10)}</lastmod></url>\n</urlset>\n`,
+    ...Object.fromEntries(Object.keys(LANGS).map((lang) => [`${LANGS[lang].dir}index.html`, renderPage(c, { build, lang })])),
+    'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.values(LANGS).map(({ dir }) => `  <url><loc>${esc(root + dir)}</loc>${links}<lastmod>${build.slice(0, 10)}</lastmod></url>\n`).join('')}</urlset>\n`,
     'robots.txt': // İndeksləmə bağlı olanda da giriş açıqdır: Google "noindex" işarəsini görməlidir
-    `User-agent: *\nAllow: /\nDisallow: /admin/\n${c.seo.index ? `\nSitemap: ${url}sitemap.xml\n` : ''}`,
+    `User-agent: *\nAllow: /\nDisallow: /admin/\n${c.seo.index ? `\nSitemap: ${root}sitemap.xml\n` : ''}`,
   };
 }

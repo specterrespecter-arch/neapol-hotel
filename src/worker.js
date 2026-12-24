@@ -1,5 +1,6 @@
 import seed from './content.json';
 import { renderSite, digits, siteUrl } from '../public/shared/render.js';
+import { LANGS, UI, langOf, translate, put } from '../public/shared/lang.js';
 
 const HOST = 'neapolhotel.com';
 const DAY = 86400;
@@ -84,7 +85,7 @@ async function page(req, env, key, type) {
     row = await get();
   }
   const headers = { ETag: row.etag, 'Cache-Control': 'no-cache', 'Content-Type': type, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Strict-Transport-Security': 'max-age=15552000' };
-  if (new URL(req.url).hostname.endsWith('.workers.dev') || (key === 'index.html' && row.body.includes('name="robots" content="noindex'))) headers['X-Robots-Tag'] = 'noindex';
+  if (new URL(req.url).hostname.endsWith('.workers.dev') || (key.endsWith('index.html') && row.body.includes('name="robots" content="noindex'))) headers['X-Robots-Tag'] = 'noindex';
   if ((req.headers.get('If-None-Match') || '').replace('W/', '') === row.etag) return new Response(null, { status: 304, headers });
   return new Response(req.method === 'HEAD' ? null : row.body, { headers });
 }
@@ -115,36 +116,41 @@ async function invite(db, user) {
 /* ---------- API ---------- */
 const open = {
   async 'POST /code'({ db, req, body }) {
+    const t = UI[langOf(body.lang)].api;
     const key = `code:${visitor(req)}`;
-    need(await hit(db, key, 40, 900), 429, 'Çox səhv cəhd oldu. 15 dəqiqə sonra yenidən yoxlayın.');
+    need(await hit(db, key, 40, 900), 429, t.tries);
     const room = await roomOf(db, body.code);
-    need(room, 422, 'Bu kod düzgün deyil və ya vaxtı keçib. TV-nin yanındakı karta baxın.');
+    need(room, 422, t.code);
     await unhit(db, key);
     return { room: room.name };
   },
   async 'POST /order'({ db, req, body }) {
+    const lang = langOf(body.lang);
+    const t = UI[lang].api;
     const key = `code:${visitor(req)}`;
-    need(await hit(db, key, 40, 900), 429, 'Çox səhv cəhd oldu. 15 dəqiqə sonra yenidən yoxlayın.');
+    need(await hit(db, key, 40, 900), 429, t.tries);
     const room = await roomOf(db, body.code);
-    need(room, 422, 'Bu kod düzgün deyil və ya vaxtı keçib. TV-nin yanındakı karta baxın.');
+    need(room, 422, t.code);
     await unhit(db, key);
     const content = JSON.parse((await latest(db)).content);
-    need(content.look.sections.menu !== false, 409, 'Yemək sifarişi hazırda bağlıdır.');
+    need(content.look.sections.menu !== false, 409, t.closed);
     const dishes = new Map(content.menu.groups.flatMap((g) => g.items).map((d) => [d.id, d]));
-    need(Array.isArray(body.items) && body.items.length && body.items.length <= 60, 400, 'Səbət boşdur.');
+    need(Array.isArray(body.items) && body.items.length && body.items.length <= 60, 400, t.empty);
     const seen = new Set();
-    const items = body.items.map(({ id, n }) => {
+    const items = body.items.map((x) => {
+      const { id, n } = x || {};
       const d = dishes.get(id);
-      need(d && !d.off, 409, `${d ? `"${d.name}" bitib` : 'Səbətdəki yemək menyudan çıxarılıb'}. Səhifəni yeniləyin.`);
-      need(Number.isInteger(n) && n > 0 && n <= 20 && !seen.has(id), 400, 'Say düzgün deyil.');
+      need(d && !d.off, 409, d ? put(t.gone, { name: translate(d, 'name', lang) }) : t.removed);
+      need(Number.isInteger(n) && n > 0 && n <= 20 && !seen.has(id), 400, t.count);
       seen.add(id);
       return { name: d.name, n, price: +d.price };
     });
-    need(items.reduce((s, i) => s + i.n, 0) <= 60, 400, 'Bir sifarişdə ən çox 60 porsiya ola bilər. Daha çoxu üçün zəng edin.');
-    need(await hit(db, `order:${room.id}`, 8, 1800), 429, 'Bu kottecdən qısa müddətdə çox sifariş gəlib. Zəng edin, kömək edək.');
+    need(items.reduce((s, i) => s + i.n, 0) <= 60, 400, t.many);
+    need(await hit(db, `order:${room.id}`, 8, 1800), 429, t.often);
     const total = Math.round(items.reduce((s, i) => s + i.n * i.price, 0) * 100) / 100;
     const note = text(body.note, 200);
     const { id } = await db.prepare('INSERT INTO orders (at, room, items, total, note) VALUES (?, ?, ?, ?, ?) RETURNING id').bind(now(), room.name, JSON.stringify(items), total, note).first();
+    // Mesajı heyət oxuyur, ona görə yeməklərin adı həmişə Azərbaycan dilindədir
     const message = [`Salam! Yemək sifarişi №${id}`, '', ...items.map((i) => `${i.n} x ${i.name}`), '', `Kottec/otaq: ${room.name}`, ...(note ? [`Qeyd: ${note}`] : [])].join('\n');
     return { id, url: `https://wa.me/${digits(content.contact.whatsapp)}?text=${encodeURIComponent(message)}` };
   },
@@ -338,8 +344,8 @@ export default {
     if (url.hostname === `www.${HOST}` || (url.hostname === HOST && url.protocol === 'http:')) return Response.redirect(`https://${HOST}${url.pathname}${url.search}`, 301);
     try {
       if (url.pathname.startsWith('/api/')) return await api(req, env, url);
-      if (url.pathname === '/index.html') return Response.redirect(`${url.origin}/`, 301);
-      if (url.pathname === '/') return await page(req, env, 'index.html', 'text/html; charset=utf-8');
+      const home = Object.values(LANGS).map((l) => `/${l.dir}`).find((d) => [d, d.slice(0, -1), `${d}index.html`].includes(url.pathname));
+      if (home) return url.pathname === home ? await page(req, env, `${home.slice(1)}index.html`, 'text/html; charset=utf-8') : Response.redirect(`${url.origin}${home}${url.search}`, 301);
       if (url.pathname === '/sitemap.xml') return await page(req, env, 'sitemap.xml', 'application/xml; charset=utf-8');
       if (url.pathname === '/robots.txt') return await page(req, env, 'robots.txt', 'text/plain; charset=utf-8');
       if (url.pathname.startsWith('/media/')) {

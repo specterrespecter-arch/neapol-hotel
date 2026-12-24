@@ -3,7 +3,7 @@
     "name": "Neapol Villas & Rooms",
     "url": "https://neapolhotel.com/",
     "title": "Neapol Villas & Rooms | Bakı-Sumqayıt yolunda özəl kotteclər",
-    "description": "Bakı-Sumqayıt şossesinin 14-cü kilometrində özəl qarajlı premium kotteclər, VIP kotteclər və standart otaqlar. Rezervasiya: +994 50 212 96 99.",
+    "description": "Bakı-Sumqayıt şossesinin 14-cü kilometrində özəl qarajlı Premium və VIP kotteclər, standart otaqlar. Rezervasiya: +994 50 212 96 99.",
     "shareTitle": "Neapol Villas & Rooms",
     "shareText": "Bakı-Sumqayıt yolunda özəl qarajlı kotteclər və otaqlar.",
     "image": {
@@ -75,7 +75,7 @@
       },
       {
         "title": "VIP kotteclər",
-        "text": "Ayrıca kottec, otaq servisi",
+        "text": "Özəl qaraj, ayrıca kottec, güzgülü otaq, vanna otağı, 7/24 servis",
         "booking": "VIP kottec",
         "image": {
           "src": "assets/img/vip.webp",
@@ -102,7 +102,7 @@
     "items": [
       {
         "title": "Özəl qaraj",
-        "badge": "Premium",
+        "badge": "Premium və VIP",
         "text": "Maşınınız yalnız sizin qarajda qalır",
         "image": {
           "src": "assets/img/qaraj.webp",
@@ -124,13 +124,24 @@
       },
       {
         "title": "Güzgülü yataq otağı",
-        "badge": "Premium",
-        "text": "Premium kotteclərin özəl interyeri",
+        "badge": "Premium və VIP",
+        "text": "Premium və VIP kotteclərin özəl interyeri",
         "image": {
           "src": "assets/img/guzgu.webp",
           "alt": "Güzgülü divardan görünən yataq otağı",
           "w": 800,
           "h": 1200
+        }
+      },
+      {
+        "title": "Vanna otağı",
+        "badge": "VIP",
+        "text": "VIP kotteclərdə vanna otağı da var",
+        "image": {
+          "src": "assets/img/vanna.webp",
+          "alt": "Taxta divarın qarşısında ağ vanna",
+          "w": 900,
+          "h": 828
         }
       },
       {
@@ -553,7 +564,7 @@
       },
       {
         "q": "Hansı kotteclərdə özəl qaraj var?",
-        "a": "Premium kotteclər özəl qarajlıdır. Digər kateqoriyalar üçün rezervasiya zamanı soruşun."
+        "a": "Həm Premium, həm də VIP kotteclərin özəl qarajı var. Standart otaqlar üçün rezervasiya zamanı soruşun."
       },
       {
         "q": "Otağa yemək sifariş etmək olar?",

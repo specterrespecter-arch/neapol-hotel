@@ -1,6 +1,9 @@
 // Nömrə, Instagram və yemək siyahısı səhifədən oxunur, admin paneldə dəyişir
 const DATA = JSON.parse(document.getElementById('site-data').textContent);
 const PHONE = DATA.phone;
+const T = DATA.t; // səhifənin dilindəki yazılar
+const say = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -147,6 +150,14 @@ function linkDates(form, changed) {
   });
 }
 
+/* Dil seçimi: qonaq eyni bölmədə qalır, səbət və kod brauzerdə saxlandığı üçün itmir */
+function likedLang() { try { return localStorage.getItem('neapol-lang'); } catch { return null; } }
+$$('.langs a').forEach((a) => a.addEventListener('click', () => {
+  try { localStorage.setItem('neapol-lang', a.hreflang); } catch { /* yaddaş bağlıdır */ }
+  const here = $$('main > section[id]').findLast((s) => s.getBoundingClientRect().top < innerHeight / 2 && s.getBoundingClientRect().bottom > innerHeight / 2);
+  a.hash = here ? here.id : '';
+}));
+
 /* Rezervasiya pəncərəsi */
 const book = $('#book');
 const form = $('#book-form');
@@ -156,13 +167,13 @@ let question = '';
 let edited = false;
 
 function compose() {
-  const { type, in: from, out: to, msg } = form.elements;
+  const { in: from, out: to, msg } = form.elements;
   if (!edited) {
-    const dates = from.value && to.value ? `${pretty(from.value)} - ${pretty(to.value)} tarixləri üçün `
-      : from.value ? `${pretty(from.value)} tarixi üçün ` : '';
-    msg.value = question
-      ? `Salam! ${question}`
-      : `Salam! ${dates}${type.value.replace(/^[PS]/, (c) => c.toLowerCase())} ilə maraqlanıram. Boş yer və qiymət barədə məlumat verərdiniz.`;
+    const when = { in: pretty(from.value), out: pretty(to.value) };
+    const dates = from.value && to.value ? say(T.dates, when) : from.value ? say(T.date, when) : '';
+    // "Premium kottec" cümlənin ortasında kiçik hərflə yazılır, "VIP" olduğu kimi qalır
+    const type = form.elements.type.value.replace(/^[A-ZА-Я](?=[a-zа-я])/, (c) => c.toLowerCase());
+    msg.value = question ? say(T.ask, { q: question }) : say(T.book, { dates, type });
   }
   $('#send-wa').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg.value)}`;
 }
@@ -193,10 +204,10 @@ $('#send-ig')?.addEventListener('click', async () => {
   const msg = form.elements.msg;
   try {
     await navigator.clipboard.writeText(msg.value);
-    hint.textContent = 'Mesaj kopyalandı. Instagram söhbətinə yapışdırıb göndərin.';
+    hint.textContent = T.copied;
   } catch {
     msg.select();
-    hint.textContent = 'Mesajı kopyalayıb Instagram söhbətinə yapışdırın.';
+    hint.textContent = T.copy;
   }
   open(`https://ig.me/m/${DATA.instagram}`, '_blank', 'noopener');
 });
@@ -214,7 +225,7 @@ $('#ask').addEventListener('submit', (e) => {
 
 /* Menyu və səbət */
 if ($('#cart')) {
-  const dishes = Object.fromEntries(DATA.menu.map((d) => [d.id, d]));
+  const dishes = Object.fromEntries(DATA.menu.map((d) => [d.id, { ...d, name: esc(d.name) }]));
   const tabs = $('#tabs');
   const panel = $('#dishes');
   const cart = $('#cart');
@@ -225,7 +236,7 @@ if ($('#cart')) {
   const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const money = (n) => {
     const v = Math.round(n * 100) / 100;
-    return `${Number.isInteger(v) ? v : v.toFixed(2).replace('.', ',')} AZN`;
+    return `${Number.isInteger(v) ? v : v.toFixed(2).replace('.', DATA.sep)} AZN`;
   };
   let basket = {};
   try {
@@ -234,11 +245,11 @@ if ($('#cart')) {
   } catch { /* yaddaş bağlıdırsa, səbət sadəcə boş başlayır */ }
 
   const stepper = (d) => `<div class="step">
-    <button type="button" data-add="-1" data-id="${d.id}" aria-label="${d.name}: birini çıxar">${icon('minus')}</button>
+    <button type="button" data-add="-1" data-id="${d.id}" aria-label="${say(T.minus, d)}">${icon('minus')}</button>
     <span>${basket[d.id]}</span>
-    <button type="button" data-add="1" data-id="${d.id}" aria-label="${d.name}: birini əlavə et">${icon('plus')}</button></div>`;
+    <button type="button" data-add="1" data-id="${d.id}" aria-label="${say(T.plus, d)}">${icon('plus')}</button></div>`;
   const adder = (d) => basket[d.id] ? stepper(d)
-    : `<button class="plus" type="button" data-add="1" data-id="${d.id}" aria-label="${d.name}: səbətə at">${icon('plus')}</button>`;
+    : `<button class="plus" type="button" data-add="1" data-id="${d.id}" aria-label="${say(T.add, d)}">${icon('plus')}</button>`;
 
   function openGroup(i) {
     [...tabs.children].forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
@@ -256,7 +267,7 @@ if ($('#cart')) {
     $('#cart-list').innerHTML = picked.map((d) =>
       `<li><span>${d.name}<b>${money(d.price * basket[d.id])}</b></span>${stepper(d)}</li>`).join('');
     $$('[data-slot]').forEach((el) => { el.innerHTML = adder(dishes[el.dataset.slot]); });
-    pill.innerHTML = `Səbət: ${count} <span>${total}</span>`;
+    pill.innerHTML = `${say(T.pill, { n: count })} <span>${total}</span>`;
     pillState();
     cartHint.textContent = cartHintText;
     try { localStorage.setItem('neapol-basket', JSON.stringify(basket)); } catch { /* yaddaş bağlıdır */ }
@@ -299,19 +310,18 @@ if ($('#cart')) {
   /* Kottecin kodu: hər kottecin hər ay öz kodu var. Kodu server yoxlayır. */
   const codeInput = $('#cart-code');
   const codeSays = $('#code-says');
-  const CODE_HELP = 'TV-nin yanındakı kartda yazılıb. Kartdakı QR kodu skan etsəniz, özü yazılır.';
   let guest = null; // { room, code }
   let codeRun = 0;
   const plainCode = () => codeInput.value.toUpperCase().replace(/[^0-9A-Z]/g, '');
   const niceCode = (c) => (c.length > 3 ? `${c.slice(0, 3)}-${c.slice(3)}` : c);
   async function ask(path, body) {
-    if (DATA.preview) throw new Error('Önizləmədə sifariş göndərilmir.');
+    if (DATA.preview) throw new Error(T.preview);
     let res;
     try {
-      res = await fetch(`/api${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    } catch { throw new Error('İnternet bağlantısı yoxdur. Yenidən yoxlayın.'); }
+      res = await fetch(`/api${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, lang: DATA.lang }) });
+    } catch { throw new Error(T.offline); }
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw Object.assign(new Error(data.error || 'Xəta oldu. Yenidən yoxlayın.'), { status: res.status });
+    if (!res.ok) throw Object.assign(new Error((res.status < 500 && data.error) || T.fail), { status: res.status });
     return data;
   }
   function sayCode(text, state = '') {
@@ -319,20 +329,20 @@ if ($('#cart')) {
     codeSays.dataset.state = state;
     codeInput.setAttribute('aria-invalid', state === 'bad');
     $('#cart-room').hidden = !guest;
-    $('#cart-room').textContent = guest ? `Kottec/otaq ${guest.room}` : '';
+    $('#cart-room').textContent = guest ? say(T.room, guest) : '';
   }
   async function checkCode() {
     const run = ++codeRun;
     const code = plainCode();
     guest = null;
-    if (code.length < 6) return sayCode(CODE_HELP);
-    sayCode('Kod yoxlanılır…', 'wait');
+    if (code.length < 6) return sayCode(T.codeHelp);
+    sayCode(T.codeWait, 'wait');
     try {
       const { room } = await ask('/code', { code });
       if (run !== codeRun) return;
       guest = { room, code };
       try { sessionStorage.setItem('neapol-code', code); } catch { /* yaddaş bağlıdır */ }
-      sayCode('Kod təsdiqləndi.', 'ok');
+      sayCode(T.codeOk, 'ok');
     } catch (e) {
       if (run === codeRun) sayCode(e.message, 'bad');
     }
@@ -345,6 +355,10 @@ if ($('#cart')) {
   function codeFromLink() {
     const found = location.hash.match(/^#kod=([0-9a-z-]+)$/i);
     if (!found) return false;
+    // Qonaq əvvəl başqa dil seçibsə, kartdakı QR kod da həmin dildə açılır
+    const liked = $(`.langs a[hreflang="${likedLang()}"]`);
+    if (liked && liked.hreflang !== DATA.lang) { location.replace(liked.pathname + location.hash); return true; }
+    $('#menu-langs').hidden = false;
     codeInput.value = found[1];
     codeInput.value = niceCode(plainCode());
     history.replaceState(null, '', `${location.pathname}${location.search}#menyu`);
@@ -363,7 +377,7 @@ if ($('#cart')) {
     e.preventDefault();
     if (!guest) {
       if (codeSays.dataset.state === 'wait') return;
-      if (plainCode().length < 6) sayCode(`Əvvəlcə 6 işarəli kodu yazın. ${CODE_HELP}`, 'bad');
+      if (plainCode().length < 6) sayCode(`${T.codeFirst} ${T.codeHelp}`, 'bad');
       codeInput.focus();
       return;
     }
@@ -371,7 +385,7 @@ if ($('#cart')) {
     const btn = $('button[type="submit"]', cart);
     if (!picked.length || btn.disabled) return;
     btn.disabled = true;
-    cartHint.textContent = 'Sifariş hazırlanır…';
+    cartHint.textContent = T.making;
     // Pəncərə klik anında açılmalıdır, sonra açılsa brauzer onu bloklayır
     const win = DATA.preview ? null : open('', '_blank');
     if (win) win.opener = null;
@@ -385,9 +399,9 @@ if ($('#cart')) {
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.textContent = 'WhatsApp-da göndərin';
+      link.textContent = T.doneLink;
       const done = $('#cart-empty');
-      done.replaceChildren(`Sifariş №${id} qeydə alındı. Təsdiq üçün mesajı `, link, '.');
+      done.replaceChildren(say(T.done, { id }), link, '.');
       done.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
     } catch (err) {
       win?.close();

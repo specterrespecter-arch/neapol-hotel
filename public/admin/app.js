@@ -1,13 +1,20 @@
 import { h, icon, iconBtn, toast, confirmBox, when, fill, monthName, niceCode, api, stretch, newSalt } from './ui.js';
 import { renderPage, money, digits, igHandle, DEFAULT_LOOK } from '/shared/render.js';
+import { LANGS, OTHERS, isText, look, walk, gaps, setTranslation, keepTranslations } from '/shared/lang.js';
 import qrcode from './qrcode.mjs';
 
 const app = document.getElementById('app');
 const DRAFT = 'neapol-draft';
-const S = { me: null, base: null, baseId: 0, draft: null, info: null, page: '', codes: null, orders: null, preview: innerWidth > 1240, wide: false, timer: 0 };
+const S = { me: null, base: null, baseId: 0, draft: null, info: null, page: '', codes: null, orders: null, preview: innerWidth > 1240, wide: false, lang: 'az', timer: 0 };
 const isOwner = () => S.me.role === 'owner';
 const get = (path) => path.reduce((o, k) => o?.[k], S.draft);
-const put = (path, v) => { path.slice(0, -1).reduce((o, k) => o[k], S.draft)[path.at(-1)] = v; touch(); };
+const put = (path, v) => {
+  const o = get(path.slice(0, -1));
+  const k = path.at(-1);
+  if (typeof v === 'string' && isText(path)) keepTranslations(o, k, v);
+  o[k] = v;
+  touch();
+};
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const AREAS = { seo: 'SEO', contact: 'Əlaqə', look: 'Görünüş', hero: 'Açılış', about: 'Haqqımızda', types: 'Kateqoriyalar', perks: 'Xidmətlər', menu: 'Menyu', call: 'Rezervasiya', instagram: 'Instagram', faq: 'Suallar', footer: 'Son bölmə' };
 const changed = () => Object.keys(AREAS).filter((k) => !same(S.base[k], S.draft[k]));
@@ -129,6 +136,68 @@ const block = (title, ...kids) => h('section.block', null, title && h('h2', null
 const pair = (...kids) => h('div.pair', null, ...kids);
 const TWO_LINES = 'Hər sətir saytda da ayrı sətirdə görünür.';
 
+/* ---------- Tərcümə ----------
+   Rus və ya ingilis dili seçiləndə səhifədə yalnız tərcümə olunan mətnlər qalır: üstdə Azərbaycan mətni, altda tərcüməsi. */
+const LABELS = { title: 'Başlıq', text: 'Mətn', booking: 'Rezervasiya formasında ad', badge: 'Sağdakı qeyd', lead: 'Yanındakı cümlə', name: 'Ad', about: 'Tərkibi', place: 'Yer', km: 'Məsafə', quote: 'Böyük cümlə', q: 'Sual', a: 'Cavab', alt: 'Şəklin təsviri', description: 'Google təsviri', shareTitle: 'Link paylaşılanda başlıq', shareText: 'Link paylaşılanda mətn', address: 'Ünvan', city: 'Şəhər' };
+const LIMITS = { 'seo.title': 65, 'seo.description': 165, 'about.text': 260 };
+const needs = (lang, areas) => gaps(S.draft, lang).filter((p) => !areas || areas.includes(p[0])).length;
+function langBar(areas, redraw) {
+  const bar = h('div.langbar', { role: 'group', 'aria-label': 'Hansı dili redaktə edirsiniz' });
+  const draw = () => fill(bar, Object.entries(LANGS).map(([l, { name }]) => {
+    const n = l === 'az' ? 0 : needs(l, areas());
+    return h('button', { type: 'button', 'aria-pressed': String(S.lang === l), onclick: () => { S.lang = l; redraw(); drawFrame(); } }, name, n > 0 && h('b', { title: `${n} mətnin tərcüməsi lazımdır` }, String(n)));
+  }));
+  draw();
+  bar.addEventListener('redraw', draw);
+  return bar;
+}
+function translationField(o, key, path) {
+  const lang = S.lang;
+  const az = o[key];
+  const max = LIMITS[path.join('.')];
+  const count = max && h('span.count');
+  const state = h('p.tr-state', { role: 'status' });
+  const long = az.includes('\n') || az.length > 70;
+  const el = h(long ? 'textarea' : 'input', { value: look(o, key, lang).text, lang, rows: long ? Math.min(6, Math.max(2, az.split('\n').length, Math.ceil(az.length / 60))) : undefined, oninput: () => { setTranslation(o, key, lang, el.value); tell(); touch(); } });
+  const tell = () => {
+    const now = look(o, key, lang);
+    if (count) { count.textContent = `${el.value.length} / ${max}`; count.classList.toggle('over', el.value.length > max); }
+    fill(state, now.state === 'none' && 'Tərcümə yoxdur, saytda Azərbaycan mətni görünür.',
+      now.state === 'old' && ['Azərbaycan mətni sonradan dəyişib. Tərcüməni düzəldin, o vaxta qədər saytda Azərbaycan mətni görünür. ', h('button.btn.quiet.small', { type: 'button', onclick: () => { setTranslation(o, key, lang, el.value); tell(); touch(); } }, 'Tərcümə düzgündür')]);
+    state.hidden = now.state === 'ok';
+    document.querySelector('.langbar')?.dispatchEvent(new Event('redraw'));
+  };
+  tell();
+  return h('div.tr-field', null, h('label.field', null, h('span.field-top', null, h('span', null, LABELS[key]), count), h('span.tr-az', { lang: 'az' }, az), el), state);
+}
+function translatePage(areas) {
+  const groups = new Map();
+  for (const area of areas) walk(S.draft[area], (o, k, p) => {
+    if (!o[k].trim()) return;
+    // Şəklin təsviri aid olduğu yeməyin və ya kartın yanında göstərilir
+    const at = k === 'alt' ? p.slice(0, -2) : p.slice(0, -1);
+    const id = at.join('.');
+    if (!groups.has(id)) groups.set(id, { owner: get(at), at, fields: [] });
+    groups.get(id).fields.push(translationField(o, k, p));
+  }, [area]);
+  return [...groups.values()].map(({ owner, at, fields }) => {
+    const inList = typeof at.at(-1) === 'number';
+    return h('section.tr-group', { class: inList ? 'card-item' : '' }, inList && h('h3', null, owner.title || owner.name || owner.q || owner.quote || owner.place || 'Adsız'), fields);
+  });
+}
+// Səhifənin üstünə dil seçimini qoyur və seçilən dilə görə ya adi redaktoru, ya da tərcüməni göstərir
+function inLangs(areas, build) {
+  const body = h('div.lang-body');
+  const draw = () => {
+    const kids = S.lang === 'az' ? [build()].flat() : translatePage(areas());
+    fill(body, kids.length ? kids : h('p.empty', null, 'Burada tərcümə olunan mətn yoxdur.'));
+    bar.dispatchEvent(new Event('redraw'));
+  };
+  const bar = langBar(areas, draw);
+  draw();
+  return [bar, body];
+}
+
 /* ---------- Səhifələr ---------- */
 const newImage = () => ({ src: '', alt: '', w: 0, h: 0 });
 const TEXT_TABS = {
@@ -144,7 +213,8 @@ const TEXT_TABS = {
 const slug = (s) => s.toLowerCase().replace(/[əğıöüşç]/g, (c) => ({ ə: 'e', ğ: 'g', ı: 'i', ö: 'o', ü: 'u', ş: 's', ç: 'c' }[c])).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24);
 const freshId = (name) => { const used = new Set(S.draft.menu.groups.flatMap((g) => g.items).map((d) => d.id)); const b = slug(name) || 'yemek'; let n = b; for (let i = 2; used.has(n); i++) n = `${b}-${i}`; return n; };
 
-function menuPage() {
+const menuPage = () => inLangs(() => ['menu'], menuEditor);
+function menuEditor() {
   const M = ['menu', 'groups'];
   const body = h('div');
   let at = Math.min(S.group || 0, S.draft.menu.groups.length - 1);
@@ -191,20 +261,20 @@ function textPage() {
   const draw = (k) => {
     S.textTab = k;
     tabs.replaceChildren(...Object.entries(TEXT_TABS).map(([n, [t]]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(n === k), onclick: () => draw(n) }, t)));
-    body.replaceChildren(...TEXT_TABS[k][2]());
+    fill(body, inLangs(() => [k], TEXT_TABS[k][2]));
     jump(TEXT_TABS[k][1]);
   };
   draw(S.textTab || 'hero');
   return [tabs, body];
 }
-const contactPage = () => [
+const contactPage = () => inLangs(() => ['contact'], () => [
   block('Telefon və mesaj', field(['contact', 'whatsapp'], 'WhatsApp nömrəsi', { type: 'tel', help: 'Rezervasiya və yemək sifarişləri bu nömrəyə gedir.' }), pair(field(['contact', 'phones', 0], 'Əsas telefon', { type: 'tel' }), field(['contact', 'phones', 1], 'İkinci telefon', { type: 'tel' })), field(['contact', 'email'], 'E-mail', { type: 'email', help: 'Boş qalsa, saytda görünmür.' })),
   block('Sosial şəbəkələr', field(['contact', 'instagram'], 'Instagram adı', { placeholder: 'neapolhotelbaku' }), field(['contact', 'facebook'], 'Facebook linki', { type: 'url' })),
   block('Ünvan', field(['contact', 'address'], 'Ünvan'), field(['contact', 'city'], 'Şəhər'), pair(field(['contact', 'lat'], 'Enlik'), field(['contact', 'lng'], 'Uzunluq')), h('p.lead', null, 'Koordinatlar xəritə keçidi və Google üçündür.')),
   block('Qaydalar', pair(field(['contact', 'checkin'], 'Giriş saatı', { type: 'time' }), field(['contact', 'checkout'], 'Çıxış saatı', { type: 'time' })),
     h('label.field', null, h('span', null, 'Ulduz sayı'), h('select', { onchange: (e) => put(['contact', 'stars'], +e.target.value) }, [0, 1, 2, 3, 4, 5].map((n) => h('option', { value: n, selected: n === +S.draft.contact.stars }, n ? `${n} ulduz` : 'Göstərmə')))),
     toggle('Ev heyvanı qəbul olunur', S.draft.contact.pets, (v) => put(['contact', 'pets'], v)), h('p.lead', null, 'Bu məlumat Google-a gedir. Suallar bölməsindəki cavabı da ayrıca dəyişin.')),
-];
+]);
 
 /* SEO yoxlaması */
 function audit() {
@@ -217,6 +287,7 @@ function audit() {
     [/bakı|sumqayıt/i.test(seo.title) && /hotel|otel|kottec/i.test(seo.title), 'Başlıqda yer və xidmət adı', 'Axtarılan sözlər başlıqda olmalıdır: "Bakı", "kottec", "hotel".'],
     [seo.index, 'Sayt axtarışa açıqdır', 'Bağlı olsa, Google saytı göstərmir.'],
     [!noAlt, noAlt ? `${noAlt} şəklin təsviri yoxdur` : 'Şəkillərin təsviri var', 'Təsvirlər "Səhifə mətnləri" bölməsində yazılır.'],
+    ...OTHERS.map((l) => { const n = needs(l); return [!n, n ? `${LANGS[l].name} dilində ${n} mətnin tərcüməsi lazımdır` : `${LANGS[l].name} dili tamdır`, 'Mətni olan səhifədə yuxarıdan dili seçin. Tərcümə olmayan yerdə Azərbaycan mətni görünür.']; }),
     [!!seo.image.src, 'Paylaşım şəkli', 'Link WhatsApp və Instagram-da göndəriləndə görünür.'],
     [!!(contact.address && contact.lat && contact.lng), 'Ünvan və koordinatlar', 'Xəritə və yerli axtarış üçün lazımdır.'],
     [!!seo.google, 'Google Search Console təsdiqi', 'Saytın axtarışda necə göründüyünü izləmək üçün kodu aşağıda yazın.'],
@@ -224,7 +295,8 @@ function audit() {
   ];
 }
 const checks = (rows) => h('ul.checks', null, rows.map(([ok, t, why]) => h('li', { class: ok ? 'ok' : 'warn' }, icon(ok ? 'ok' : 'warn'), h('div', null, h('strong', null, t), !ok && h('p', null, why)))));
-function seoPage() {
+const seoPage = () => inLangs(() => ['seo'], seoEditor);
+function seoEditor() {
   const g = h('div.google');
   const share = h('div.share');
   const marks = h('div');
@@ -409,7 +481,12 @@ function homePage() {
   if (isOwner()) {
     if (S.draft.menu.sample) todo.push(['Menyudakı yeməklər və qiymətlər nümunədir', 'menyu', 'Menyunu aç']);
     if (C.rooms.length === 30 && C.rooms.every((r, i) => r.name === String(i + 1))) todo.push(['Kottec siyahısı şərtidir: 1-dən 30-a. Öz adlarınızı yazın, sonra kartları çap edin', 'kodlar', 'Kodları aç']);
-    const bad = audit().filter(([ok]) => !ok);
+    for (const l of OTHERS) {
+      const list = gaps(S.draft, l);
+      const page = { menu: 'menyu', contact: 'elaqe', seo: 'seo' }[list[0]?.[0]] || 'metnler';
+      if (list.length) todo.push([`${LANGS[l].name} dilində ${list.length} mətnin tərcüməsi lazımdır`, page, 'Tərcüməni aç', () => { S.lang = l; if (page === 'metnler') S.textTab = list[0][0]; }]);
+    }
+    const bad = audit().filter(([ok, t]) => !ok && !/tərcüməsi/.test(t));
     if (bad.length) todo.push([`SEO yoxlamasında ${bad.length} məqam qalıb: ${bad[0][1]}`, 'seo', 'SEO-nu aç']);
     if (!S.draft.contact.email) todo.push(['E-mail yazılmayıb, saytda göstərilmir', 'elaqe', 'Əlaqəni aç']);
   }
@@ -419,7 +496,7 @@ function homePage() {
       h('div', null, h('dt', null, 'Bu günkü sifarişlər'), h('dd', null, String(today.n)), h('p', null, money(today.total))),
       h('div', null, h('dt', null, 'İndi işləyən kodlar'), h('dd', null, monthName(C.now)), h('p', null, next ? `${monthName(next)} kodları da hazırdır` : '')),
       isOwner() && h('div', null, h('dt', null, 'Sayt son dəfə dərc olunub'), h('dd', null, when(S.info.at)), h('p', null, S.info.who))),
-    todo.length > 0 && block('Görüləcək işlər', h('ul.todo', null, todo.map(([t, p, a]) => h('li', null, h('span', null, t), h('a.btn.quiet.small', { href: `#/${p}` }, a))))),
+    todo.length > 0 && block('Görüləcək işlər', h('ul.todo', null, todo.map(([t, p, a, before]) => h('li', null, h('span', null, t), h('a.btn.quiet.small', { href: `#/${p}`, onclick: before }, a))))),
     block('Gözləyən sifarişlər', live.length ? h('ul.orders', null, live.map(orderCard)) : h('p.empty', null, 'Gözləyən sifariş yoxdur.')),
   ];
 }
@@ -487,13 +564,14 @@ function jump(to = anchor) {
 function drawFrame() {
   if (!frame || !S.preview) return;
   let html;
-  try { html = renderPage(S.draft, { build: new Date().toISOString(), preview: true }); } catch { return; }
+  try { html = renderPage(S.draft, { build: new Date().toISOString(), preview: true, lang: PAGES[S.page]?.[3] === 'site' ? S.lang : 'az' }); } catch { return; }
   frame.onload = () => {
     jump();
     frame.contentDocument.addEventListener('click', (e) => {
       const a = e.target.closest('a[href]');
       if (!a) return;
       e.preventDefault();
+      if (a.closest('.langs')) { S.lang = a.hreflang; show(S.page); drawFrame(); return; }
       const hash = a.getAttribute('href');
       if (hash.length > 1 && hash.startsWith('#')) jump(hash.slice(1));
     });
@@ -534,7 +612,8 @@ const publishNow = guard(async () => {
     S.baseId = r.id;
     S.info = r;
     touch();
-    toast('Dərc olundu, sayt yeniləndi.', { action: 'Sayta bax', run: () => window.open('/', '_blank', 'noopener') });
+    const left = OTHERS.map((l) => [LANGS[l].name.toLowerCase().replace('i̇', 'i'), needs(l)]).filter(([, n]) => n);
+    toast(left.length ? `Dərc olundu. Tərcümə gözləyən mətnlər: ${left.map(([l, n]) => `${l} dilində ${n}`).join(', ')}.` : 'Dərc olundu, sayt yeniləndi.', { action: 'Sayta bax', run: () => window.open(`/${LANGS[S.lang].dir}`, '_blank', 'noopener') });
   } finally { topbar(); }
 });
 function show(name) {

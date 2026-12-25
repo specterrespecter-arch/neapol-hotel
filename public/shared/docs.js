@@ -100,8 +100,8 @@ const makers = {
     <h1>${esc(c.blog.title.replace(/\n/g, ' '))}</h1>
     <p class="doc-lead">${esc(text)}</p>`,
       main: `<section class="wrap posts-all">
-${posts.length < 7 ? postList(posts, o.lang, 'h2') : `${postList(posts.slice(0, 4), o.lang, 'h2')}
-${postList(posts.slice(4), o.lang, 'h2', true)}`}
+${posts.length < 7 ? postList(posts, o.lang, 'h2', { top: true }) : `${postList(posts.slice(0, 4), o.lang, 'h2', { top: true })}
+${postList(posts.slice(4), o.lang, 'h2', { grid: true })}`}
 </section>` });
   },
 

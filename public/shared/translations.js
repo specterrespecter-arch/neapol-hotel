@@ -41,6 +41,10 @@ export const WORDS = {
     ru: "Neapol Hotel на шоссе Баку-Сумгаит: VIP- и премиум-коттеджи и стандартные номера. Машина в вашем гараже, вы в своём коттедже. Всё остальное мы принесём вам в любое время суток.",
     en: "Neapol Hotel on the Baku-Sumgait highway has VIP and Premium cottages and standard rooms. Your car is in your own garage, you are in your own cottage. We bring everything else to your door, 24/7.",
   },
+  "Bakı-Sumqayıt yolundakı otelimizdə günlük VIP və Premium kotteclər, bir də standart otaqlar var. Maşınınız öz qarajınızda, siz öz kottecinizdə. Qalan hər şeyi 7/24 otağınıza biz gətiririk.": {
+    ru: "В нашем отеле на шоссе Баку-Сумгаит есть VIP- и премиум-коттеджи посуточно и стандартные номера. Машина в вашем гараже, вы в своём коттедже. Всё остальное мы принесём вам в любое время суток.",
+    en: "Our hotel on the Baku-Sumgait highway has VIP and Premium cottages by the night, plus standard rooms. Your car is in your own garage, you are in your own cottage. We bring everything else to your door, 24/7.",
+  },
   "Kottecinizi və ya\notağınızı seçin": {
     ru: "Выберите свой\nкоттедж или номер",
     en: "Choose your\ncottage or room",
@@ -480,6 +484,10 @@ export const WORDS = {
   "Xeyr, ev heyvanları qəbul edilmir.": {
     ru: "Нет, с домашними животными мы не принимаем.",
     en: "No, pets are not allowed.",
+  },
+  "Günlük qiymət nə qədərdir?": {
+    ru: "Сколько стоит посуточно?",
+    en: "How much is one night?",
   },
   "Bir gecə neçəyədir?": {
     ru: "Сколько стоит ночь?",

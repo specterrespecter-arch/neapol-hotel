@@ -108,7 +108,7 @@ function picture(path, { alt = false, credit = false, width = 1600, crop, small,
         const to = `/media?name=${mediaName(path, p, file.files[0])}`;
         const { src } = await api('POST', to, big.blob);
         const next = { ...p, src, w: big.w, h: big.h };
-        if (small) next.small = (await api('POST', to, (await shrink(file.files[0], small)).blob)).src;
+        if (small) next.small = (await api('POST', to, (await shrink(file.files[0], small, crop && [small, Math.round((small * crop[1]) / crop[0])])).blob)).src;
         // Köhnə müəllifin adı yeni şəklin altında qalmasın
         delete next.credit; if (next.tr) next.tr = Object.fromEntries(Object.entries(next.tr).map(([l, { credit: _, ...t }]) => { if (t.was) { const { credit: _w, ...was } = t.was; t.was = was; } return [l, t]; }));
         put(path, next); drawBy();
@@ -332,7 +332,7 @@ function blogEditor() {
       field([...p, 'title'], 'Başlıq', { max: 60, after: () => { if (!own) { post.slugs.az = slug(get([...p, 'title'])); drawSlugs(); } } }),
       field([...p, 'description'], 'Qısa təsvir', { rows: 3, max: 165, help: 'Google-da və başlığın altında görünür. Oxucu bu yazıdan nə öyrənəcək?' }),
       field([...p, 'body'], 'Mətn', { rows: 24 }), markHelp(),
-      h('h3', null, 'Şəkil'), picture([...p, 'image'], { alt: true, credit: true, crop: [1200, 630] }),
+      h('h3', null, 'Şəkil'), picture([...p, 'image'], { alt: true, credit: true, crop: [1200, 630], small: 800 }),
       pair(field([...p, 'date'], 'Tarix', { type: 'date' }), field([...p, 'updated'], 'Yenilənmə tarixi', { type: 'date', help: 'Mətni ciddi dəyişəndə yazın.' })),
       h('h3', null, 'Ünvan'), slugs,
     ];

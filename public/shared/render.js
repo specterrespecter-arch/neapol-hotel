@@ -15,8 +15,8 @@ export const icon = (n, hide) => `<svg${hide ? ' aria-hidden="true"' : ''}><use 
 // Səhifə /ru/ və /en/ altında da açılır, ona görə fayl ünvanları kökdən yazılır
 export const file = (s) => (!s || /^(https?:|\/|data:|blob:)/.test(s) ? s : `/${s}`);
 // alt: true və ya foto təsvirsizdirsə işlənən ehtiyat ad
-export const img = (p, { alt = true, lazy = true, cls = '', soft = false } = {}) =>
-  `<img${cls ? ` class="${cls}"` : ''} src="${esc(file(p?.src))}" alt="${esc(p?.alt || (alt === true ? '' : alt))}"${lazy ? ' loading="lazy"' : ''}${p?.w ? ` width="${+p.w}" height="${+p.h}"` : ''}${soft ? ' data-soft' : ''}>`;
+export const img = (p, { alt = true, lazy = true, cls = '', soft = false, sizes = '' } = {}) =>
+  `<img${cls ? ` class="${cls}"` : ''} src="${esc(file(p?.src))}"${sizes && p?.small ? ` srcset="${esc(file(p.small))} 800w, ${esc(file(p.src))} ${+p.w || 1200}w" sizes="${sizes}"` : ''} alt="${esc(p?.alt || (alt === true ? '' : alt))}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'}${p?.w ? ` width="${+p.w}" height="${+p.h}"` : ''}${soft ? ' data-soft' : ''}>`;
 /* Otaq fotoları: kart kollaj pəncərəsini açır. Fotosu olmayan kateqoriya birbaşa rezervasiyanı açır. */
 export const shots = (t) => (t.gallery || []).map((g) => g.image).filter((p) => p?.src);
 // Hansı foto iri (2x2), hansı enli (2x1) olsun: 4 və 2 sütunda boş xana qalmasın deyə sayılır
@@ -289,9 +289,11 @@ ${postList(livePosts(c, lang).slice(0, 3), lang)}
   </section>`,
 };
 export const niceDate = (d, lang) => { const [y, m, n] = d.split('-').map(Number); return `${n} ${UI[lang].doc.months[m - 1]} ${y}`; };
-// İlk yazı böyük şəkillə, qalanları sıra ilə. grid: hamısı eyni ölçülü kart
-export const postList = (posts, lang, tag = 'h3', grid = false) => `    <ul class="${grid ? 'post-grid' : `posts${posts.length < 2 ? ' one' : ''}`}">
-${posts.map((p, i) => `      <li><a href="/${postPaths(p)[lang]}">${p.image?.src ? img(p.image, { alt: p.title }) : ''}<div><${tag}>${esc(p.title)}</${tag}><p>${esc(p.description)}</p><time datetime="${esc(p.date)}">${niceDate(p.date, lang)}</time></div></a></li>`).join('\n')}
+// İlk yazı böyük şəkillə, qalanları sıra ilə. grid: hamısı eyni ölçülü kart. top: siyahı səhifənin başındadır, ilk şəkil gözlədilmir
+// Şəkil kartda yanlardan kəsilir, ona görə sizes kartın enindən böyükdür. Telefonda 70vw: 800 piksellik variant kifayətdir
+const CARD = { big: '(max-width: 1000px) 70vw, 50vw', row: '250px', grid: '(max-width: 700px) 70vw, 460px' };
+export const postList = (posts, lang, tag = 'h3', { grid = false, top = false } = {}) => `    <ul class="${grid ? 'post-grid' : `posts${posts.length < 2 ? ' one' : ''}`}">
+${posts.map((p, i) => `      <li><a href="/${postPaths(p)[lang]}">${p.image?.src ? img(p.image, { alt: p.title, lazy: !(top && !i), sizes: CARD[grid ? 'grid' : i ? 'row' : 'big'] }) : ''}<div><${tag}>${esc(p.title)}</${tag}><p>${esc(p.description)}</p><time datetime="${esc(p.date)}">${niceDate(p.date, lang)}</time></div></a></li>`).join('\n')}
     </ul>`;
 // Hər dildə səhifə digər dillərdəki qarşılığını göstərir, qalan dillər üçün əsas səhifə Azərbaycan dilindədir
 export const alternates = (root, paths = homePaths()) => [...Object.keys(paths).map((l) => [l, root + paths[l]]), ['x-default', root + paths.az]];
